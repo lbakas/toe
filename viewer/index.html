@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOE — Hypergraph Big Bang, Gravity, Standard Model & Photon Explorer</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #080b12;
+      --panel: rgba(14, 19, 32, 0.88);
+      --border: rgba(110, 145, 255, 0.24);
+      --accent: #63b3ed;
+      --gold: #f6ad55;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+    #canvas-container { position: fixed; inset: 0; }
+    #hud {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      width: 376px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      z-index: 10;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+    }
+    h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 4px; color: #fff; }
+    .sub { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 12px 0 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 3px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+      font-size: 12px;
+    }
+    .metric {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+    .metric .k { color: var(--muted); font-size: 10.5px; display: block; }
+    .metric .v { font-family: "SF Mono", Menlo, monospace; font-size: 12.5px; font-weight: 600; color: #f8fafc; }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    button {
+      background: rgba(99, 179, 237, 0.14);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover, button.active {
+      background: rgba(99, 179, 237, 0.36);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    #photon-player {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(246, 173, 85, 0.09);
+      border: 1px solid rgba(246, 173, 85, 0.3);
+    }
+    #disp-canvas {
+      display: none;
+      width: 100%;
+      height: 110px;
+      margin-top: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    #legend {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="hud">
+    <h1 id="title">TOE Universe Explorer</h1>
+    <div class="sub" id="desc">Run <code>toe simulate</code> or <code>toe photon-sim</code> to populate live hypergraph data.</div>
+
+    <div class="section-title" id="mode-header">Field Visualization Mode</div>
+    <div class="controls" id="mode-buttons">
+      <button data-mode="ricci" class="active">Ricci Curvature</button>
+      <button data-mode="su3">SU(3) Color</button>
+      <button data-mode="su2">SU(2)_L Spin</button>
+      <button data-mode="u1">U(1)_Y Phase</button>
+      <button data-mode="chirality">Chirality</button>
+    </div>
+
+    <div id="photon-player">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:11.5px; font-weight:600; color:#fbd38d;">3D Photon Light-Cone Wavefront</span>
+        <button id="btn-play-pause" class="active">Pause</button>
+      </div>
+      <input type="range" id="frame-slider" min="0" max="11" value="0" style="width:100%;" />
+      <div style="font-size:11px; color:#cbd5e1; margin-top:4px;" id="frame-label">Wavefront Shell Frame: 1 / 12</div>
+    </div>
+
+    <div class="section-title" id="sec1-title">1. Big Bang & Spacetime</div>
+    <div class="grid" id="metrics-spacetime"></div>
+
+    <div class="section-title" id="sec2-title">2. Gravity & Causal Invariance</div>
+    <div class="grid" id="metrics-gravity"></div>
+
+    <div class="section-title" id="sec3-title">3. Standard Model & Compile-Down</div>
+    <div class="grid" id="metrics-sm"></div>
+
+    <canvas id="disp-canvas" width="340" height="110"></canvas>
+
+    <div id="legend">
+      Drag to orbit · Scroll to zoom · Right-drag to pan
+    </div>
+  </div>
+
+  <script src="sim_data.js?v=18of18_g0015"></script>
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    const data = window.TOE_SIM_DATA;
+    if (!data) {
+      document.getElementById("desc").innerHTML =
+        "No <code>sim_data.js</code> found yet. Run <code>.venv/bin/toe simulate</code> or <code>.venv/bin/toe photon-sim</code>.";
+    } else {
+      initViewer(data);
+    }
+
+    function addMetric(containerId, label, value) {
+      const el = document.createElement("div");
+      el.className = "metric";
+      el.innerHTML = `<span class="k">${label}</span><span class="v">${value}</span>`;
+      document.getElementById(containerId).appendChild(el);
+    }
+
+    function drawDispersionChart(disp) {
+      const canvas = document.getElementById("disp-canvas");
+      canvas.style.display = "block";
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const ks = disp.k_values;
+      const ws = disp.omega_peaks;
+      const maxK = Math.max(...ks) * 1.1;
+      const maxW = Math.max(...ws, disp.speed_of_light_c * maxK) * 1.12;
+
+      const px = (k) => 36 + (k / maxK) * (w - 50);
+      const py = (om) => (h - 22) - (om / maxW) * (h - 34);
+
+      // Axes
+      ctx.strokeStyle = "rgba(148,163,184,0.35)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(36, 10); ctx.lineTo(36, h - 22); ctx.lineTo(w - 10, h - 22);
+      ctx.stroke();
+
+      // Linear light-cone fit omega = c * k
+      ctx.strokeStyle = "rgba(99,179,237,0.8)";
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(px(0), py(0));
+      ctx.lineTo(px(maxK), py(disp.speed_of_light_c * maxK));
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Measured Metal GPU FFT peaks
+      ctx.fillStyle = "#f6ad55";
+      for (let i = 0; i < ks.length; i++) {
+        ctx.beginPath();
+        ctx.arc(px(ks[i]), py(ws[i]), 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.fillText(`Dispersion ω(k) = c|k|  (c=${disp.speed_of_light_c}, R²=${disp.linear_r2})`, 42, 16);
+      ctx.fillText("k", w - 18, h - 8);
+      ctx.fillText("ω", 18, 18);
+    }
+
+    function drawElectroweakChart(dc) {
+      const canvas = document.getElementById("disp-canvas");
+      canvas.style.display = "block";
+      canvas.height = 140;
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const ks = dc.k_values;
+      const minK = Math.min(...ks) * 0.88;
+      const maxK = Math.max(...ks) * 1.08;
+      const minW = Math.min(...dc.gamma_omega) * 0.94;
+      const maxW = Math.max(...dc.z_boson_omega) * 1.03;
+
+      const px = (k) => 36 + ((k - minK) / Math.max(maxK - minK, 1e-6)) * (w - 48);
+      const py = (om) => (h - 24) - ((om - minW) / Math.max(maxW - minW, 1e-6)) * (h - 44);
+
+      ctx.strokeStyle = "rgba(148,163,184,0.35)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(36, 14); ctx.lineTo(36, h - 24); ctx.lineTo(w - 10, h - 24);
+      ctx.stroke();
+
+      const series = [
+        { vals: dc.gamma_omega, col: "#f6ad55", label: "γ (m=0)" },
+        { vals: dc.w_boson_omega, col: "#63b3ed", label: "W±" },
+        { vals: dc.z_boson_omega, col: "#f687b3", label: "Z⁰" },
+      ];
+
+      series.forEach((s) => {
+        ctx.strokeStyle = s.col;
+        ctx.fillStyle = s.col;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ks.forEach((k, i) => {
+          if (i === 0) ctx.moveTo(px(k), py(s.vals[i]));
+          else ctx.lineTo(px(k), py(s.vals[i]));
+        });
+        ctx.stroke();
+        ks.forEach((k, i) => {
+          ctx.beginPath();
+          ctx.arc(px(k), py(s.vals[i]), 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      });
+
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillText("Electroweak Splitting ω(k):  ", 40, 13);
+      ctx.fillStyle = "#f6ad55"; ctx.fillText("● γ (m=0)", 182, 13);
+      ctx.fillStyle = "#63b3ed"; ctx.fillText("● W±", 238, 13);
+      ctx.fillStyle = "#f687b3"; ctx.fillText("● Z⁰", 274, 13);
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("k", w - 16, h - 8);
+      ctx.fillText("ω", 18, 22);
+    }
+
+    function initViewer(d) {
+      const container = document.getElementById("canvas-container");
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x080b12, 0.018);
+
+      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 400);
+      camera.position.set(16, 12, 24);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      container.appendChild(renderer.domElement);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 0.6;
+
+      const n = d.nodes.length;
+      const nodePos = new Float32Array(n * 3);
+      const nodeCol = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) {
+        nodePos[i * 3] = d.nodes[i].x;
+        nodePos[i * 3 + 1] = d.nodes[i].y;
+        nodePos[i * 3 + 2] = d.nodes[i].z;
+      }
+      const nodeGeom = new THREE.BufferGeometry();
+      nodeGeom.setAttribute("position", new THREE.BufferAttribute(nodePos, 3));
+      nodeGeom.setAttribute("color", new THREE.BufferAttribute(nodeCol, 3));
+      const nodeMat = new THREE.PointsMaterial({
+        size: d.is_photon_mode ? 0.30 : 0.24,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.92,
+      });
+      const points = new THREE.Points(nodeGeom, nodeMat);
+      scene.add(points);
+
+      const m = d.links.length;
+      const edgePos = new Float32Array(m * 6);
+      const edgeCol = new Float32Array(m * 6);
+      for (let i = 0; i < m; i++) {
+        const l = d.links[i];
+        const nu = d.nodes[l.u];
+        const nv = d.nodes[l.v];
+        edgePos[i * 6] = nu.x; edgePos[i * 6 + 1] = nu.y; edgePos[i * 6 + 2] = nu.z;
+        edgePos[i * 6 + 3] = nv.x; edgePos[i * 6 + 4] = nv.y; edgePos[i * 6 + 5] = nv.z;
+      }
+      const edgeGeom = new THREE.BufferGeometry();
+      edgeGeom.setAttribute("position", new THREE.BufferAttribute(edgePos, 3));
+      edgeGeom.setAttribute("color", new THREE.BufferAttribute(edgeCol, 3));
+      const edgeMat = new THREE.LineBasicMaterial({
+        vertexColors: true,
+        transparent: true,
+        opacity: d.is_photon_mode ? 0.20 : 0.42,
+      });
+      const lines = new THREE.LineSegments(edgeGeom, edgeMat);
+      scene.add(lines);
+
+      const cTmp = new THREE.Color();
+
+      if (d.is_electroweak_mode) {
+        const uvIr = d.uv_ir_photon;
+        const ew = d.electroweak;
+        const ec = ew.emergent_couplings;
+        const bm = ew.broken_phase_masses;
+
+        document.getElementById("title").textContent = `Electroweak & IR Lab: ${d.spec.name}`;
+        document.getElementById("desc").textContent = d.spec.description;
+        document.getElementById("mode-header").style.display = "none";
+        document.getElementById("mode-buttons").style.display = "none";
+
+        document.getElementById("sec1-title").textContent = "1. UV-to-IR Photon Homogenization";
+        addMetric("metrics-spacetime", "Planck UV Escape", `${uvIr.uv_transparency_pct.toFixed(1)}%`);
+        addMetric("metrics-spacetime", "Optical/CMB IR Escape", `${uvIr.ir_transparency_pct.toFixed(1)}%`);
+        addMetric("metrics-spacetime", "IR Light-Cone R²", uvIr.ir_light_cone_r2.toFixed(4));
+        addMetric("metrics-spacetime", "Speed c_IR / ξ_QG", `${uvIr.c_ir_extrapolated.toFixed(3)} / ${uvIr.planck_dispersion_xi_qg.toFixed(2)}`);
+
+        document.getElementById("sec2-title").textContent = "2. Higgs Condensate & Weinberg Angle";
+        addMetric("metrics-gravity", "Higgs VEV ⟨Φ⟩", `${ew.higgs_condensate.measured_vev.toFixed(3)} (${(ew.higgs_condensate.vev_uniformity*100).toFixed(1)}%)`);
+        addMetric("metrics-gravity", "Couplings g / g'", `${ec.g_su2.toFixed(3)} / ${ec.gp_u1.toFixed(3)}`);
+        addMetric("metrics-gravity", "sin²θ_W (Meas / Pred)", `${ec.weinberg_sin2_theta_measured.toFixed(4)} / ${ec.weinberg_sin2_theta_predicted.toFixed(4)}`);
+        addMetric("metrics-gravity", "Mass Ratio m_W / m_Z", ec.mw_over_mz_measured.toFixed(4));
+
+        document.getElementById("sec3-title").textContent = "3. Broken-Phase Boson Spectrum";
+        addMetric("metrics-sm", "Photon Mass m_γ", `${bm.m_photon_gamma.toFixed(4)} (Gapless)`);
+        addMetric("metrics-sm", "W⁻ / W⁺ Masses", `${bm.m_w_minus.toFixed(4)} / ${bm.m_w_plus.toFixed(4)}`);
+        addMetric("metrics-sm", "Z⁰ Boson Mass", bm.m_z_zero.toFixed(4));
+        addMetric("metrics-sm", "Hot T>T_EW Masses", ew.hot_symmetric_masses.bosons_all_massless.map((x) => x.toFixed(2)).join(", "));
+
+        drawElectroweakChart(ew.dispersion_curves);
+
+        for (let i = 0; i < n; i++) {
+          cTmp.setHSL(0.12, 0.90, 0.58);
+          nodeCol[i * 3] = cTmp.r; nodeCol[i * 3 + 1] = cTmp.g; nodeCol[i * 3 + 2] = cTmp.b;
+        }
+        nodeGeom.attributes.color.needsUpdate = true;
+        for (let i = 0; i < m; i++) {
+          const l = d.links[i];
+          const hue = l.chirality < 0 ? 0.56 : 0.88;
+          cTmp.setHSL(hue, 0.85, 0.46);
+          edgeCol[i * 6] = cTmp.r; edgeCol[i * 6 + 1] = cTmp.g; edgeCol[i * 6 + 2] = cTmp.b;
+          edgeCol[i * 6 + 3] = cTmp.r; edgeCol[i * 6 + 4] = cTmp.g; edgeCol[i * 6 + 5] = cTmp.b;
+        }
+        edgeGeom.attributes.color.needsUpdate = true;
+      } else if (d.is_photon_mode) {
+        const pm = d.photon_metrics;
+        document.getElementById("title").textContent = `Photon Lab: ${d.spec.name} (Score ${d.toe_fitness_score})`;
+        document.getElementById("desc").textContent = d.spec.description;
+        document.getElementById("mode-header").style.display = "none";
+        document.getElementById("mode-buttons").style.display = "none";
+        document.getElementById("photon-player").style.display = "block";
+
+        document.getElementById("sec1-title").textContent = "1. String-Net Vacuum & Gauss Law";
+        addMetric("metrics-spacetime", "Vertices / Plaquettes", `${pm.background.vertices} / ${pm.background.plaquettes_2d}`);
+        addMetric("metrics-spacetime", "Hausdorff Dim d_H", pm.background.hausdorff_dimension.toFixed(3));
+        addMetric("metrics-spacetime", "Gauss |div E|/|E|", pm.gauss_law.max_divergence_residual.toExponential(2));
+        addMetric("metrics-spacetime", "Longitudinal Mode", pm.gauss_law.longitudinal_leakage_zero ? "0 (Exact)" : "Present");
+
+        document.getElementById("sec2-title").textContent = "2. Helicity ±1 & Light-Cone Speed";
+        addMetric("metrics-gravity", "Transverse Modes", `${pm.polarization.transverse_modes} (Spin-1)`);
+        addMetric("metrics-gravity", "c(+) / c(-) Speed", `${pm.polarization.c_helicity_plus.toFixed(3)} / ${pm.polarization.c_helicity_minus.toFixed(3)}`);
+        addMetric("metrics-gravity", "Ballistic Fit R²", pm.wavefront.ballistic_r2.toFixed(4));
+        addMetric("metrics-gravity", "Trapped Core Frac", `${(pm.wavefront.trapped_core_fraction * 100).toFixed(1)}%`);
+
+        document.getElementById("sec3-title").textContent = "3. Dispersion ω(k) & Interference";
+        addMetric("metrics-sm", "Speed of Light c", pm.dispersion.speed_of_light_c.toFixed(4));
+        addMetric("metrics-sm", "Dispersion R²", pm.dispersion.linear_r2.toFixed(4));
+        addMetric("metrics-sm", "Photon Mass Gap m_γ", pm.dispersion.effective_photon_mass.toFixed(4));
+        addMetric("metrics-sm", "Mach-Zehnder Vis.", pm.quantum_interference.mach_zehnder_visibility.toFixed(4));
+
+        drawDispersionChart(pm.dispersion);
+
+        const frames = d.photon_frames || [];
+        const slider = document.getElementById("frame-slider");
+        const label = document.getElementById("frame-label");
+        const playBtn = document.getElementById("btn-play-pause");
+        slider.max = Math.max(0, frames.length - 1);
+        let curFrame = 0;
+        let playing = true;
+
+        function renderPhotonFrame(fIdx) {
+          const vals = frames[fIdx] || [];
+          label.textContent = `Wavefront Shell Frame: ${fIdx + 1} / ${frames.length}`;
+          for (let i = 0; i < n; i++) {
+            const eVal = Math.pow(vals[i] || 0, 0.45);
+            if (eVal > 0.08) {
+              // Glowing gold-white-cyan electromagnetic wavepacket shell!
+              cTmp.setHSL(0.13 - 0.08 * eVal, 0.95, 0.35 + 0.60 * eVal);
+            } else {
+              cTmp.setRGB(0.11, 0.16, 0.26);
+            }
+            nodeCol[i * 3] = cTmp.r; nodeCol[i * 3 + 1] = cTmp.g; nodeCol[i * 3 + 2] = cTmp.b;
+          }
+          nodeGeom.attributes.color.needsUpdate = true;
+
+          for (let i = 0; i < m; i++) {
+            const l = d.links[i];
+            const eAvg = Math.pow(0.5 * ((vals[l.u] || 0) + (vals[l.v] || 0)), 0.5);
+            if (eAvg > 0.10) {
+              cTmp.setHSL(0.55 - 0.42 * eAvg, 0.92, 0.30 + 0.55 * eAvg);
+            } else {
+              cTmp.setRGB(0.09, 0.13, 0.22);
+            }
+            edgeCol[i * 6] = cTmp.r; edgeCol[i * 6 + 1] = cTmp.g; edgeCol[i * 6 + 2] = cTmp.b;
+            edgeCol[i * 6 + 3] = cTmp.r; edgeCol[i * 6 + 4] = cTmp.g; edgeCol[i * 6 + 5] = cTmp.b;
+          }
+          edgeGeom.attributes.color.needsUpdate = true;
+        }
+
+        renderPhotonFrame(0);
+        setInterval(() => {
+          if (!playing || frames.length === 0) return;
+          curFrame = (curFrame + 1) % frames.length;
+          slider.value = curFrame;
+          renderPhotonFrame(curFrame);
+        }, 260);
+
+        slider.addEventListener("input", () => {
+          curFrame = parseInt(slider.value, 10);
+          renderPhotonFrame(curFrame);
+        });
+        playBtn.addEventListener("click", () => {
+          playing = !playing;
+          playBtn.textContent = playing ? "Pause" : "Play";
+          playBtn.classList.toggle("active", playing);
+        });
+      } else {
+        document.getElementById("title").textContent = `Universe: ${d.spec.name} (Score ${d.toe_fitness_score})`;
+        document.getElementById("desc").textContent = d.spec.description;
+
+        const g = d.geometry;
+        const gpu = d.gpu_observables;
+        const sm = gpu.standard_model;
+
+        addMetric("metrics-spacetime", "Vertices / Hyperedges", `${g.num_vertices} / ${g.num_hyperedges}`);
+        addMetric("metrics-spacetime", "Hausdorff Dim d_H", g.hausdorff_dimension.toFixed(3));
+        addMetric("metrics-spacetime", "Spectral Dim d_S", gpu.spectral.spectral_dimension_plateau.toFixed(3));
+        addMetric("metrics-spacetime", "Horizon Overlap", `${(g.horizon_overlap_fraction * 100).toFixed(1)}%`);
+
+        addMetric("metrics-gravity", "Ollivier-Ricci (GPU)", gpu.ollivier_ricci.mean_ollivier_ricci.toFixed(4));
+        addMetric("metrics-gravity", "4D Benincasa-Dowker/N", g.benincasa_dowker_density.toFixed(3));
+        addMetric("metrics-gravity", "Multiway Confluence", d.multiway ? d.multiway.confluence_rate.toFixed(3) : "N/A");
+        addMetric("metrics-gravity", "Forman-Ricci (Rust)", g.mean_forman_ricci.toFixed(3));
+
+        addMetric("metrics-sm", "U(1) / SU(2) / SU(3) W", `${sm.wilson_u1_plaquette.toFixed(2)} / ${sm.wilson_su2_plaquette.toFixed(2)} / ${sm.wilson_su3_plaquette.toFixed(2)}`);
+        addMetric("metrics-sm", "Yang-Mills Action", sm.yang_mills_action_density.toFixed(3));
+        addMetric("metrics-sm", "Chiral SU(2)_L L-R", sm.chiral_su2_asymmetry.toFixed(3));
+        addMetric("metrics-sm", "Pure Compile-Down", d.compile_down ? (d.compile_down.relabeled_invariance_match ? "Verified" : "Failed") : "Pure Mode");
+
+        function applyColorMode(mode) {
+          for (let i = 0; i < n; i++) {
+            const r = d.nodes[i].ricci;
+            if (mode === "ricci") {
+              const t = Math.max(0, Math.min(1, 0.5 + r * 0.06));
+              cTmp.setHSL(0.62 - 0.58 * t, 0.88, 0.56);
+            } else {
+              cTmp.setRGB(0.75, 0.84, 0.96);
+            }
+            nodeCol[i * 3] = cTmp.r; nodeCol[i * 3 + 1] = cTmp.g; nodeCol[i * 3 + 2] = cTmp.b;
+          }
+          nodeGeom.attributes.color.needsUpdate = true;
+
+          for (let i = 0; i < m; i++) {
+            const l = d.links[i];
+            if (mode === "ricci") {
+              const avgR = 0.5 * (d.nodes[l.u].ricci + d.nodes[l.v].ricci);
+              const t = Math.max(0, Math.min(1, 0.5 + avgR * 0.06));
+              cTmp.setHSL(0.62 - 0.58 * t, 0.85, 0.48);
+            } else if (mode === "su3") {
+              const sector = Math.floor((l.su3 % 27) / 9);
+              const hues = [0.0, 0.35, 0.60];
+              cTmp.setHSL(hues[sector], 0.9, 0.55);
+            } else if (mode === "su2") {
+              cTmp.setHSL(((l.su2 % 8) / 8.0) * 0.82, 0.85, l.su2 >= 2 ? 0.58 : 0.30);
+            } else if (mode === "u1") {
+              cTmp.setHSL((l.u1 % 12) / 12.0, 0.9, 0.55);
+            } else if (mode === "chirality") {
+              if (l.chirality < 0) cTmp.setRGB(0.22, 0.78, 1.0);
+              else if (l.chirality > 0) cTmp.setRGB(1.0, 0.36, 0.52);
+              else cTmp.setRGB(0.45, 0.5, 0.6);
+            }
+            edgeCol[i * 6] = cTmp.r; edgeCol[i * 6 + 1] = cTmp.g; edgeCol[i * 6 + 2] = cTmp.b;
+            edgeCol[i * 6 + 3] = cTmp.r; edgeCol[i * 6 + 4] = cTmp.g; edgeCol[i * 6 + 5] = cTmp.b;
+          }
+          edgeGeom.attributes.color.needsUpdate = true;
+        }
+
+        applyColorMode("ricci");
+        document.querySelectorAll("#mode-buttons button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#mode-buttons button").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            applyColorMode(btn.dataset.mode);
+          });
+        });
+      }
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+  </script>
+</body>
+</html>
