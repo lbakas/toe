@@ -1,7 +1,7 @@
 # BAKO ToE — Hypergraph Cosmology, Smooth 3D Spacetime & Standard Model Engine
 
 [![Live 3D Explorer](https://img.shields.io/badge/Live_3D_Explorer-toe.bako.co-38bdf8?style=flat-square)](https://toe.bako.co/)
-[![Research Paper](https://img.shields.io/badge/Paper-PDF_(9_pages)-a78bfa?style=flat-square)](https://toe.bako.co/downloads/paper/bako-toe-paper.pdf)
+[![Research Paper](https://img.shields.io/badge/Paper-PDF_(6_pages)-a78bfa?style=flat-square)](https://toe.bako.co/downloads/paper/bako-toe-paper.pdf)
 [![CI](https://github.com/lbakas/toe/actions/workflows/ci.yml/badge.svg)](https://github.com/lbakas/toe/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34d399?style=flat-square)](LICENSE)
 

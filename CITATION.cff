@@ -7,8 +7,9 @@ license: MIT
 url: "https://toe.bako.co"
 repository-code: "https://github.com/lbakas/toe"
 authors:
-  - name: "BAKO Systems"
-    website: "https://bako.co"
+  - family-names: "Bakas"
+    given-names: "Laurynas"
+    affiliation: "BAKO Systems"
     email: "toe@bako.co"
 keywords:
   - hypergraph-physics
