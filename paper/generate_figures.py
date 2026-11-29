@@ -13,8 +13,11 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+
 def generate_all_publication_figures(
-    root_dir: Path = Path("/Users/lbakas/Projects/toe"),
+    root_dir: Path = ROOT_DIR,
     artifact_dir: Optional[Path] = None,
 ) -> None:
     rep_path = root_dir / "runs/real_rule_tournament_v5/real_rule_adjudication_report.json"
@@ -171,8 +174,5 @@ def generate_all_publication_figures(
 
 
 if __name__ == "__main__":
-    from typing import Optional
-    generate_all_publication_figures(
-        artifact_dir=Path("/Users/lbakas/.gemini/antigravity/brain/a01a6d3f-5d30-43b6-8e5b-d21f3d350c20")
-    )
+    generate_all_publication_figures()
     print("Generated all 3 publication vector PDF + PNG figures successfully.")

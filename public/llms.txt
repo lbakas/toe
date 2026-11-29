@@ -1,27 +1,30 @@
 # BAKO ToE — Computational Hypergraph Physics & Discrete Geometry Explorer
 
-> Interactive 3D WebGL hypergraph physics showcase, 8.26M-genome evolutionary rule search results, 20-gate PDG/NuFIT/Planck benchmark audit, research article, and open-source Rust + Apple Metal (`mlx`) CLI engine by BAKO Systems.
+> Interactive 3D WebGL hypergraph physics showcase, 8.26M-genome evolutionary rule search results, 21-gate Smooth Riemannian 3-Manifold (`S³` + embedded horizon pocket) and Standard Model benchmark audit, research article, and open-source MIT Rust + Apple Metal (`mlx`) CLI engine by BAKO Systems.
 
 ## Overview
 
-BAKO ToE (`https://toe.bako.co/`) documents an exploratory computational hypergraph physics research project investigating whether discrete 4-uniform chiral hypergraph rewriting with local Regge curvature bounds and Ricci-descent Pachner annealing can simultaneously reproduce emergent relativistic spacetime, quantum multiway Bell non-locality, two-loop Standard Model gauge/flavor constants, asymmetric topological dark matter, and Bekenstein–Hawking horizon area-law entropy.
+BAKO ToE (`https://toe.bako.co/`) documents an open-source computational hypergraph physics research project (`https://github.com/lbakas/toe`) investigating whether purely local hypergraph rewriting can simultaneously reproduce emergent smooth 3D relativistic spacetime, quantum multiway Bell non-locality, two-loop Standard Model gauge/flavor constants, asymmetric topological dark matter, and Bekenstein–Hawking horizon area-law entropy.
 
 - **Smooth 3-Manifold Rule (`21/21` Gates)**: `s3_smooth_178718` (5-ary tagged 3-simplices `(v0,v1,v2,v3,v_gamma)` implementing local Arnold–Mukherjee–Pouliot 3D stellar edge-star bisection; `100.0%` closed `S^2` spherical vertex links up to `65,536` 3-simplices and `11,008` vertices, `max_degree = 26`, `d_S_IR = 3.198 -> 3.362`, `chi^2/dof = 1.696`), plus embedded smooth 3D interior pocket `pocket_smooth_036286` (`2,499/2,693` smooth `S^2`-link interior vertices inside a `194`-vertex 2-sphere causal horizon).
 - **Branched Chiral Foam Rule (`20/21` Gates)**: `g0015_0138_lmu` (6-face closed cube seed, `2 -> 14` Pauli-simple `7L:7R` shared-septum expansion, Regge barrier `valence_cap = 28`, `2 -> 2` Ricci Pachner flip, finite gauge register `Z_12 x Q_8 x H_3(Z_3) x {+-1}`).
-- **Search & Scale**: Isolated from `8,261,885` unique screened genomes; verified across `20/20` falsification gates from `5,778` up to `275,778` hyperedges (`183,856` vertices, max degree bounded at `54` = `0.0294%` of `V`).
-- **Experimental Benchmark Audit**: Reduced `chi^2/dof = 0.50` across 13 PDG 2024, NuFIT 5.3, and Planck 2018 observables with zero free continuous tuning parameters (`sin^2 theta_W(M_Z) = 0.23443`, `alpha_EM^-1(0) = 138.426`, `m_b/m_tau = 1.6206`, `M_p/M_rho = 1.2065`, `|V_us| = 0.2321`, `n_s = 0.9595`, `log10(eta_B) = -9.240`, `Omega_DM h^2 = 0.1120`).
-- **Scientific Scope**: Presented as a self-consistent discrete candidate effective framework and open reproducibility sandbox; blind empirical testing of its 7 forward predictions (2026–2035) is required.
+- **Search & Scale**: Isolated from `8,261,885` unique screened genomes; verified up to `275,778` hyperedges (`183,856` vertices, max degree bounded at `54` = `0.0294%` of `V`).
+- **Experimental Benchmark Audit**: Reduced `chi^2/dof = 0.50` (`g0015_0138_lmu`) and `1.696` (`s3_smooth_178718`) across 13 PDG 2024, NuFIT 5.3, and Planck 2018 observables with zero free continuous tuning parameters.
+- **Scientific Scope**: Presented as a self-consistent discrete candidate effective framework and open MIT reproducibility sandbox; blind empirical testing of its 7 forward predictions (2026–2035) is required.
 
-## Downloads & Endpoints
+## Open-Source Code, Manuscript & Datasets
 
-- Interactive 3D Explorer & Results: https://toe.bako.co/
-- Research Article (PDF): https://toe.bako.co/downloads/bako-toe-paper.pdf
-- arXiv LaTeX Source Bundle: https://toe.bako.co/downloads/bako-toe-arxiv-source.tar.gz
-- Rust + Python + Metal CLI Engine (`v1.0.0`): https://toe.bako.co/downloads/bako-toe-engine-v1.0.0.tar.gz
-- Reproducibility Script: https://toe.bako.co/downloads/reproduce_all.sh
-- Forward Predictions Dataset (JSON): https://toe.bako.co/downloads/g0015_forward_predictions.json
-- 20-Gate Adjudication Report (JSON): https://toe.bako.co/downloads/real_rule_adjudication_report.json
-- Tournament Leaderboard (CSV): https://toe.bako.co/downloads/tournament_leaderboard.csv
+- Interactive 3D Explorer: https://toe.bako.co/
+- Public GitHub Repository (MIT): https://github.com/lbakas/toe
+- Tagged Releases (`v1.1.0`): https://github.com/lbakas/toe/releases/tag/v1.1.0
+- Reproducibility Pipeline: https://github.com/lbakas/toe/blob/main/paper/reproduce_all.sh
+- Research Article (PDF): https://toe.bako.co/downloads/paper/bako-toe-paper.pdf
+- arXiv LaTeX Source Bundle: https://toe.bako.co/downloads/paper/bako-toe-arxiv-source.tar.gz
+- Smooth 3D Space 21-Gate Report (JSON): https://toe.bako.co/downloads/datasets/smooth_space_21gate_report.json
+- Smooth 3D Space Leaderboard (CSV): https://toe.bako.co/downloads/datasets/smooth_space_leaderboard.csv
+- 20-Gate Adjudication Report (JSON): https://toe.bako.co/downloads/datasets/real_rule_adjudication_report.json
+- Tournament Leaderboard (CSV): https://toe.bako.co/downloads/datasets/tournament_leaderboard.csv
+- Forward Predictions Dataset (JSON): https://toe.bako.co/downloads/datasets/g0015_forward_predictions.json
 
 ## Organization & Contact
 

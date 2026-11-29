@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use BAKO ToE in academic or computational physics research, please cite this repository."
+title: "BAKO ToE: Emergent Smooth 3D Spacetime, Quantum & Standard Model Structure from Chiral Hypergraph Rewriting"
+version: 1.1.0
+date-released: 2026-11-29
+license: MIT
+url: "https://toe.bako.co"
+repository-code: "https://github.com/lbakas/toe"
+authors:
+  - name: "BAKO Systems"
+    website: "https://bako.co"
+    email: "toe@bako.co"
+keywords:
+  - hypergraph-physics
+  - discrete-geometry
+  - simplicial-3-manifolds
+  - general-relativity
+  - quantum-entanglement
+  - standard-model

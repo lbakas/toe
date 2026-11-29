@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Rust + Python Physics Suite (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, ubuntu-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Set up Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install Python dependencies & build Rust extension
+        run: |
+          python -m pip install --upgrade pip maturin
+          python -m pip install -e ".[dev]"
+          maturin develop --release
+
+      - name: Verify CLI & active compute backend
+        run: |
+          toe list
+          python -c "import toe; print('Metal GPU available:', toe.metal_available())"
+
+      - name: Run 24-test calibration, ablation & smooth 3-manifold suite
+        run: pytest -v
+
+      - name: Verify portable publication figure generation
+        run: python paper/generate_figures.py

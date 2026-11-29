@@ -1,7 +1,9 @@
 .DS_Store
+**/.DS_Store
 /target/
 /.venv/
 /__pycache__/
+**/__pycache__/
 *.pyc
 *.pyo
 *.so
@@ -14,6 +16,7 @@ paper/*.aux
 paper/*.log
 paper/*.out
 paper/*.blg
+paper/*.tar.gz
 viewer/sim_data.js
 /runs/*
 !/runs/real_rule_tournament_v5/
@@ -21,6 +24,9 @@ viewer/sim_data.js
 !/runs/real_rule_tournament_v5/real_rule_adjudication_report.json
 !/runs/real_rule_tournament_v5/g0015_forward_predictions.json
 !/runs/real_rule_tournament_v5/tournament_leaderboard.csv
+!/runs/smooth_space_v6/
+/runs/smooth_space_v6/*
+!/runs/smooth_space_v6/smooth_space_21gate_report.json
+!/runs/smooth_space_v6/smooth_space_leaderboard.csv
 /.firebase/
 firebase-debug.log
-

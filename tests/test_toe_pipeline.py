@@ -12,6 +12,7 @@ from toe import _core
 from toe.catalog import RULE_CATALOG, get_rule_spec
 from toe.export_viewer import export_simulation_for_viewer
 from toe.gpu_diagnostics import (
+    HAS_MLX,
     Q8_MATS,
     SU3_MATS,
     compute_ollivier_ricci_gpu,
@@ -175,7 +176,8 @@ def test_chiral_electroweak_su2_left_right_asymmetry_and_viewer_export(tmp_path:
     spec = get_rule_spec("chiral_cone_electroweak")
     diag = simulate_and_diagnose(spec, max_steps=9, max_edges=2500)
 
-    assert metal_available() is True
+    expected_backend = "apple_metal_mlx" if (HAS_MLX and metal_available()) else "cpu_numpy"
+    assert diag["gpu_observables"]["gpu_backend"] == expected_backend
     sm = diag["gpu_observables"]["standard_model"]
     geom = diag["simulation"]["geometry"]
 

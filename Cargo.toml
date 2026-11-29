@@ -1,8 +1,11 @@
 [package]
 name = "toe_core"
-version = "0.1.0"
+version = "1.1.0"
 edition = "2021"
-description = "High-performance Rust hypergraph rewriting, multiway canonicalization, and causal/gauge physics core"
+license = "MIT"
+description = "High-performance Rust hypergraph rewriting, 3D stellar manifold bisection, multiway WL canonicalization, and causal/gauge physics core"
+homepage = "https://toe.bako.co"
+repository = "https://github.com/lbakas/toe"
 
 [lib]
 name = "_core"

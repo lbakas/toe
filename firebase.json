@@ -54,6 +54,51 @@
         "source": "/cookie-policy",
         "destination": "https://bako.co/cookie-policy",
         "type": 301
+      },
+      {
+        "source": "/downloads/bako-toe-paper.pdf",
+        "destination": "/downloads/paper/bako-toe-paper.pdf",
+        "type": 301
+      },
+      {
+        "source": "/downloads/bako-toe-arxiv-source.tar.gz",
+        "destination": "/downloads/paper/bako-toe-arxiv-source.tar.gz",
+        "type": 301
+      },
+      {
+        "source": "/downloads/bako-toe-engine-v1.0.0.tar.gz",
+        "destination": "https://github.com/lbakas/toe/archive/refs/tags/v1.1.0.tar.gz",
+        "type": 302
+      },
+      {
+        "source": "/downloads/reproduce_all.sh",
+        "destination": "https://raw.githubusercontent.com/lbakas/toe/main/paper/reproduce_all.sh",
+        "type": 302
+      },
+      {
+        "source": "/downloads/smooth_space_21gate_report.json",
+        "destination": "/downloads/datasets/smooth_space_21gate_report.json",
+        "type": 301
+      },
+      {
+        "source": "/downloads/smooth_space_leaderboard.csv",
+        "destination": "/downloads/datasets/smooth_space_leaderboard.csv",
+        "type": 301
+      },
+      {
+        "source": "/downloads/real_rule_adjudication_report.json",
+        "destination": "/downloads/datasets/real_rule_adjudication_report.json",
+        "type": 301
+      },
+      {
+        "source": "/downloads/tournament_leaderboard.csv",
+        "destination": "/downloads/datasets/tournament_leaderboard.csv",
+        "type": 301
+      },
+      {
+        "source": "/downloads/g0015_forward_predictions.json",
+        "destination": "/downloads/datasets/g0015_forward_predictions.json",
+        "type": 301
       }
     ]
   }

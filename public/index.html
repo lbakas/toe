@@ -98,11 +98,13 @@
         "@type": "SoftwareSourceCode",
         "@id": "https://toe.bako.co/#engine",
         "name": "BAKO ToE Rust + Metal Hypergraph Engine",
-        "version": "1.0.0",
+        "version": "1.1.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/lbakas/toe",
         "programmingLanguage": ["Rust", "Python"],
         "runtimePlatform": "Python 3.11+, PyO3, Apple Silicon Metal (mlx)",
-        "downloadUrl": "https://toe.bako.co/downloads/bako-toe-engine-v1.0.0.tar.gz",
-        "description": "Hybrid Rust (rayon + PyO3 + blake3 Weisfeiler-Lehman hashing) and Apple Metal GPU (mlx) command-line engine for screening, simulating, and auditing hypergraph rewrite rules.",
+        "downloadUrl": "https://github.com/lbakas/toe/releases/tag/v1.1.0",
+        "description": "Open-source hybrid Rust (rayon + PyO3 + blake3 Weisfeiler-Lehman hashing + 3D stellar manifold bisection) and Apple Metal GPU (mlx) CLI engine for screening, simulating, and auditing hypergraph rewrite rules.",
         "author": {
           "@id": "https://bako.co/#organization"
         }
@@ -110,10 +112,10 @@
       {
         "@type": "ScholarlyArticle",
         "@id": "https://toe.bako.co/#paper",
-        "headline": "Emergent General Relativity, Quantum Mechanics, Two-Loop Standard Model Constants, and Asymmetric Dark Matter from a Single Pauli-Simple Chiral Hypergraph Rule",
+        "headline": "Emergent Smooth 3D Spacetime, Quantum Mechanics, Two-Loop Standard Model Constants, and Asymmetric Dark Matter from Chiral Hypergraph Rules",
         "datePublished": "2026-11-29",
         "dateModified": "2026-11-29",
-        "url": "https://toe.bako.co/downloads/bako-toe-paper.pdf",
+        "url": "https://toe.bako.co/downloads/paper/bako-toe-paper.pdf",
         "image": "https://toe.bako.co/toe-card.png",
         "author": {
           "@id": "https://bako.co/#organization"
@@ -123,10 +125,10 @@
         },
         "encoding": {
           "@type": "MediaObject",
-          "contentUrl": "https://toe.bako.co/downloads/bako-toe-paper.pdf",
+          "contentUrl": "https://toe.bako.co/downloads/paper/bako-toe-paper.pdf",
           "encodingFormat": "application/pdf"
         },
-        "description": "Technical report detailing an 8,261,885-genome evolutionary search, 20-gate falsification tournament, 275,778-hyperedge continuum scaling audit, and 7 falsifiable predictions of Pauli-simple 4-ary chiral hypergraph rule g0015_0138_lmu."
+        "description": "Technical report detailing an 8,261,885-genome evolutionary search, 21-gate smooth Riemannian S^3 3-manifold discovery (s3_smooth_178718), 275,778-hyperedge continuum scaling audit (g0015_0138_lmu), and 7 falsifiable predictions."
       }
     ]
   }
@@ -200,8 +202,8 @@
           <li><a href="#continuum">Continuum</a></li>
           <li><a href="#benchmarks">21-Gate Audit</a></li>
           <li><a href="#predictions">Predictions</a></li>
-          <li><a href="#tools">CLI</a></li>
-          <li><a href="#downloads" class="btn btn-primary btn-sm" style="color:#fff;">Download Paper &amp; Tools</a></li>
+          <li><a href="https://github.com/lbakas/toe" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="#downloads" class="btn btn-primary btn-sm" style="color:#fff;">Paper &amp; Data</a></li>
         </ul>
       </nav>
     </div>
@@ -218,9 +220,9 @@
             Across an evolutionary search and multi-stage falsification audit of <strong>8,261,885+</strong> rewrite genomes in Rust (<code>rayon</code>) and Apple Metal GPU (<code>mlx</code>), 5-ary stellar 3-manifold rule <code>s3_smooth_178718</code> passes all <strong>21 / 21</strong> physics and smooth Riemannian 3-manifold gates (<strong>100%</strong> <code>S²</code> spherical vertex links up to <strong>65,536 3-simplices</strong>) alongside 4-ary chiral foam rule <code>g0015_0138_lmu</code> (<code>20/21</code> gates, <code>χ²/dof = 0.50</code> up to <strong>275,778 hyperedges</strong>).
           </p>
           <div class="hero-actions">
-            <a href="/downloads/bako-toe-paper.pdf" class="btn btn-primary" download>Download Research Paper (PDF)</a>
-            <a href="/downloads/bako-toe-engine-v1.0.0.tar.gz" class="btn btn-secondary" download>Download Rust + Metal CLI</a>
-            <a href="#smooth-space" class="btn btn-secondary">Explore Smooth 3D Space</a>
+            <a href="/downloads/paper/bako-toe-paper.pdf" class="btn btn-primary" download>Download Research Paper (PDF)</a>
+            <a href="https://github.com/lbakas/toe" class="btn btn-secondary" target="_blank" rel="noopener">Open-Source Repo (GitHub) ↗</a>
+            <a href="#downloads" class="btn btn-secondary">Datasets &amp; Releases</a>
           </div>
           <div class="hero-meta">
             <span><strong>Smooth 3D Rule:</strong> <code>s3_smooth_178718</code> (<code>21/21</code> Gates · <code>100% S²</code> Links)</span>
@@ -850,7 +852,7 @@
               <h3 style="margin-bottom:0.35rem;">7. Vacuum Birefringence Null &amp; Quadratic PeV Dispersion</h3>
               <p>Exact CPT-odd cancellation <code>ξ_1 = 0</code> predicts <strong>0.0°</strong> gamma-ray burst polarization rotation (COSI / PolariS) alongside quadratic CPT-even dispersion <code>ξ_2 = 0.1154</code> (<code>Δc/c = 3.87 × 10⁻³⁰</code> at 100 TeV for CTA / LHAASO).</p>
             </div>
-            <a href="/downloads/g0015_forward_predictions.json" class="btn btn-secondary btn-sm" download>Download JSON Predictions</a>
+            <a href="/downloads/datasets/g0015_forward_predictions.json" class="btn btn-secondary btn-sm" download>Download JSON Predictions</a>
           </div>
         </div>
       </div>
@@ -887,9 +889,9 @@
 
         <div class="grid-2" style="align-items:stretch;">
           <div class="code-panel">
-<pre><span class="comment"># 1. Extract engine archive &amp; set up Python 3.11+ venv</span>
-tar -xzf bako-toe-engine-v1.0.0.tar.gz
-cd bako-toe-v1.0.0
+<pre><span class="comment"># 1. Clone public repository &amp; set up Python 3.11+ venv</span>
+git clone https://github.com/lbakas/toe.git
+cd toe
 python3 -m venv .venv &amp;&amp; .venv/bin/pip install -e ".[dev]" maturin
 
 <span class="comment"># 2. Build Rust + PyO3 core (--release) &amp; run 24 tests</span>
@@ -907,15 +909,15 @@ python3 -m venv .venv &amp;&amp; .venv/bin/pip install -e ".[dev]" maturin
 
           <div style="display:flex;flex-direction:column;gap:1.1rem;">
             <div class="card">
-              <h3>Hybrid Architecture</h3>
+              <h3>Hybrid Rust + Metal Architecture</h3>
               <p>
-                <strong>Rust Core (<code>src/</code>):</strong> Arena-allocated <code>u32</code> hypergraph state, <code>O(deg^{m-1})</code> local pattern matcher, on-the-fly causal event DAG, Forman–Ricci curvature, and 128-bit <code>blake3</code> Weisfeiler–Lehman multiway state canonicalization.
+                <strong>Rust Core (<code>src/</code>):</strong> Arena-allocated <code>u32</code> hypergraph state, 5-ary 3D stellar manifold bisection, <code>O(deg^{m-1})</code> local pattern matcher, causal event DAG, Forman–Ricci curvature, and 128-bit <code>blake3</code> Weisfeiler–Lehman multiway canonicalization.
               </p>
             </div>
             <div class="card">
-              <h3>Metal GPU Diagnostics &amp; 23 Calibration Tests</h3>
+              <h3>Metal GPU Suite &amp; 24 Calibration Tests</h3>
               <p>
-                <strong>GPU &amp; Physics Suite (<code>python/toe/</code>, <code>tests/</code>):</strong> Batched Sinkhorn–Knopp Ollivier–Ricci optimal transport, spectral heat-kernel traces, non-abelian Wilson plaquettes, 2-loop Machacek–Vaughn RG, <code>Z_2</code> knot dark-matter cogenesis, and Bekenstein–Hawking symplectic area-law verification — guarded by 23 automated positive &amp; negative control tests.
+                <strong>GPU &amp; Physics Suite (<code>python/toe/</code>, <code>tests/</code>):</strong> Batched Sinkhorn–Knopp Ollivier–Ricci optimal transport, spectral heat-kernel traces, non-abelian Wilson plaquettes, 2-loop Machacek–Vaughn RG, <code>Z_2</code> knot dark matter, Bekenstein–Hawking area law, and Gate 21 <code>S²</code> link topology — guarded by 24 automated positive &amp; negative control tests.
               </p>
             </div>
           </div>
@@ -923,14 +925,14 @@ python3 -m venv .venv &amp;&amp; .venv/bin/pip install -e ".[dev]" maturin
       </div>
     </section>
 
-    <!-- Section 7: Downloads Hub -->
+    <!-- Section 7: Reorganized Open-Source Code, Manuscript & Datasets Hub -->
     <section class="section-surface" id="downloads">
       <div class="container">
         <div class="section-intro">
-          <span class="eyebrow">Artifacts, Code &amp; Datasets</span>
-          <h2>Download Article, CLI Tools &amp; Benchmark Data</h2>
+          <span class="eyebrow">Open-Source Repository, Paper &amp; Datasets</span>
+          <h2>GitHub Source, Research Manuscript &amp; Benchmark Data</h2>
           <p>
-            Direct downloads for the compiled 5-page two-column manuscript, arXiv LaTeX source bundle, full Rust + Python + Metal CLI engine, and raw JSON/CSV adjudication outputs.
+            Engine source code and tagged releases are hosted openly on GitHub under the MIT license, while compiled manuscripts, arXiv LaTeX bundles, and machine-readable JSON/CSV benchmark datasets are organized below.
           </p>
         </div>
 
@@ -938,70 +940,82 @@ python3 -m venv .venv &amp;&amp; .venv/bin/pip install -e ".[dev]" maturin
           <div class="card download-card">
             <div>
               <div class="download-header">
-                <h3>Research Article (PDF)</h3>
-                <span class="file-badge">PDF · 241 KB</span>
+                <h3>Open-Source Engine &amp; CLI</h3>
+                <span class="file-badge">GitHub · MIT</span>
               </div>
-              <p>Compiled 5-page two-column technical manuscript covering the axiomatic rule definition, 275.8k continuum audit, 13-observable pulls, and 7 falsifiable predictions.</p>
-            </div>
-            <a href="/downloads/bako-toe-paper.pdf" class="btn btn-primary" download>Download Paper PDF</a>
-          </div>
-
-          <div class="card download-card">
-            <div>
-              <div class="download-header">
-                <h3>CLI Engine &amp; Test Suite</h3>
-                <span class="file-badge">TAR.GZ · 1.0 MB</span>
-              </div>
-              <p>Complete source archive (<code>v1.0.0</code>) containing the Rust <code>PyO3</code> hypergraph engine, Metal GPU <code>mlx</code> physics modules, <code>toe</code> CLI, and 23-test suite.</p>
-            </div>
-            <a href="/downloads/bako-toe-engine-v1.0.0.tar.gz" class="btn btn-primary" download>Download Engine v1.0.0</a>
-          </div>
-
-          <div class="card download-card">
-            <div>
-              <div class="download-header">
-                <h3>LaTeX / arXiv Bundle</h3>
-                <span class="file-badge">TAR.GZ · 89 KB</span>
-              </div>
-              <p>Publication-ready LaTeX source (<code>main.tex</code>, <code>main.bbl</code>, <code>references.bib</code>, and vector PDF figures) ready for TeXLive, Tectonic, or Overleaf.</p>
-            </div>
-            <a href="/downloads/bako-toe-arxiv-source.tar.gz" class="btn btn-secondary" download>Download LaTeX Source</a>
-          </div>
-
-          <div class="card download-card">
-            <div>
-              <div class="download-header">
-                <h3>Forward Predictions Data</h3>
-                <span class="file-badge">JSON · 7.4 KB</span>
-              </div>
-              <p>Machine-readable output of <code>toe forward-predictions</code> including neutrino masses, proton lifetime, CMB <code>r</code>, CPL dark energy, Gate 19 DM, and Gate 20 BH shells.</p>
-            </div>
-            <a href="/downloads/g0015_forward_predictions.json" class="btn btn-secondary" download>Download Predictions JSON</a>
-          </div>
-
-          <div class="card download-card">
-            <div>
-              <div class="download-header">
-                <h3>Adjudication Report</h3>
-                <span class="file-badge">JSON · 76 KB</span>
-              </div>
-              <p>Full tournament telemetry, genome rewrite tables, continuum scaling metrics, and per-observable sigma pulls for <code>g0015_0138_lmu</code> and runner-up rules.</p>
-            </div>
-            <a href="/downloads/real_rule_adjudication_report.json" class="btn btn-secondary" download>Download Adjudication JSON</a>
-          </div>
-
-          <div class="card download-card">
-            <div>
-              <div class="download-header">
-                <h3>Smooth 3D &amp; Tournament Reports</h3>
-                <span class="file-badge">JSON + CSV</span>
-              </div>
-              <p>21-gate smooth Riemannian <code>S³</code> + embedded-pocket report (<code>s3_smooth_178718</code>) alongside the 64-genome tournament leaderboard and build script.</p>
+              <p>Public repository (<code>lbakas/toe</code>) containing the Rust <code>PyO3</code> core, Apple Metal <code>mlx</code> physics modules, 3D WebGL viewer, and 24-test calibration suite.</p>
             </div>
             <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-              <a href="/downloads/smooth_space_21gate_report.json" class="btn btn-secondary btn-sm" download>Smooth 21-Gate JSON</a>
-              <a href="/downloads/tournament_leaderboard.csv" class="btn btn-secondary btn-sm" download>Leaderboard CSV</a>
-              <a href="/downloads/reproduce_all.sh" class="btn btn-secondary btn-sm" download>reproduce_all.sh</a>
+              <a href="https://github.com/lbakas/toe" class="btn btn-primary btn-sm" style="color:#fff;" target="_blank" rel="noopener">GitHub Repository ↗</a>
+              <a href="https://github.com/lbakas/toe/releases/tag/v1.1.0" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Release v1.1.0 ↗</a>
+            </div>
+          </div>
+
+          <div class="card download-card">
+            <div>
+              <div class="download-header">
+                <h3>Research Paper &amp; LaTeX</h3>
+                <span class="file-badge">PDF + TeX</span>
+              </div>
+              <p>Compiled two-column technical manuscript (<code>246 KB</code>) plus the complete arXiv LaTeX &amp; vector PDF figure source bundle ready for TeXLive, Tectonic, or Overleaf.</p>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a href="/downloads/paper/bako-toe-paper.pdf" class="btn btn-primary btn-sm" style="color:#fff;" download>Paper PDF</a>
+              <a href="/downloads/paper/bako-toe-arxiv-source.tar.gz" class="btn btn-secondary btn-sm" download>arXiv Source (.tar.gz)</a>
+            </div>
+          </div>
+
+          <div class="card download-card">
+            <div>
+              <div class="download-header">
+                <h3>Smooth 3D Space Dataset</h3>
+                <span class="file-badge">JSON + CSV</span>
+              </div>
+              <p>Gate 21 smooth Riemannian <code>S³</code> report (<code>s3_smooth_178718</code>, <code>21/21</code> gates, <code>65,536</code>-simplex continuum) and embedded horizon pocket (<code>pocket_smooth_036286</code>).</p>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a href="/downloads/datasets/smooth_space_21gate_report.json" class="btn btn-secondary btn-sm" download>21-Gate JSON</a>
+              <a href="/downloads/datasets/smooth_space_leaderboard.csv" class="btn btn-secondary btn-sm" download>Leaderboard CSV</a>
+            </div>
+          </div>
+
+          <div class="card download-card">
+            <div>
+              <div class="download-header">
+                <h3>Chiral Foam Tournament</h3>
+                <span class="file-badge">JSON + CSV</span>
+              </div>
+              <p>20-gate adjudication telemetry, <code>275,778</code>-hyperedge continuum audit, and 64-genome tournament leaderboard for <code>g0015_0138_lmu</code> (<code>χ²/dof = 0.50</code>).</p>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a href="/downloads/datasets/real_rule_adjudication_report.json" class="btn btn-secondary btn-sm" download>Adjudication JSON</a>
+              <a href="/downloads/datasets/tournament_leaderboard.csv" class="btn btn-secondary btn-sm" download>Tournament CSV</a>
+            </div>
+          </div>
+
+          <div class="card download-card">
+            <div>
+              <div class="download-header">
+                <h3>2026–2035 Predictions</h3>
+                <span class="file-badge">JSON · 7.4 KB</span>
+              </div>
+              <p>Zero-free-parameter output of <code>toe forward-predictions</code> across neutrino masses, proton lifetime, LiteBIRD <code>r</code>, DESI dark energy, and <code>Z_2</code> knot dark matter.</p>
+            </div>
+            <a href="/downloads/datasets/g0015_forward_predictions.json" class="btn btn-secondary btn-sm" download>Download Predictions JSON</a>
+          </div>
+
+          <div class="card download-card">
+            <div>
+              <div class="download-header">
+                <h3>3D WebGL &amp; Reproducibility</h3>
+                <span class="file-badge">JS + Script</span>
+              </div>
+              <p>Conformal stereographic <code>S³ → B³</code> and geodesic 3D graph bundles powering the live explorer, plus the automated reproducibility script on GitHub.</p>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a href="/sim_data_smooth.js" class="btn btn-secondary btn-sm" download="sim_data_smooth.js">Smooth 3D (.js)</a>
+              <a href="/sim_data.js" class="btn btn-secondary btn-sm" download="sim_data.js">Foam 3D (.js)</a>
+              <a href="https://github.com/lbakas/toe/blob/main/paper/reproduce_all.sh" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">reproduce_all.sh ↗</a>
             </div>
           </div>
         </div>
