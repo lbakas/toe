@@ -509,6 +509,13 @@ fn simulate_genome_deep_json(
             .flat_map(|ev| ev.parent_events.iter().map(move |&p| (p, ev.id)))
             .collect();
 
+        let hyperedges_export: Vec<Vec<u32>> = evo
+            .final_graph
+            .alive_edge_ids
+            .iter()
+            .map(|&eid| evo.final_graph.edges[eid as usize].nodes.clone())
+            .collect();
+
         let payload = serde_json::json!({
             "rule_name": genome.id,
             "decorated": evo.final_graph.decorated,
@@ -516,6 +523,7 @@ fn simulate_genome_deep_json(
             "history": evo.history,
             "geometry": geom,
             "vertices": proj.vertices,
+            "hyperedges_nodes": hyperedges_export,
             "projected_links": projected_links,
             "causal_links": causal_links,
             "num_causal_events": evo.causal_dag.events.len(),

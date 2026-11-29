@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
 
 use serde::{Deserialize, Serialize};
 
-use crate::engine::step_foliation;
+use crate::engine::{step_foliation, step_stellar_3d};
 use crate::geometry::build_spatial_projection;
 use crate::model::{GaugeCouplingMode, GaugeRegister, Hypergraph, RewriteRule};
 use crate::search::RuleGenome;
@@ -78,7 +78,11 @@ pub fn analyze_combinatorial_matter(
         if hg.num_alive_edges() >= max_edges || hg.num_alive_edges() == 0 {
             break;
         }
-        step_foliation(&mut hg, &grow_rule, None, 1024, false);
+        if genome.stellar_3d {
+            step_stellar_3d(&mut hg, coupling, genome.braid_variant, None, 1024, false, genome.valence_cap);
+        } else {
+            step_foliation(&mut hg, &grow_rule, None, 1024, false);
+        }
         if let Some(ref ar) = anneal_rule {
             if s % anneal_period == 0 && hg.num_alive_edges() > 4 {
                 step_foliation(&mut hg, ar, None, 512, false);
@@ -101,7 +105,11 @@ pub fn analyze_combinatorial_matter(
         }
         let prev_adj = build_vertex_id_neighbors(&hg);
 
-        let mut evs = step_foliation(&mut hg, &grow_rule, None, 1024, false);
+        let mut evs = if genome.stellar_3d {
+            step_stellar_3d(&mut hg, coupling, genome.braid_variant, None, 1024, false, genome.valence_cap)
+        } else {
+            step_foliation(&mut hg, &grow_rule, None, 1024, false)
+        };
         if let Some(ref ar) = anneal_rule {
             if (warmup_steps + s) % anneal_period == 0 && hg.num_alive_edges() > 4 {
                 evs += step_foliation(&mut hg, ar, None, 512, false);

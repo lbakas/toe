@@ -202,7 +202,8 @@ def probe_z2_topological_dark_matter_relic_gpu(
     omega_dm_h2 = float(omega_b_h2 * omega_dm_over_b)
 
     # Verify Equivalence Principle: localized dark-matter mass curves photon geodesics identically to baryon mass!
-    grav_dm = probe_gravitational_shapiro_lensing_gpu(cpx, defect_mass=min(1.5, 0.25 * dm_over_mp), steps=44)
+    dm_lens_steps = 64 if int(cpx.get("num_plaquettes_2d", 0)) > 12000 else 44
+    grav_dm = probe_gravitational_shapiro_lensing_gpu(cpx, defect_mass=min(1.5, 0.25 * dm_over_mp), steps=dm_lens_steps)
     grav_equiv_ok = bool(grav_dm["shapiro_time_delay"] > 0.0 and grav_dm["lensing_deflection_toward_mass"] > 0.0)
 
     # --- 5. Higgs-Portal Spin-Independent Nucleon Cross Section `sigma_SI(chi N)` ---

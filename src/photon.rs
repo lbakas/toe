@@ -181,6 +181,45 @@ pub fn extract_hypergraph_2complex(
             continue;
         }
 
+        // 5-ary tagged 3-simplex `(v0, v1, v2, v3, v_tag)` (3D smooth simplicial manifold):
+        // extract all 4 oriented boundary triangles `(v0,v1,v2), (v0,v2,v3), (v0,v3,v1), (v1,v3,v2)`!
+        if raw_nodes.len() == 5 {
+            let u0 = v_to_idx[&raw_nodes[0]];
+            let u1 = v_to_idx[&raw_nodes[1]];
+            let u2 = v_to_idx[&raw_nodes[2]];
+            let u3 = v_to_idx[&raw_nodes[3]];
+            let utag = v_to_idx[&raw_nodes[4]];
+            if u0 != u1
+                && u0 != u2
+                && u0 != u3
+                && u1 != u2
+                && u1 != u3
+                && u2 != u3
+                && (utag == u0 || utag == u1 || utag == u2 || utag == u3)
+            {
+                let tet_faces = [
+                    [u0, u1, u2],
+                    [u0, u2, u3],
+                    [u0, u3, u1],
+                    [u1, u3, u2],
+                ];
+                for tri in tet_faces {
+                    let mut boundary = vec![
+                        get_or_insert_edge(tri[0], tri[1]),
+                        get_or_insert_edge(tri[1], tri[2]),
+                        get_or_insert_edge(tri[2], tri[0]),
+                    ];
+                    boundary.sort_by_key(|&(eidx, _)| eidx);
+                    let neg_b: Vec<(usize, i8)> = boundary.iter().map(|&(e, s)| (e, -s)).collect();
+                    if !seen_plaq_signatures.contains(&boundary) && !seen_plaq_signatures.contains(&neg_b) {
+                        seen_plaq_signatures.insert(boundary.clone());
+                        plaquettes.push(boundary);
+                    }
+                }
+                continue;
+            }
+        }
+
         // Map to dense vertex indices and check that consecutive vertices around the closed cycle are distinct
         let cycle: Vec<usize> = raw_nodes.iter().map(|v| v_to_idx[v]).collect();
         let k = cycle.len();

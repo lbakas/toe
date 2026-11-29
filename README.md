@@ -63,7 +63,10 @@ High-performance hybrid **Rust (`PyO3` + `rayon`) + Apple Metal GPU (`mlx`) + Py
 # Validate Top-5 MRQ rules across 10k-30k hyperedges and run 4-way falsification ablations
 .venv/bin/toe mrq-validate --output-dir runs/overnight_mrq --top-k 5 --scales 10000,20000,30000
 
-# Run the full 10-test physics & calibration suite
+# Discover & audit 21-gate Smooth Riemannian 3-Manifold rules (global S^3 + embedded horizon pocket)
+.venv/bin/toe smooth-search --variants 100 --top-k-deep 6 --output-dir runs/smooth_space_v6 --export-viewer public/sim_data_smooth.js
+
+# Run the full 24-test physics, negative-control & smooth-3-manifold calibration suite
 .venv/bin/pytest -v
 ```
 

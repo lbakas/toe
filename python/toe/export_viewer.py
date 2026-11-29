@@ -31,11 +31,36 @@ def compute_3d_spectral_embedding(num_vertices: int, projected_links: list) -> n
     norm_lap = csr_matrix(np.eye(num_vertices, dtype=np.float32)) - (d_half @ adj @ d_half)
 
     try:
-        k = min(4, num_vertices - 1)
-        max_it = 220 if num_vertices > 2500 else 600
-        tol_val = 4e-3 if num_vertices > 2500 else 1e-3
-        _, vecs = eigsh(norm_lap, k=k, which="SM", maxiter=max_it, tol=tol_val)
-        coords = vecs[:, 1:4] if vecs.shape[1] >= 4 else np.pad(vecs[:, 1:], ((0, 0), (0, 4 - vecs.shape[1])))
+        k = min(5, num_vertices - 1)
+        max_it = 280 if num_vertices > 2500 else 600
+        tol_val = 3e-3 if num_vertices > 2500 else 1e-3
+        v0_det = np.sin(np.arange(1, num_vertices + 1, dtype=np.float32) * 0.618034)
+        evals, vecs = eigsh(norm_lap, k=k, which="SM", v0=v0_det, maxiter=max_it, tol=tol_val)
+        order = np.argsort(evals)
+        evals = evals[order]
+        vecs = vecs[:, order]
+        # Detect closed 3-sphere S^3 manifolds in R^4 (4-fold near-degenerate fundamental shell lambda_1..lambda_4)
+        # and unfold without hemisphere overlap via conformal stereographic projection S^3 -> B^3 subset R^3!
+        if (
+            vecs.shape[1] >= 5
+            and evals[1] > 1e-5
+            and evals[4] <= 1.28 * evals[1]
+        ):
+            v4 = vecs[:, 1:5].astype(np.float64)
+            v4 -= np.mean(v4, axis=0, keepdims=True)
+            r4 = np.linalg.norm(v4, axis=1, keepdims=True)
+            u4 = v4 / np.maximum(r4, 1e-8)
+            # Rotate R^4 basis deterministically so vertex 0 sits at south pole (0,0,0,-1), far from stereographic north pole +1!
+            south_target = np.array([0.0, 0.0, 0.0, -1.0], dtype=np.float64)
+            diff_h = u4[0] - south_target
+            nh = float(np.linalg.norm(diff_h))
+            if nh > 1e-8:
+                hh = diff_h / nh
+                u4 = u4 - 2.0 * np.outer(u4 @ hh, hh)
+            denom = 1.52 - u4[:, 3:4]
+            coords = (u4[:, 0:3] / denom).astype(np.float32)
+        else:
+            coords = vecs[:, 1:4] if vecs.shape[1] >= 4 else np.pad(vecs[:, 1:], ((0, 0), (0, 4 - vecs.shape[1])))
     except Exception:
         rng = np.random.default_rng(7)
         coords = rng.normal(size=(num_vertices, 3))

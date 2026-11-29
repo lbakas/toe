@@ -30,6 +30,7 @@ from toe.sm_quant_confinement import run_sm_10gate_search
 from toe.frontier_13gate import run_frontier_13gate_search
 from toe.real_rule_adjudicator import run_real_rule_identification_tournament
 from toe.forward_predictions import save_forward_predictions_report
+from toe.smooth_manifold_search import run_smooth_space_discovery
 
 
 def cmd_list(_args: argparse.Namespace) -> None:
@@ -486,6 +487,37 @@ def cmd_forward_predictions(args: argparse.Namespace) -> None:
     print(json.dumps(preds, indent=2), flush=True)
 
 
+def cmd_smooth_search(args: argparse.Namespace) -> None:
+    out_dir = Path(args.output_dir).resolve()
+    viewer_js = Path(args.export_viewer).resolve() if args.export_viewer else None
+    rep = run_smooth_space_discovery(
+        num_variants_per_family=args.variants,
+        top_k_deep=args.top_k_deep,
+        output_dir=out_dir,
+        export_viewer_js=viewer_js,
+        rng_seed=args.seed,
+    )
+    bs = rep["best_smooth_universe"]
+    bg = rep["best_global_s3_universe"]
+    be = rep["best_embedded_pocket_universe"]
+    c65 = rep["continuum_65k_verification"]
+    print(
+        f"\n=== 21-Gate Smooth Riemannian 3-Manifold Discovery Complete ({rep['elapsed_sec']}s) ===\n"
+        f"Variants Screened       : {rep['total_smooth_variants_screened']} | Deep 21-Gate Audits: {rep['deep_21gate_evaluated']}\n"
+        f"Best Smooth Universe    : {bs['id']} ({bs['gates_21_passed_count']}/21 Gates | {bs['smoothness_mode']} | "
+        f"S2_int={bs['interior_s2_link_fraction']*100:.1f}% | d_S={bs['d_spectral_ir']:.3f} | chi^2/dof={bs['chi2_reduced_13obs']:.3f})\n"
+        f"Best Global S^3 Rule    : {bg['id']} ({bg['gates_21_passed_count']}/21 Gates | S2_glob={bg['global_s2_link_fraction']*100:.1f}%)\n"
+        + (
+            f"Best Embedded Pocket    : {be['id']} ({be['gates_21_passed_count']}/21 Gates | "
+            f"pocket={be['smooth_pocket_vertices']}/{be['vertices']} vertices = {be['smooth_pocket_fraction']*100:.1f}%)\n"
+            if be
+            else ""
+        )
+        + f"65k Continuum Audit     : E={c65['hyperedges']:,} (V={c65['vertices']:,}) | max_deg={c65['max_degree']} | "
+        f"S2_links={c65['global_s2_link_fraction']*100:.1f}% | d_S={c65['d_spectral_ir']:.3f}\n"
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="toe", description="Hypergraph Physics Engine (Rust + Metal MLX)")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -614,6 +646,16 @@ def main() -> None:
     )
     p_fp.add_argument("--output-json", default="runs/real_rule_tournament_v5/g0015_forward_predictions.json")
 
+    p_ss = sub.add_parser(
+        "smooth-search",
+        help="Discover & audit 21-gate Smooth Riemannian 3-Manifold rules (global S^3 + embedded horizon interior)",
+    )
+    p_ss.add_argument("--variants", type=int, default=160)
+    p_ss.add_argument("--top-k-deep", type=int, default=6)
+    p_ss.add_argument("--seed", type=int, default=20261215)
+    p_ss.add_argument("--output-dir", default="runs/smooth_space_v6")
+    p_ss.add_argument("--export-viewer", default="public/sim_data_smooth.js")
+
     args = parser.parse_args()
     if args.command == "list":
         cmd_list(args)
@@ -645,6 +687,8 @@ def main() -> None:
         cmd_identify_real_rule(args)
     elif args.command == "forward-predictions":
         cmd_forward_predictions(args)
+    elif args.command == "smooth-search":
+        cmd_smooth_search(args)
 
 
 if __name__ == "__main__":

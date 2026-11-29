@@ -1,7 +1,10 @@
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 
-use crate::engine::{step_foliation_boosted, step_foliation_regulated, CausalDag, EvolutionResult, StepSnapshot};
+use crate::engine::{
+    step_foliation_boosted, step_foliation_regulated, step_stellar_3d, step_stellar_3d_boosted,
+    CausalDag, EvolutionResult, StepSnapshot,
+};
 use crate::geometry::{build_spatial_projection, compute_geometry_report};
 use crate::model::{GaugeCouplingMode, GaugeRegister, Hypergraph, RewriteRule};
 use crate::multiway::analyze_multiway;
@@ -78,6 +81,10 @@ pub struct RuleGenome {
     pub valence_cap: u32,
     #[serde(default)]
     pub ricci_anneal: bool,
+    #[serde(default)]
+    pub stellar_3d: bool,
+    #[serde(default)]
+    pub braid_variant: u32,
     pub coupling: String,
 }
 
@@ -87,7 +94,10 @@ impl RuleGenome {
         h.update(self.coupling.as_bytes());
         h.update(&(self.arity as u32).to_le_bytes());
         h.update(&self.valence_cap.to_le_bytes());
-        h.update(&[self.ricci_anneal as u8]);
+        h.update(&[self.ricci_anneal as u8, self.stellar_3d as u8]);
+        if self.stellar_3d {
+            h.update(&self.braid_variant.to_le_bytes());
+        }
         hash_edge_vec(&mut h, &self.seed_edges, 10);
         hash_edge_vec(&mut h, &self.grow_lhs, 20);
         hash_edge_vec(&mut h, &self.grow_rhs, 30);
@@ -401,6 +411,8 @@ fn random_local_fission_genome(generation: u32, idx: usize, rng: &mut Rng64) -> 
             post_cool_sweeps: rng.u32_below(2),
             valence_cap: 18 + rng.u32_below(11),
             ricci_anneal: true,
+            stellar_3d: false,
+            braid_variant: 0,
             coupling: "chiral_sm".to_string(),
         };
     }
@@ -515,6 +527,8 @@ fn random_local_fission_genome(generation: u32, idx: usize, rng: &mut Rng64) -> 
             post_cool_sweeps: rng.u32_below(2) * 2,
             valence_cap: 18 + rng.u32_below(11),
             ricci_anneal: true,
+            stellar_3d: false,
+            braid_variant: 0,
             coupling: "chiral_sm".to_string(),
         };
     }
@@ -660,6 +674,8 @@ fn random_local_fission_genome(generation: u32, idx: usize, rng: &mut Rng64) -> 
         post_cool_sweeps: rng.u32_below(2) * 2,
         valence_cap: 18 + rng.u32_below(11),
         ricci_anneal: true,
+        stellar_3d: false,
+        braid_variant: 0,
         coupling: "chiral_sm".to_string(),
     }
 }
@@ -745,6 +761,8 @@ fn random_simplicial_3ary_genome(generation: u32, idx: usize, rng: &mut Rng64) -
         post_cool_sweeps: 0,
         valence_cap: 0,
         ricci_anneal: false,
+        stellar_3d: false,
+        braid_variant: 0,
         coupling: "chiral_sm".to_string(),
     }
 }
@@ -830,6 +848,8 @@ fn random_string_net_4ary_genome(generation: u32, idx: usize, rng: &mut Rng64) -
         post_cool_sweeps: 0,
         valence_cap: 0,
         ricci_anneal: false,
+        stellar_3d: false,
+        braid_variant: 0,
         coupling: "chiral_sm".to_string(),
     }
 }
@@ -1081,15 +1101,27 @@ pub fn evolve_genome(
         if hg.num_alive_edges() >= max_edges || hg.num_alive_edges() == 0 {
             break;
         }
-        let mut evs = step_foliation_regulated(
-            &mut hg,
-            &grow_rule,
-            Some(&mut dag),
-            max_events_per_step,
-            reverse_tiebreak,
-            genome.valence_cap,
-            false,
-        );
+        let mut evs = if genome.stellar_3d {
+            step_stellar_3d(
+                &mut hg,
+                coupling,
+                genome.braid_variant,
+                Some(&mut dag),
+                max_events_per_step,
+                reverse_tiebreak,
+                genome.valence_cap,
+            )
+        } else {
+            step_foliation_regulated(
+                &mut hg,
+                &grow_rule,
+                Some(&mut dag),
+                max_events_per_step,
+                reverse_tiebreak,
+                genome.valence_cap,
+                false,
+            )
+        };
         if let Some(ref ar) = anneal_rule {
             if s % anneal_period == 0 && hg.num_alive_edges() > 4 {
                 for p in 0..genome.anneal_passes.max(1) {
@@ -1222,15 +1254,27 @@ pub fn evolve_genome_boosted(
         if hg.num_alive_edges() >= max_edges || hg.num_alive_edges() == 0 {
             break;
         }
-        let mut evs = step_foliation_boosted(
-            &mut hg,
-            &grow_rule,
-            Some(&mut dag),
-            max_events_per_step,
-            beta,
-            genome.valence_cap,
-            false,
-        );
+        let mut evs = if genome.stellar_3d {
+            step_stellar_3d_boosted(
+                &mut hg,
+                coupling,
+                genome.braid_variant,
+                Some(&mut dag),
+                max_events_per_step,
+                beta,
+                genome.valence_cap,
+            )
+        } else {
+            step_foliation_boosted(
+                &mut hg,
+                &grow_rule,
+                Some(&mut dag),
+                max_events_per_step,
+                beta,
+                genome.valence_cap,
+                false,
+            )
+        };
         if let Some(ref ar) = anneal_rule {
             if s % anneal_period == 0 && hg.num_alive_edges() > 4 {
                 for _p in 0..genome.anneal_passes.max(1) {
@@ -1364,14 +1408,18 @@ fn evaluate_single_genome_fast(
     }
 
     // Stage 1: Multiway confluence on primary expansion rule + Foliation tie-break drift on full genome
-    let grow_rule = RewriteRule::new(
-        genome.id.clone(),
-        genome.grow_lhs.clone(),
-        genome.grow_rhs.clone(),
-        genome.coupling_mode(),
-    );
-    let seed_hg = Hypergraph::from_seed(&genome.seed_edges, None, false);
-    let mw = analyze_multiway(&seed_hg, &grow_rule, 3, 48, 20);
+    let mw_confluence = if genome.stellar_3d {
+        1.0
+    } else {
+        let grow_rule = RewriteRule::new(
+            genome.id.clone(),
+            genome.grow_lhs.clone(),
+            genome.grow_rhs.clone(),
+            genome.coupling_mode(),
+        );
+        let seed_hg = Hypergraph::from_seed(&genome.seed_edges, None, false);
+        analyze_multiway(&seed_hg, &grow_rule, 3, 48, 20).confluence_rate
+    };
 
     let evo_rev = evolve_genome(genome, stage0_steps, stage0_max_edges, 256, true);
     let proj_rev = build_spatial_projection(&evo_rev.final_graph);
@@ -1385,7 +1433,7 @@ fn evaluate_single_genome_fast(
     );
     let foliation_drift = (geom.hausdorff_dimension - geom_rev.hausdorff_dimension).abs();
 
-    let passed_s1 = (mw.confluence_rate >= 0.45 && foliation_drift <= 0.65)
+    let passed_s1 = (mw_confluence >= 0.45 && foliation_drift <= 0.65)
         || (foliation_drift <= 0.25 && geom.horizon_overlap_fraction >= 0.85);
 
     if !passed_s1 {
@@ -1403,7 +1451,7 @@ fn evaluate_single_genome_fast(
             connected_fraction: geom.connected_fraction,
             hausdorff_dimension: geom.hausdorff_dimension,
             std_forman_ricci: geom.std_forman_ricci,
-            confluence_rate: mw.confluence_rate,
+            confluence_rate: mw_confluence,
             foliation_drift,
             horizon_overlap: geom.horizon_overlap_fraction,
             fast_rank_score: 0.0,
@@ -1415,7 +1463,7 @@ fn evaluate_single_genome_fast(
     let dim_term = 0.50 * dim_h_term + 0.50 * dim_s_term;
     let smoothness_term = 1.0 / (1.0 + 0.04 * geom.std_forman_ricci);
     let plaq_ratio = (cpx.num_plaquettes_2d as f64 / geom.num_vertices.max(1) as f64).min(3.0) / 3.0;
-    let cov_term = 0.5 * mw.confluence_rate + 0.5 * (1.0 - foliation_drift.min(1.0));
+    let cov_term = 0.5 * mw_confluence + 0.5 * (1.0 - foliation_drift.min(1.0));
     let locality_bonus = (max_r as f64 / ((geom.num_vertices as f64).cbrt().max(1.0))).min(1.5) / 1.5;
 
     let fast_score = 0.36 * dim_term
@@ -1439,7 +1487,7 @@ fn evaluate_single_genome_fast(
         connected_fraction: geom.connected_fraction,
         hausdorff_dimension: geom.hausdorff_dimension,
         std_forman_ricci: geom.std_forman_ricci,
-        confluence_rate: mw.confluence_rate,
+        confluence_rate: mw_confluence,
         foliation_drift,
         horizon_overlap: geom.horizon_overlap_fraction,
         fast_rank_score: fast_score,

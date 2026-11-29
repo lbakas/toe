@@ -61,6 +61,11 @@ from toe.real_rule_adjudicator import (
 from toe.forward_predictions import compute_forward_predictions, get_crowned_real_universe_genome
 from toe.dark_matter_relic import probe_z2_topological_dark_matter_relic_gpu
 from toe.black_hole_thermodynamics import probe_bekenstein_hawking_horizon_entropy_gpu
+from toe.smooth_manifold_search import (
+    build_seed_16cell_s3,
+    build_seed_embedded_horizon_pocket,
+    probe_smooth_riemannian_3manifold,
+)
 
 
 def test_su2_and_su3_unitary_group_representations():
@@ -738,6 +743,80 @@ def test_bekenstein_hawking_area_law_page_curve_and_hawking_temperature():
     assert bh["page_curve_turnover_verified"] is True
     assert bh["negative_specific_heat_verified"] is True
     assert bh["gate_20_bh_entropy_passed"] is True
+
+
+def test_smooth_riemannian_3manifold_gate21_and_embedded_interior():
+    """Verify Gate 21 (`probe_smooth_riemannian_3manifold`) across all three topological regimes:
+    1. Negative control: 4-ary branched surface foam (`g0015_0138_lmu`) is rejected (`gate_21_smooth_space_passed is False`),
+    2. Global closed S^3 3-manifold (`stellar_3d = True`, 16-cell seed): `100%` PL 3-manifold closure,
+       `100%` S^2 vertex links (`chi == 2`), `d_S_ir ~ 3.0`, and `max_degree <= 26`,
+    3. Embedded smooth 3D interior (`build_seed_embedded_horizon_pocket`): `100%` interior S^2 vertex links
+       surrounded by a compact outer causal horizon boundary (`smoothness_mode == 'embedded_smooth_3d_interior'`).
+    """
+    from toe.gpu_diagnostics import compute_gpu_physics_observables
+
+    # 1. Branched 2-complex foam negative control (`g0015_0138_lmu`)
+    g15 = get_crowned_real_universe_genome()
+    sim15 = json.loads(_core.simulate_genome_deep_json(json.dumps(g15), max_steps=12, max_edges=1800))
+    gpu15 = compute_gpu_physics_observables(sim15)
+    g21_foam = probe_smooth_riemannian_3manifold(
+        sim15,
+        d_hausdorff=float(sim15["geometry"]["hausdorff_dimension"]),
+        d_spectral_ir=float(gpu15["spectral"]["spectral_dimension_ir"]),
+    )
+    assert g21_foam["smoothness_mode"] == "branched_2complex_foam"
+    assert g21_foam["gate_21_smooth_space_passed"] is False
+
+    # 2. Global closed smooth S^3 3-manifold rule
+    g_s3 = {
+        "id": "cal_s3_smooth",
+        "generation": 1,
+        "lineage": "stellar_amp_global_s3",
+        "arity": 5,
+        "seed_edges": build_seed_16cell_s3(),
+        "grow_lhs": [[0, 1, 2, 3, 0]],
+        "grow_rhs": [[0, 4, 1, 2, 4], [3, 4, 2, 1, 4]],
+        "anneal_lhs": None,
+        "anneal_rhs": None,
+        "anneal_every": 3,
+        "anneal_passes": 1,
+        "post_cool_sweeps": 0,
+        "valence_cap": 28,
+        "ricci_anneal": False,
+        "stellar_3d": True,
+        "braid_variant": 178718,
+        "coupling": "chiral_sm",
+    }
+    sim_s3 = json.loads(_core.simulate_genome_deep_json(json.dumps(g_s3), max_steps=9, max_edges=9000))
+    gpu_s3 = compute_gpu_physics_observables(sim_s3)
+    g21_s3 = probe_smooth_riemannian_3manifold(
+        sim_s3,
+        d_hausdorff=float(sim_s3["geometry"]["hausdorff_dimension"]),
+        d_spectral_ir=float(gpu_s3["spectral"]["spectral_dimension_ir"]),
+    )
+    assert int(sim_s3["geometry"]["max_degree"]) <= 26
+    assert g21_s3["manifold_2face_fraction"] == 1.0
+    assert g21_s3["global_s2_link_fraction"] == 1.0
+    assert g21_s3["smooth_pocket_fraction"] == 1.0
+    assert 2.65 <= float(gpu_s3["spectral"]["spectral_dimension_ir"]) <= 3.40
+    assert g21_s3["smoothness_mode"] == "global_closed_s3_manifold"
+    assert g21_s3["gate_21_smooth_space_passed"] is True
+
+    # 3. Embedded smooth 3D spatial interior bounded by a 2-sphere causal horizon
+    g_emb = dict(g_s3, id="cal_pocket_smooth", seed_edges=build_seed_embedded_horizon_pocket())
+    sim_emb = json.loads(_core.simulate_genome_deep_json(json.dumps(g_emb), max_steps=9, max_edges=9000))
+    gpu_emb = compute_gpu_physics_observables(sim_emb)
+    g21_emb = probe_smooth_riemannian_3manifold(
+        sim_emb,
+        d_hausdorff=float(sim_emb["geometry"]["hausdorff_dimension"]),
+        d_spectral_ir=float(gpu_emb["spectral"]["spectral_dimension_ir"]),
+    )
+    assert g21_emb["interior_s2_link_fraction"] == 1.0
+    assert 0.75 <= g21_emb["global_s2_link_fraction"] < 0.99
+    assert g21_emb["smooth_pocket_vertices"] >= 1000
+    assert g21_emb["smoothness_mode"] == "embedded_smooth_3d_interior"
+    assert g21_emb["gate_21_smooth_space_passed"] is True
+
 
 
 

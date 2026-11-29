@@ -831,3 +831,360 @@ pub fn run_cosmology(
         history,
     }
 }
+
+/// Discover locally closed, conforming 3D refinement edge stars on 5-ary tagged 3-simplices `(v0, v1, v2, v3, v_tag)`.
+/// A local edge star `{u, v}` is ready to bisect iff every alive 3-simplex containing both `u` and `v`
+/// designates `{v0, v3} == {u, v}` as its active refinement edge (Arnold-Mukherjee-Pouliot local conformity).
+pub fn find_stellar_3d_matches(
+    hg: &Hypergraph,
+    max_matches: usize,
+    reverse_tiebreak: bool,
+    valence_cap: u32,
+) -> Vec<(u32, (u32, u32), Vec<u32>)> {
+    let mut all_edge_inc: std::collections::HashMap<(u32, u32), usize> =
+        std::collections::HashMap::with_capacity(hg.alive_edge_ids.len() * 2);
+    let mut star_groups: std::collections::HashMap<(u32, u32), (u32, Vec<u32>)> =
+        std::collections::HashMap::with_capacity(hg.alive_edge_ids.len() / 2 + 4);
+
+    for &eid in &hg.alive_edge_ids {
+        let e = &hg.edges[eid as usize];
+        if !e.alive || e.nodes.len() < 5 {
+            continue;
+        }
+        let v0 = e.nodes[0];
+        let v1 = e.nodes[1];
+        let v2 = e.nodes[2];
+        let v3 = e.nodes[3];
+        if v0 == v1 || v0 == v2 || v0 == v3 || v1 == v2 || v1 == v3 || v2 == v3 {
+            continue;
+        }
+        let verts = [v0, v1, v2, v3];
+        for i in 0..4 {
+            for j in (i + 1)..4 {
+                let key = if verts[i] < verts[j] {
+                    (verts[i], verts[j])
+                } else {
+                    (verts[j], verts[i])
+                };
+                *all_edge_inc.entry(key).or_insert(0) += 1;
+            }
+        }
+        let ref_key = if v0 < v3 { (v0, v3) } else { (v3, v0) };
+        let entry = star_groups.entry(ref_key).or_insert((0, Vec::with_capacity(6)));
+        if e.birth_step > entry.0 {
+            entry.0 = e.birth_step;
+        }
+        entry.1.push(eid);
+    }
+
+    let mut ready: Vec<(u32, (u32, u32), Vec<u32>)> = Vec::new();
+    for (ref_key, (max_birth, mut eids)) in star_groups {
+        let total_inc = all_edge_inc.get(&ref_key).copied().unwrap_or(0);
+        if eids.len() < 2 || eids.len() != total_inc {
+            continue;
+        }
+        if valence_cap > 0 {
+            // Convert 1-skeleton degree cap (`valence_cap`) to 3D tetrahedral incidence ceiling (`~2 * valence_cap`):
+            // regulates older core vertices (`z_grav > 0`) when tight while allowing smooth degree-26 S^3 lattices!
+            let cap_tets = (valence_cap as usize).saturating_mul(2).max(28);
+            let mut over_cap = false;
+            for &eid in &eids {
+                let nds = &hg.edges[eid as usize].nodes;
+                for &lv in &[nds[1], nds[2]] {
+                    let cur_inc = hg.vertex_adj.get(lv as usize).map_or(0, |a| a.len());
+                    if cur_inc + 2 > cap_tets {
+                        over_cap = true;
+                        break;
+                    }
+                }
+                if over_cap {
+                    break;
+                }
+            }
+            if over_cap {
+                continue;
+            }
+        }
+        eids.sort_unstable();
+        ready.push((max_birth, ref_key, eids));
+    }
+
+    if reverse_tiebreak {
+        ready.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| b.1.cmp(&a.1)));
+    } else {
+        ready.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(&b.1)));
+    }
+    if ready.len() > max_matches {
+        ready.truncate(max_matches);
+    }
+    ready
+}
+
+/// Apply a single 3D stellar edge-star bisection with exact Arnold-Mukherjee-Pouliot local tag propagation,
+/// 1:1 chiral Dirac pair balance (`kL : kR`), and non-abelian `Z_12 x Q_8 x H_3(Z_3)` Gauss flux conservation.
+pub fn apply_stellar_3d_match(
+    hg: &mut Hypergraph,
+    star_eids: &[u32],
+    coupling: GaugeCouplingMode,
+    braid_variant: u32,
+    step: u32,
+    mut causal_dag: Option<&mut CausalDag>,
+) -> Vec<u32> {
+    if star_eids.is_empty() {
+        return Vec::new();
+    }
+    let m = hg.alloc_vertex();
+    let k = star_eids.len();
+    let mut lhs_gauges = Vec::with_capacity(k);
+    let mut parent_events = Vec::new();
+    let mut child_nodes: Vec<Vec<u32>> = Vec::with_capacity(2 * k);
+
+    for &eid in star_eids {
+        let e = &hg.edges[eid as usize];
+        lhs_gauges.push(e.gauge);
+        if e.creator_event != u32::MAX {
+            parent_events.push(e.creator_event);
+        }
+        let v0 = e.nodes[0];
+        let v1 = e.nodes[1];
+        let v2 = e.nodes[2];
+        let v3 = e.nodes[3];
+        let w = e.nodes[4];
+        if w == v0 {
+            child_nodes.push(vec![v0, m, v1, v2, m]);
+            child_nodes.push(vec![v3, m, v2, v1, m]);
+        } else if w == v1 {
+            child_nodes.push(vec![v0, m, v1, v2, v1]);
+            child_nodes.push(vec![v3, m, v1, v2, v1]);
+        } else {
+            child_nodes.push(vec![v0, m, v1, v2, v0]);
+            child_nodes.push(vec![v3, m, v1, v2, v3]);
+        }
+    }
+
+    for &eid in star_eids {
+        hg.remove_edge(eid);
+    }
+
+    let eff_coupling = if hg.decorated {
+        coupling
+    } else {
+        GaugeCouplingMode::PureTopological
+    };
+
+    let mut rhs_gauges = vec![GaugeRegister::identity(); 2 * k];
+    if eff_coupling != GaugeCouplingMode::PureTopological {
+        let mut total_flux = GaugeRegister::identity();
+        for &g in &lhs_gauges {
+            total_flux = total_flux.mul(g);
+        }
+
+        let u1_tw = ((braid_variant % 11) + 1) as u8;
+        let u1_alt = ((braid_variant / 11) % 12) as u8;
+        let su2_off = ((braid_variant / 132) % 3) as usize;
+        let su2_mix = ((braid_variant / 396) % 4) as usize;
+        let su3_tw = (((braid_variant / 1584) % 26) + 1) as u8;
+        let comm_stride = (((braid_variant / 41184) % 3) as usize) + 1;
+        let chir_flip = ((braid_variant / 123552) % 2) == 1;
+        let base_braid = GaugeRegister::new(u1_tw % 12, (2 + su2_off * 2) as u8, su3_tw % 27, -1);
+
+        // Staggered Kahler-Dirac star chirality (`m % 2 == 0` -> left-handed SU(2)_L spinor star,
+        // `m % 2 == 1` -> right-handed Z_2 singlet star): preserves 50:50 global L-R parity while
+        // preventing opposite-chirality edge cancellation inside the same star!
+        let star_left = ((m as usize + if chir_flip { 1 } else { 0 }) % 2) == 0;
+        let star_chirality: i8 = if star_left { -1 } else { 1 };
+
+        let mut tail_prod = GaugeRegister::identity();
+        for idx in 1..(2 * k) {
+            let parent_g = lhs_gauges[(idx / 2) % k];
+            let partner_g = lhs_gauges[(idx / 2 + comm_stride) % k];
+            let comm = parent_g.commutator(partner_g);
+            let mut g_idx = parent_g.mul(comm);
+            g_idx.u1 = (g_idx.u1 + u1_tw * ((idx as u8 % 3) + 1) + if idx % 2 == 0 { u1_alt } else { 0 }) % 12;
+            g_idx.su3 = (g_idx.su3 + su3_tw * ((idx as u8 % 4) + 1)) % 27;
+            if (idx + su2_mix) % 2 == 0 {
+                g_idx = g_idx.mul(base_braid);
+            }
+            if eff_coupling == GaugeCouplingMode::ChiralElectroweakStrong {
+                if star_chirality > 0 {
+                    // Right-handed singlet star: Z_2 center {+I_2 (0), -I_2 (1)}
+                    g_idx.su2 = ((idx + su2_mix + (u1_alt as usize)) % 2) as u8;
+                } else {
+                    let gen = 2 + (((idx + su2_off + su2_mix) % 3) as u8) * 2;
+                    g_idx.su2 = GaugeRegister::new(0, g_idx.su2, 0, -1)
+                        .mul(GaugeRegister::new(0, gen, 0, -1))
+                        .su2;
+                    if g_idx.su2 < 2 {
+                        g_idx.su2 = gen;
+                    }
+                }
+                g_idx.chirality = star_chirality;
+            }
+            rhs_gauges[idx] = g_idx;
+            tail_prod = tail_prod.mul(g_idx);
+        }
+
+        let mut g0 = total_flux.mul(tail_prod.inv());
+        if eff_coupling == GaugeCouplingMode::ChiralElectroweakStrong {
+            g0.chirality = star_chirality;
+            if star_chirality > 0 {
+                g0.su2 &= 1;
+            } else if g0.su2 < 2 {
+                g0.su2 = 2 + (su2_off as u8) * 2;
+            }
+        }
+        rhs_gauges[0] = g0;
+    }
+
+    let next_event_id = causal_dag
+        .as_ref()
+        .map(|dag| dag.events.len() as u32)
+        .unwrap_or(u32::MAX);
+
+    let mut created_ids = Vec::with_capacity(2 * k);
+    for (nodes, g) in child_nodes.into_iter().zip(rhs_gauges.into_iter()) {
+        let cid = hg.add_edge(nodes, g, step, next_event_id);
+        created_ids.push(cid);
+    }
+
+    if let Some(ref mut dag) = causal_dag {
+        dag.record_event(step, star_eids.to_vec(), created_ids.clone(), parent_events);
+    }
+
+    created_ids
+}
+
+/// Perform one synchronous causal foliation of 3D stellar bisections across disjoint closed stars.
+pub fn step_stellar_3d(
+    hg: &mut Hypergraph,
+    coupling: GaugeCouplingMode,
+    braid_variant: u32,
+    causal_dag: Option<&mut CausalDag>,
+    max_events_per_step: usize,
+    reverse_tiebreak: bool,
+    valence_cap: u32,
+) -> usize {
+    let stars = find_stellar_3d_matches(hg, max_events_per_step, reverse_tiebreak, valence_cap);
+    if stars.is_empty() {
+        return 0;
+    }
+    let next_step = hg.step + 1;
+    let count = stars.len();
+    if let Some(dag) = causal_dag {
+        for (_, _, eids) in &stars {
+            apply_stellar_3d_match(hg, eids, coupling, braid_variant, next_step, Some(dag));
+        }
+    } else {
+        for (_, _, eids) in &stars {
+            apply_stellar_3d_match(hg, eids, coupling, braid_variant, next_step, None);
+        }
+    }
+    hg.step = next_step;
+    count
+}
+
+/// Perform a Lorentz-boosted causal foliation of 3D stellar bisections (`beta in (-0.92, 0.92)`).
+pub fn step_stellar_3d_boosted(
+    hg: &mut Hypergraph,
+    coupling: GaugeCouplingMode,
+    braid_variant: u32,
+    causal_dag: Option<&mut CausalDag>,
+    max_events_per_step: usize,
+    beta: f64,
+    valence_cap: u32,
+) -> usize {
+    let beta_clamped = beta.clamp(-0.92, 0.92);
+    if beta_clamped.abs() < 1e-6 {
+        return step_stellar_3d(hg, coupling, braid_variant, causal_dag, max_events_per_step, false, valence_cap);
+    }
+    let mut stars = find_stellar_3d_matches(hg, max_events_per_step.max(64), false, valence_cap);
+    if stars.is_empty() {
+        return 0;
+    }
+
+    let gamma = 1.0 / (1.0 - beta_clamped * beta_clamped).sqrt();
+    let nv = hg.next_vertex_id as usize;
+    let mut skel_adj: Vec<Vec<usize>> = vec![Vec::new(); nv];
+    let mut first_active = 0usize;
+    let mut found_first = false;
+    for &eid in &hg.alive_edge_ids {
+        let nodes = &hg.edges[eid as usize].nodes;
+        let k = nodes.len().min(4);
+        if k > 0 && !found_first {
+            first_active = nodes[0] as usize;
+            found_first = true;
+        }
+        for i in 0..k {
+            for j in (i + 1)..k {
+                let a = nodes[i] as usize;
+                let b = nodes[j] as usize;
+                if a != b && a < nv && b < nv {
+                    skel_adj[a].push(b);
+                    skel_adj[b].push(a);
+                }
+            }
+        }
+    }
+
+    let bfs = |src: usize| -> Vec<u32> {
+        let mut dist = vec![u32::MAX; nv];
+        if src >= nv {
+            return dist;
+        }
+        let mut q = std::collections::VecDeque::new();
+        dist[src] = 0;
+        q.push_back(src);
+        while let Some(u) = q.pop_front() {
+            let d = dist[u];
+            for &w in &skel_adj[u] {
+                if dist[w] == u32::MAX {
+                    dist[w] = d + 1;
+                    q.push_back(w);
+                }
+            }
+        }
+        dist
+    };
+    let d_neg = bfs(first_active);
+    let pole_pos = d_neg
+        .iter()
+        .enumerate()
+        .filter(|&(_, &d)| d != u32::MAX)
+        .max_by_key(|&(_, &d)| d)
+        .map(|(i, _)| i)
+        .unwrap_or(first_active);
+    let d_pos = bfs(pole_pos);
+    let x_axis: Vec<f64> = (0..nv)
+        .map(|v| {
+            if d_neg[v] != u32::MAX && d_pos[v] != u32::MAX {
+                0.5 * (d_neg[v] as f64 - d_pos[v] as f64)
+            } else {
+                0.0
+            }
+        })
+        .collect();
+
+    stars.sort_by(|a, b| {
+        let xa = 0.5 * (x_axis.get(a.1 .0 as usize).copied().unwrap_or(0.0) + x_axis.get(a.1 .1 as usize).copied().unwrap_or(0.0));
+        let xb = 0.5 * (x_axis.get(b.1 .0 as usize).copied().unwrap_or(0.0) + x_axis.get(b.1 .1 as usize).copied().unwrap_or(0.0));
+        let ta = (gamma * ((a.0 as f64) - beta_clamped * xa) * 1000.0).round() as i64;
+        let tb = (gamma * ((b.0 as f64) - beta_clamped * xb) * 1000.0).round() as i64;
+        ta.cmp(&tb).then_with(|| a.1.cmp(&b.1))
+    });
+
+    stars.truncate(max_events_per_step);
+
+    let next_step = hg.step + 1;
+    let count = stars.len();
+    if let Some(dag) = causal_dag {
+        for (_, _, eids) in &stars {
+            apply_stellar_3d_match(hg, eids, coupling, braid_variant, next_step, Some(dag));
+        }
+    } else {
+        for (_, _, eids) in &stars {
+            apply_stellar_3d_match(hg, eids, coupling, braid_variant, next_step, None);
+        }
+    }
+    hg.step = next_step;
+    count
+}

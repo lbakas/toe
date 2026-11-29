@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
 
 use serde::{Deserialize, Serialize};
 
-use crate::engine::{apply_match, find_all_matches};
+use crate::engine::{apply_match, apply_stellar_3d_match, find_all_matches, find_stellar_3d_matches};
 use crate::geometry::build_spatial_projection;
 use crate::model::{GaugeRegister, Hypergraph, RewriteRule};
 use crate::multiway::canonical_wl_hash;
@@ -175,6 +175,68 @@ pub fn analyze_quantum_multiway(
             }
             let parent_hg = state_graphs[&shash].clone();
             let parent_act = state_actions[&shash];
+
+            if genome.stellar_3d {
+                let stars = find_stellar_3d_matches(&parent_hg, 12, false, genome.valence_cap);
+                let mut anneal_matches = Vec::new();
+                if let Some(ref ar) = anneal_rule {
+                    if depth >= 1 {
+                        anneal_matches = find_all_matches(&parent_hg, ar, 6);
+                    }
+                }
+                let total_b = stars.len() + anneal_matches.len();
+                if total_b == 0 {
+                    continue;
+                }
+                let norm_factor = 1.0 / (total_b as f64).sqrt();
+                for (idx, (_, ref_key, eids)) in stars.into_iter().enumerate() {
+                    let mut child_hg = parent_hg.clone();
+                    apply_stellar_3d_match(
+                        &mut child_hg,
+                        &eids,
+                        coupling,
+                        genome.braid_variant,
+                        depth + 1,
+                        None,
+                    );
+                    let chash = canonical_wl_hash(&child_hg, 4);
+                    if !state_graphs.contains_key(&chash)
+                        && state_graphs.len() < max_states_per_layer * ((depth + 2) as usize)
+                    {
+                        let c_act = compute_slice_action(&child_hg);
+                        state_actions.insert(chash, c_act);
+                        state_graphs.insert(chash, child_hg);
+                    }
+                    if let Some(&c_act) = state_actions.get(&chash) {
+                        let locus_phase =
+                            0.38 * (((ref_key.0 as usize).wrapping_mul(3) + ref_key.1 as usize + idx) % 7) as f64;
+                        let phase = ((c_act - parent_act) / hbar_eff.max(0.05)) + locus_phase;
+                        let step_amp = parent_amp.mul(C64::exp_i(phase).scale(norm_factor));
+                        incoming_contribs.entry(chash).or_default().push((step_amp, phase));
+                    }
+                }
+                if let Some(ref ar) = anneal_rule {
+                    for (idx, m) in anneal_matches.into_iter().enumerate() {
+                        let mut child_hg = parent_hg.clone();
+                        apply_match(&mut child_hg, ar, &m, depth + 1, None);
+                        let chash = canonical_wl_hash(&child_hg, 4);
+                        if !state_graphs.contains_key(&chash)
+                            && state_graphs.len() < max_states_per_layer * ((depth + 2) as usize)
+                        {
+                            let c_act = compute_slice_action(&child_hg);
+                            state_actions.insert(chash, c_act);
+                            state_graphs.insert(chash, child_hg);
+                        }
+                        if let Some(&c_act) = state_actions.get(&chash) {
+                            let locus_phase = -0.45 * ((m.edge_ids[0] as usize + idx) % 5) as f64;
+                            let phase = ((c_act - parent_act) / hbar_eff.max(0.05)) + locus_phase;
+                            let step_amp = parent_amp.mul(C64::exp_i(phase).scale(norm_factor));
+                            incoming_contribs.entry(chash).or_default().push((step_amp, phase));
+                        }
+                    }
+                }
+                continue;
+            }
 
             let matches = find_all_matches(&parent_hg, &grow_rule, 16);
             let grow_count = matches.len();

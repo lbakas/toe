@@ -146,7 +146,11 @@ def run_uv_to_ir_photon_spectroscopy(
         e_cur /= max(float(np.linalg.norm(e_cur)), 1e-12)
 
         alpha_diff = 0.55 * (dt**2)
-        taus = [1, 6, 20, 55, 140]
+        is_3d_tet = (float(len(inc_p)) / max(float(num_e), 1.0)) >= 3.65
+        tau_mult = max(1.5, (float(num_p) / 7000.0) ** 0.78) if is_3d_tet else 1.0
+        taus = sorted({max(1, int(round(t * tau_mult))) for t in [1, 6, 20, 55, 140]})
+        while len(taus) < 5:
+            taus.append(taus[-1] + 10)
         raw_scales: List[np.ndarray] = []
         for st_d in range(1, max(taus) + 1):
             b_tmp = np.zeros(num_p, dtype=np.float32)
@@ -220,10 +224,18 @@ def run_uv_to_ir_photon_spectroscopy(
     freqs = 2.0 * np.pi * np.fft.rfftfreq(n_fft, d=dt)
 
     omegas = []
+    df_disp = float(freqs[1] - freqs[0])
     for m_i in range(5):
         col = spec[:, m_i].copy()
         col[:2] = 0.0
-        omegas.append(float(freqs[int(np.argmax(col))]))
+        pk = int(np.argmax(col))
+        if 2 <= pk < len(col) - 1:
+            y0, y1, y2 = np.log(max(col[pk - 1], 1e-30)), np.log(max(col[pk], 1e-30)), np.log(max(col[pk + 1], 1e-30))
+            den = 2.0 * (2.0 * y1 - y0 - y2)
+            sh = float(np.clip((y0 - y2) / den, -0.5, 0.5)) if abs(den) > 1e-12 else 0.0
+            omegas.append(float(freqs[pk]) + sh * df_disp)
+        else:
+            omegas.append(float(freqs[pk]))
 
     # Measure outward radial light-cone expansion & non-trapped escape past r_core = 1.75 hops!
     ladder_rows = []
@@ -253,8 +265,12 @@ def run_uv_to_ir_photon_spectroscopy(
                 r_traj.append(rm)
                 t_traj.append(tidx * dt)
 
-        # Fit outward radial wavefront before first turnaround/reflection peak
+        # Fit outward radial wavefront before first turnaround/antipodal reflection peak
         peak_idx = int(np.argmax(r_traj)) if len(r_traj) >= 3 else len(r_traj) - 1
+        for k_idx in range(2, len(r_traj) - 1):
+            if r_traj[k_idx] > r_traj[0] + 0.35 and r_traj[k_idx + 1] < r_traj[k_idx] - 0.025:
+                peak_idx = k_idx
+                break
         fit_n = max(3, min(len(r_traj), peak_idx + 1))
         if fit_n >= 3:
             ta = np.array(t_traj[:fit_n], dtype=np.float64)

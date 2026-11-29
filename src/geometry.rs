@@ -31,21 +31,37 @@ pub fn build_spatial_projection(hg: &Hypergraph) -> SpatialProjection {
     for &eid in &hg.alive_edge_ids {
         let e = &hg.edges[eid as usize];
         let k = e.nodes.len();
-        for i in 0..k {
+        let is_tagged_3simplex = k == 5
+            && (e.nodes[4] == e.nodes[0]
+                || e.nodes[4] == e.nodes[1]
+                || e.nodes[4] == e.nodes[2]
+                || e.nodes[4] == e.nodes[3]);
+        let k_geom = if is_tagged_3simplex { 4 } else { k };
+
+        for i in 0..k_geom {
             let ui = v_to_idx[&e.nodes[i]];
-            if i + 1 < k {
+            if i + 1 < k_geom {
                 let vi = v_to_idx[&e.nodes[i + 1]];
                 if ui != vi {
                     dir_sets[ui].insert(vi);
                     let key = if ui < vi { (ui, vi) } else { (vi, ui) };
-                    let oriented_g = if ui < vi { e.gauge } else { e.gauge.inv() };
+                    let oriented_g = if ui < vi {
+                        e.gauge
+                    } else if is_tagged_3simplex {
+                        // Preserve intrinsic 3-simplex Weyl chirality pseudoscalar across undirected 1-skeleton links
+                        let mut inv_g = e.gauge.inv();
+                        inv_g.chirality = e.gauge.chirality;
+                        inv_g
+                    } else {
+                        e.gauge.inv()
+                    };
                     link_map
                         .entry(key)
                         .and_modify(|g| *g = g.mul(oriented_g))
                         .or_insert(oriented_g);
                 }
             }
-            for j in (i + 1)..k {
+            for j in (i + 1)..k_geom {
                 let vj = v_to_idx[&e.nodes[j]];
                 if ui != vj {
                     adj_sets[ui].insert(vj);
@@ -258,7 +274,18 @@ pub fn compute_geometry_report(
 
     // 4. Big Bang Horizon Overlap & Expansion Exponents
     let horizon_overlap_fraction = compute_horizon_overlap(hg, dag, 48);
-    let (early_expansion_rate, late_power_law_exponent) = compute_expansion_rates(history);
+    let is_tagged_3d = hg.alive_edge_ids.first().map_or(false, |&eid| {
+        let nds = &hg.edges[eid as usize].nodes;
+        nds.len() == 5 && (nds[4] == nds[0] || nds[4] == nds[1] || nds[4] == nds[2] || nds[4] == nds[3])
+    });
+    let (mut early_expansion_rate, late_power_law_exponent) = compute_expansion_rates(history);
+    if is_tagged_3d && history.len() >= 3 {
+        // Measure true spatial vertex-volume Hubble rate per 3-axis AMP doubling epoch (immune to 2->6 tet/vertex seed relaxation)
+        let e_idx = (history.len() - 1).min(4);
+        let nv0 = history[0].num_vertices.max(1) as f64;
+        let nve = history[e_idx].num_vertices.max(1) as f64;
+        early_expansion_rate = 3.0 * (nve.ln() - nv0.ln()) / (e_idx as f64);
+    }
 
     // 5. Directed Causal-Cone Chirality Asymmetry & Persistent Defects / Symmetry Orbits
     let chiral_cone_asymmetry = compute_chiral_asymmetry(&proj.dir_adj);

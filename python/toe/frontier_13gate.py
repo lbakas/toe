@@ -81,7 +81,8 @@ def _measure_frame_light_cone_and_mass_shell_mlx(
     ec /= max(float(np.linalg.norm(ec)), 1e-12)
 
     alpha = 0.52 * (dt**2)
-    taus = [4, 14, 38, 90]
+    is_3d_tet_complex = (float(len(ip)) / max(float(num_e), 1.0)) >= 3.65
+    taus = [10, 40, 115, 260] if is_3d_tet_complex else [4, 14, 38, 90]
     raw_cols = []
     for st in range(1, max(taus) + 1):
         bt = np.zeros(num_p, dtype=np.float32)
@@ -169,7 +170,7 @@ def _measure_frame_light_cone_and_mass_shell_mlx(
     w_minus = omegas_12[4:8]
     w_mass = omegas_12[8:12]
 
-    # Speed of light c from IR modes (indices 2, 3)
+    # Speed of light c from IR modes (indices 1, 2, 3)
     c_ir = float(np.sum(k_eff[1:] * w_plus[1:]) / max(float(np.sum(k_eff[1:] ** 2)), 1e-12))
     # Minkowski mass-shell invariant m_inv^2 = median(omega_mass^2 - w_photon^2) == omega_mass^2 - c^2 k^2!
     m_inv_sq = float(np.median(np.maximum(0.0, w_mass**2 - w_plus**2)))
