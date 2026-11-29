@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "bako-co"
+  },
+  "targets": {
+    "bako-co": {
+      "hosting": {
+        "bako-toe": [
+          "bako-toe"
+        ]
+      }
+    }
+  }
+}

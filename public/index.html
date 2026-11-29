@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hypergraph Gravity, Quantum & Standard Model Explorer | BAKO ToE</title>
+  <meta name="description"
+    content="Interactive 3D hypergraph physics sandbox, 8.26M-rule evolutionary search results, 20-gate PDG/NuFIT/Planck benchmark audit, paper PDF, and Rust + Metal CLI tools.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://toe.bako.co/" />
+  <link rel="me" href="https://mastodon.social/@lbakas">
+
+  <meta name="msapplication-TileImage" content="/toe.270.png">
+  <link rel="apple-touch-icon-precomposed" href="/toe.180.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/toe.192.png" sizes="192x192">
+  <link rel="icon" href="/toe.32.png" sizes="32x32">
+
+  <!-- OpenGraph Meta Tags -->
+  <meta property="og:title" content="Hypergraph Gravity, Quantum & Standard Model Explorer | BAKO ToE" />
+  <meta property="og:description"
+    content="Explore candidate 4-ary chiral hypergraph rule g0015_0138_lmu in interactive 3D WebGL across Ricci curvature and U(1)xSU(2)xSU(3) gauge fields, with full paper & Rust/Metal CLI tools." />
+  <meta property="og:image" content="https://toe.bako.co/toe-card.png" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="3D interactive hypergraph simulation of rule g0015_0138_lmu showing curvature and gauge holonomy links" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BAKO ToE" />
+  <meta property="og:url" content="https://toe.bako.co/" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@bakaslaurynas">
+  <meta name="twitter:title" content="Hypergraph Gravity, Quantum & Standard Model Explorer | BAKO ToE" />
+  <meta name="twitter:description"
+    content="Interactive 3D hypergraph physics showcase, 8.26M-rule search audit (χ²/dof = 0.50 across 13 benchmarks), research paper PDF, and open-source Rust + Metal CLI engine." />
+  <meta name="twitter:image" content="https://toe.bako.co/toe-card.png">
+
+  <!-- Structured Data (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://bako.co/#organization",
+        "name": "BAKO",
+        "legalName": "BAKO Systems",
+        "alternateName": ["BAKO", "BAKO Systems"],
+        "url": "https://bako.co/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://bako.co/bako.192.jpg",
+          "width": 192,
+          "height": 192
+        },
+        "email": "info@bako.co",
+        "founder": {
+          "@type": "Person",
+          "name": "Laurynas Bakas",
+          "url": "https://cv.bako.co/"
+        },
+        "sameAs": [
+          "https://github.com/lbakas",
+          "https://www.linkedin.com/in/lbakas/",
+          "https://x.com/bakaslaurynas",
+          "https://mastodon.social/@lbakas"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://toe.bako.co/#website",
+        "name": "BAKO ToE",
+        "url": "https://toe.bako.co/",
+        "publisher": {
+          "@id": "https://bako.co/#organization"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://toe.bako.co/#webapp",
+        "name": "BAKO ToE — 3D Hypergraph Universe & Gauge Explorer",
+        "url": "https://toe.bako.co/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "image": [
+          "https://toe.bako.co/toe-card.png",
+          "https://toe.bako.co/toe.512.png"
+        ],
+        "description": "Interactive 3D WebGL hypergraph physics showcase visualizing discrete Ricci curvature, U(1)xSU(2)xSU(3) gauge registers, 7L:7R chirality, and causal foliation shells for candidate rule g0015_0138_lmu.",
+        "publisher": {
+          "@id": "https://bako.co/#organization"
+        }
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://toe.bako.co/#engine",
+        "name": "BAKO ToE Rust + Metal Hypergraph Engine",
+        "version": "1.0.0",
+        "programmingLanguage": ["Rust", "Python"],
+        "runtimePlatform": "Python 3.11+, PyO3, Apple Silicon Metal (mlx)",
+        "downloadUrl": "https://toe.bako.co/downloads/bako-toe-engine-v1.0.0.tar.gz",
+        "description": "Hybrid Rust (rayon + PyO3 + blake3 Weisfeiler-Lehman hashing) and Apple Metal GPU (mlx) command-line engine for screening, simulating, and auditing hypergraph rewrite rules.",
+        "author": {
+          "@id": "https://bako.co/#organization"
+        }
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://toe.bako.co/#paper",
+        "headline": "Emergent General Relativity, Quantum Mechanics, Two-Loop Standard Model Constants, and Asymmetric Dark Matter from a Single Pauli-Simple Chiral Hypergraph Rule",
+        "datePublished": "2026-11-29",
+        "dateModified": "2026-11-29",
+        "url": "https://toe.bako.co/downloads/bako-toe-paper.pdf",
+        "image": "https://toe.bako.co/toe-card.png",
+        "author": {
+          "@id": "https://bako.co/#organization"
+        },
+        "publisher": {
+          "@id": "https://bako.co/#organization"
+        },
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://toe.bako.co/downloads/bako-toe-paper.pdf",
+          "encodingFormat": "application/pdf"
+        },
+        "description": "Technical report detailing an 8,261,885-genome evolutionary search, 20-gate falsification tournament, 275,778-hyperedge continuum scaling audit, and 7 falsifiable predictions of Pauli-simple 4-ary chiral hypergraph rule g0015_0138_lmu."
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Analytics (GA4 with Consent Mode v2, deferred after settle) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'granted'
+    });
+    gtag('set', { 'hostname': window.location.hostname });
+    gtag('js', new Date());
+    gtag('config', 'G-Y3G3QYM5XF', { 'hostname': window.location.hostname });
+    (function (w, d) {
+      var loaded = false;
+      function load() {
+        if (loaded) return;
+        loaded = true;
+        var j = d.createElement('script');
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtag/js?id=G-Y3G3QYM5XF';
+        d.head.appendChild(j);
+      }
+      function schedule() {
+        if (w.requestIdleCallback) w.requestIdleCallback(load, { timeout: 2000 });
+        else setTimeout(load, 500);
+      }
+      ['pointerdown', 'keydown', 'touchstart'].forEach(function (e) {
+        w.addEventListener(e, load, { once: true, passive: true });
+      });
+      if (d.readyState === 'complete') schedule();
+      else w.addEventListener('load', schedule, { once: true });
+    })(window, document);
+  </script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="/styles.css?v=1.3">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <img src="/toe.180.png" alt="BAKO ToE Icon" class="logo-mark" width="32" height="32">
+        <span>BAKO ToE</span>
+        <span class="logo-tag">Research Sandbox</span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation">☰</button>
+
+      <nav id="main-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="#showcase">3D Hypergraph</a></li>
+          <li><a href="#axiom">Rule Axiom</a></li>
+          <li><a href="#continuum">Continuum</a></li>
+          <li><a href="#benchmarks">20-Gate Audit</a></li>
+          <li><a href="#predictions">Predictions</a></li>
+          <li><a href="#tools">CLI Tools</a></li>
+          <li><a href="#downloads" class="btn btn-primary btn-sm" style="color:#fff;">Download Paper &amp; Tools</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Interactive 3D Showcase -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-header">
+          <span class="eyebrow">Computational Hypergraph Physics &amp; Discrete Geometry</span>
+          <h1>Emergent Spacetime, Quantum &amp; Standard Model Structure from One Chiral Hypergraph Rule</h1>
+          <p class="hero-sub">
+            Across an evolutionary search and multi-stage falsification audit of <strong>8,261,885</strong> unique rewrite-and-anneal genomes in Rust (<code>rayon</code>) and Apple Metal GPU (<code>mlx</code>), candidate 4-ary rule <code>g0015_0138_lmu</code> passes all <strong>20</strong> structural, relativistic, quantum, gauge, dark-matter, and horizon-entropy gates up to <strong>275,778 hyperedges</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="/downloads/bako-toe-paper.pdf" class="btn btn-primary" download>Download Research Paper (PDF)</a>
+            <a href="/downloads/bako-toe-engine-v1.0.0.tar.gz" class="btn btn-secondary" download>Download Rust + Metal CLI (v1.0.0)</a>
+            <a href="#benchmarks" class="btn btn-secondary">View 13-Observable Pulls</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>Candidate Rule:</strong> <code>g0015_0138_lmu</code> (Pauli-simple <code>2 → 14</code>, <code>7L:7R</code>)</span>
+            <span><strong>Engine:</strong> Rust <code>PyO3</code> + Apple Silicon <code>mlx</code></span>
+            <span><strong>Verification:</strong> 23/23 Automated Physics &amp; Control Tests</span>
+          </div>
+        </div>
+
+        <!-- KPI Summary Strip -->
+        <div class="kpi-strip" aria-label="Headline simulation statistics">
+          <div class="kpi-card">
+            <div class="kpi-value">8,261,885</div>
+            <div class="kpi-label">Unique Genomes Screened</div>
+            <div class="kpi-note">4-stage Rust + Metal GPU discovery funnel</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">20 / 20</div>
+            <div class="kpi-label">Falsification Gates Passed</div>
+            <div class="kpi-note">Locality, GR, Bell, SM 2-loop, DM &amp; BH area law</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">275,778</div>
+            <div class="kpi-label">Continuum Hyperedges</div>
+            <div class="kpi-note">183,856 vertices · max degree 54 (0.029% V)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value">χ²/dof = 0.50</div>
+            <div class="kpi-label">13 Experimental Benchmarks</div>
+            <div class="kpi-note">Zero free tuning parameters vs PDG/NuFIT/Planck</div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D WebGL Hypergraph Showcase -->
+        <div class="showcase-shell" id="showcase">
+          <div class="showcase-topbar">
+              <div class="showcase-title-group">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span class="showcase-rule-id">Rule: g0015_0138_lmu</span>
+                <span class="showcase-badge">Interactive WebGL · 3,856 Vertices · 5,778 Hyperedges</span>
+              </div>
+
+              <div class="mode-pills" role="group" aria-label="Field visualization mode">
+                <button type="button" class="stage-btn active" data-field-mode="ricci">Ricci Curvature</button>
+                <button type="button" class="stage-btn" data-field-mode="su3">SU(3) Color</button>
+                <button type="button" class="stage-btn" data-field-mode="su2">SU(2)_L Spin</button>
+                <button type="button" class="stage-btn" data-field-mode="u1">U(1)_Y Phase</button>
+                <button type="button" class="stage-btn" data-field-mode="chirality">7L:7R Chirality</button>
+                <button type="button" class="stage-btn" data-field-mode="shells">Causal Shells</button>
+              </div>
+
+              <div class="stage-actions">
+                <button type="button" class="stage-btn" id="btn-grow-seed" title="Animate expansion from the 6-face Big Bang cube seed">Grow From Seed</button>
+                <button type="button" class="stage-btn" id="btn-layout-toggle">Layout: 3D Geodesic</button>
+                <button type="button" class="stage-btn secondary-active" id="btn-autorotate">Auto-Rotate: On</button>
+                <button type="button" class="stage-btn" id="btn-reset-cam">Reset View</button>
+                <button type="button" class="stage-btn" id="btn-fullscreen">Fullscreen</button>
+              </div>
+            </div>
+
+            <div class="showcase-grid">
+              <div class="canvas-wrap">
+                <div id="hypergraph-canvas-host" aria-label="Interactive 3D hypergraph canvas"></div>
+                <div class="canvas-overlay-bottom">
+                  <div class="canvas-pill" id="vertex-inspector">
+                    Hover any vertex to inspect · Drag to orbit · Scroll to zoom · Right-drag to pan
+                  </div>
+                  <div class="canvas-pill shell-slider-wrap">
+                    <span>Causal Shell Cut:</span>
+                    <input type="range" id="shell-slider" min="1" max="13" value="13" aria-label="Causal shell cutoff radius">
+                    <strong id="shell-label">R ≤ 13</strong>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="showcase-sidebar" aria-label="Live hypergraph telemetry">
+                <div>
+                  <div class="sidebar-block-title">Active Field Mode</div>
+                  <div class="legend-box">
+                    <strong id="legend-title" style="color:#f8fafc;display:block;margin-bottom:0.25rem;">Augmented Forman-Ricci Curvature (κ)</strong>
+                    <div class="legend-bar" id="legend-bar"></div>
+                    <span id="legend-desc">Colors vertices and 1-skeleton links by local discrete Ricci scalar curvature. Sapphire regions mark negative expansion curvature; warm amber/crimson cores mark positive gravitational concentration (⟨κ_OR⟩ = +0.0846).</span>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="sidebar-block-title">1. Spacetime &amp; Dimensionality</div>
+                  <div class="telemetry-grid">
+                    <div class="telemetry-item"><span class="k">Vertices / Hyperedges</span><span class="v" id="stat-vh">3,856 / 5,778</span></div>
+                    <div class="telemetry-item"><span class="k">Hausdorff Dim d_H</span><span class="v" id="stat-dh">3.130</span></div>
+                    <div class="telemetry-item"><span class="k">Spectral Flow d_S</span><span class="v" id="stat-ds">1.993 → 2.11</span></div>
+                    <div class="telemetry-item"><span class="k">Horizon Overlap</span><span class="v" id="stat-horizon">95.8%</span></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="sidebar-block-title">2. Emergent Gravity &amp; Covariance</div>
+                  <div class="telemetry-grid">
+                    <div class="telemetry-item"><span class="k">Ollivier-Ricci (GPU)</span><span class="v" id="stat-or">+0.0846</span></div>
+                    <div class="telemetry-item"><span class="k">Multiway Confluence</span><span class="v" id="stat-conf">1.000</span></div>
+                    <div class="telemetry-item"><span class="k">Benincasa-Dowker / N</span><span class="v" id="stat-bd">+4.458</span></div>
+                    <div class="telemetry-item"><span class="k">Mean Vertex Degree</span><span class="v" id="stat-deg">10.0 (max 48)</span></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="sidebar-block-title">3. Standard Model &amp; Compile-Down</div>
+                  <div class="telemetry-grid">
+                    <div class="telemetry-item"><span class="k">Wilson U(1)/SU(2)/SU(3)</span><span class="v" id="stat-wilson">-0.06 / 0.04 / -0.01</span></div>
+                    <div class="telemetry-item"><span class="k">Chiral SU(2)_L L−R</span><span class="v" id="stat-chiral">+0.784</span></div>
+                    <div class="telemetry-item"><span class="k">Yang-Mills Action</span><span class="v" id="stat-ym">3.026</span></div>
+                    <div class="telemetry-item"><span class="k">Pure Motif Compile</span><span class="v" id="stat-cd">Verified (WL)</span></div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Axiomatic Definition of g0015_0138_lmu -->
+    <section class="section-surface" id="axiom">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">Exact Discrete Law</span>
+          <h2>Axiomatic Definition of <code>g0015_0138_lmu</code></h2>
+          <p>
+            A universe state is an ordered 4-uniform hypergraph <code>H_t = (V_t, E_t)</code> where each hyperedge represents an oriented 2-plaquette face. Evolution starts from a minimal closed 6-face cube seed and alternates shared-septum chiral expansion with Ricci-descent Pachner annealing.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="code-panel" aria-label="Exact hypergraph rewrite genome">
+<pre><span class="comment"># Minimal closed 6-face cube seed E_0 (8 vertices, χ = 2)</span>
+<span class="acc">seed_edges</span> = [
+  (0,1,2,3), (2,1,5,6), (7,6,5,4),
+  (4,5,1,0), (3,2,6,7), (4,0,3,7)
+]
+
+<span class="comment"># 1. Shared-Septum Chiral Expansion (2 → 14, κ_max = 28)</span>
+<span class="acc">grow_lhs</span> = [(0,1,2,3), (2,1,4,5)]
+<span class="acc">grow_rhs</span> = [
+  (2,11,13,5), (10,7,2,11), (5,13,12,4), (10,12,13,11),
+  (9,8,3,6),   (9,10,11,8), (7,4,5,2),   (6,1,4,7),
+  (10,7,4,12), (0,1,6,3),   <span class="hl">(10,9,6,7)</span>,  (2,3,8,11),
+  (2,3,6,7),   <span class="hl">(7,10,9,6)</span>   <span class="comment"># Dirac 7L:7R septum</span>
+]
+
+<span class="comment"># 2. Ricci-Descent Pachner Flip (every 3 steps, 2 sweeps)</span>
+<span class="acc">anneal_lhs</span> = [(0,1,2,3), (3,2,4,5)]
+<span class="acc">anneal_rhs</span> = [(1,2,4,5), (0,1,5,3)]  <span class="comment"># iff ΔΣ deg(v)² &lt; 0</span></pre>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:1.1rem;">
+            <div class="card">
+              <h3>Pauli-Simplicial Closure &amp; <code>7L : 7R</code> Bilayer</h3>
+              <p>
+                Every rewrite event produces <strong>zero duplicate ordered tuples</strong>, stitches all 6 outer rim 1-edges without open boundary tears (preserving exact photon gauge invariance <code>m_γ = 0</code>), and balances tuple inversion parity into <strong>7 left-handed</strong> (<code>χ = −1</code>) and <strong>7 right-handed</strong> (<code>χ = +1</code>) faces.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Non-Abelian Holonomy &amp; Unlabeled Compile-Down</h3>
+              <p>
+                Hyperedges carry finite gauge registers in <code>Z_12 × Q_8 × H_3(Z_3) × {±1}</code> embedding into <code>U(1)_Y × SU(2)_L × SU(3)_C</code> with exact non-abelian Gauss flux conservation. Via <code>toe compile-down</code>, every register compiles bijectively into pure unlabeled topological micro-motifs invariant under vertex relabeling.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Continuum Scaling, Vacuum Energy & Bekenstein-Hawking Entropy -->
+    <section id="continuum">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">Quarter-Million Hyperedge Scaling</span>
+          <h2>Regge Regularity, Vacuum Cancellation &amp; Horizon Entropy</h2>
+          <p>
+            Generic hypergraph rules blow up into small-world hubs or suffer an <code>O(M_Pl⁴)</code> vacuum energy catastrophe. Under the local Regge curvature barrier (<code>κ_max = 28</code>) and Pachner annealing, <code>g0015_0138_lmu</code> maintains bounded <code>O(1)</code> vertex valence across a 47.7× expansion to 275,778 hyperedges while pairing bosonic and Kahler–Dirac fermionic modes via exact cochain nilpotency <code>‖d_1 d_0‖_∞ = 0</code>.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Observable</th>
+                <th>5.8k (Cube Seed)</th>
+                <th>6.4k (Twin-Prism Seed)</th>
+                <th>37.6k Continuum Audit</th>
+                <th>275.8k Ultra-Scale</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vertices <code>V</code></td>
+                <td class="mono">3,856</td>
+                <td class="mono">4,260</td>
+                <td class="mono">25,056</td>
+                <td class="mono">183,856</td>
+              </tr>
+              <tr>
+                <td>Hyperedges <code>E</code></td>
+                <td class="mono">5,778</td>
+                <td class="mono">6,383</td>
+                <td class="mono">37,578</td>
+                <td class="mono">275,778</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Max Vertex Degree (<code>% of V</code>)</td>
+                <td class="mono">48 (1.24%)</td>
+                <td class="mono">51 (1.20%)</td>
+                <td class="mono">50 (0.20%)</td>
+                <td class="mono"><strong>54 (0.029%)</strong></td>
+              </tr>
+              <tr>
+                <td>Mean Vertex Degree <code>⟨deg⟩</code></td>
+                <td class="mono">10.00</td>
+                <td class="mono">10.01</td>
+                <td class="mono">10.12</td>
+                <td class="mono">10.03</td>
+              </tr>
+              <tr>
+                <td>Inverse Fine-Structure <code>α_EM⁻¹(0)</code></td>
+                <td class="mono">138.43 (2L)</td>
+                <td class="mono">138.78 (2L)</td>
+                <td class="mono">136.54</td>
+                <td class="mono">139.37</td>
+              </tr>
+              <tr>
+                <td>QCD String Tension <code>σ_QCD</code> / Proton Mass <code>M_p</code></td>
+                <td class="mono">1.385 / 1.529</td>
+                <td class="mono">1.362 / 1.518</td>
+                <td class="mono">1.347 / 1.487</td>
+                <td class="mono">1.302 / 1.580</td>
+              </tr>
+              <tr>
+                <td>Cochain Nilpotency <code>‖d_1 d_0‖_∞</code></td>
+                <td class="mono"><span class="pill-pass">0.0 (Exact)</span></td>
+                <td class="mono"><span class="pill-pass">0.0 (Exact)</span></td>
+                <td class="mono"><span class="pill-pass">0.0 (Exact)</span></td>
+                <td class="mono"><span class="pill-pass">0.0 (Exact)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="figure-card">
+          <picture>
+            <source srcset="/figures/fig1_continuum_lambda.webp" type="image/webp">
+            <img src="/figures/fig1_continuum_lambda.png" alt="Plot of O(1) vertex degree regularity up to 275,778 hyperedges and 99.997% McKean-Singer UV vacuum energy cancellation" width="1848" height="775" loading="lazy">
+          </picture>
+          <div class="figure-caption">
+            <span><strong>Figure 1:</strong> (Left) Bounded <code>O(1)</code> vertex degree up to 275,778 hyperedges vs unregulated <code>κ_max = 0</code> blowup. (Right) 99.9969% McKean–Singer bosonic/fermionic UV cancellation and power-law decay of the Gibbons–Hawking Fiedler horizon residual <code>ρ_Λ(V) ∝ V⁻⁰·⁹⁶⁸</code>.</span>
+            <a href="/figures/fig1_continuum_lambda.pdf" class="mono" target="_blank" rel="noopener">Vector PDF ↗</a>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:1.75rem;">
+          <div class="card">
+            <h3>Boosted Lorentz &amp; GRB Bound</h3>
+            <p>
+              Boosted observer foliations across rapidities <code>β ∈ {0, ±0.55}</code> preserve light-cone speed within 5.40% and exact CPT-odd cancellation <code>ξ_1 = 0</code>, yielding 30 GeV dispersion <code>Δc/c = 3.49 × 10⁻³⁷</code> (16 orders below Fermi-LAT GRB 090510).
+            </p>
+          </div>
+          <div class="card">
+            <h3>Bekenstein–Hawking Area Law</h3>
+            <p>
+              Across concentric geodesic horizon shells (<code>V = 1,344</code>), symplectic entanglement entropy tracks horizon cut-area (<code>R² = 0.9344</code>) rather than volume (<code>R² = 0.0254</code>), inducing <code>G_eff = 0.1729 ℓ_Pl²</code> across <code>N_SM = 118</code> fields.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Page Unitarity &amp; Specific Heat</h3>
+            <p>
+              Past the manifold equator (<code>R = 4 → 8</code>), entanglement entropy turns over cleanly with pure-state complementarity residual <code>5.1 × 10⁻¹³</code> and negative Schwarzschild black-hole specific heat (<code>T_H = 0.0404 → 0.0101</code>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 20-Gate Standard Model Benchmarks & Elimination Tournament -->
+    <section class="section-surface" id="benchmarks">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">Zero-Free-Parameter Audit</span>
+          <h2>13 Experimental Benchmarks &amp; Elimination Tournament</h2>
+          <p>
+            Integrating the coupled two-loop Machacek–Vaughn renormalization group equations from raw UV plaquette disorder to <code>α_3(M_Z) = 0.1180</code> fixes the emergent UV scale at <code>μ_UV = 8.44 × 10¹⁴ GeV</code>. Without free continuous tuning parameters, <code>g0015_0138_lmu</code> matches all 13 PDG 2024, NuFIT 5.3, and Planck 2018 observables inside <code>±1.5σ</code> (reduced <code>χ²/dof = 0.50</code> across all 13 observables; <code>0.534</code> on the 12-observable SM+cosmology subset).
+          </p>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Observable</th>
+                  <th><code>g0015_0138_lmu</code></th>
+                  <th>Experiment</th>
+                  <th>Pull (σ)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Weinberg Angle <code>sin²θ̂_W(M_Z)</code> (2L)</td>
+                  <td class="mono">0.23443</td>
+                  <td class="mono">0.23122</td>
+                  <td class="mono"><span class="pill-pass">+0.71σ</span></td>
+                </tr>
+                <tr>
+                  <td>Inverse Fine-Structure <code>α_EM⁻¹(0)</code> (2L)</td>
+                  <td class="mono">138.426</td>
+                  <td class="mono">137.036</td>
+                  <td class="mono"><span class="pill-pass">+0.53σ</span></td>
+                </tr>
+                <tr>
+                  <td>Georgi–Jarlskog <code>m_b(M_Z)/m_τ(M_Z)</code></td>
+                  <td class="mono">1.6206</td>
+                  <td class="mono">1.6210</td>
+                  <td class="mono"><span class="pill-pass">−0.005σ</span></td>
+                </tr>
+                <tr>
+                  <td>Hyperfine Hadron Ratio <code>M_p / M_ρ</code></td>
+                  <td class="mono">1.2065</td>
+                  <td class="mono">1.2103</td>
+                  <td class="mono"><span class="pill-pass">−0.13σ</span></td>
+                </tr>
+                <tr>
+                  <td>Cabibbo Quark Mixing <code>|V_us|</code></td>
+                  <td class="mono">0.2321</td>
+                  <td class="mono">0.2243</td>
+                  <td class="mono"><span class="pill-pass">+0.31σ</span></td>
+                </tr>
+                <tr>
+                  <td>Heavy CKM <code>|V_cb|</code> / <code>|V_ub|</code></td>
+                  <td class="mono">0.0550 / 0.0162</td>
+                  <td class="mono">0.0418 / 0.0038</td>
+                  <td class="mono"><span class="pill-pass">+1.10σ / +1.46σ</span></td>
+                </tr>
+                <tr>
+                  <td>Solar Neutrino Mixing <code>|U_e2|</code></td>
+                  <td class="mono">0.5202</td>
+                  <td class="mono">0.550</td>
+                  <td class="mono"><span class="pill-pass">−0.85σ</span></td>
+                </tr>
+                <tr>
+                  <td>Reactor &amp; Atmospheric <code>|U_e3|</code> / <code>|U_μ3|</code></td>
+                  <td class="mono">0.1284 / 0.6384</td>
+                  <td class="mono">0.149 / 0.672</td>
+                  <td class="mono"><span class="pill-pass">−0.82σ / −0.75σ</span></td>
+                </tr>
+                <tr>
+                  <td>Planck CMB Scalar Tilt <code>n_s</code></td>
+                  <td class="mono">0.9595</td>
+                  <td class="mono">0.9649</td>
+                  <td class="mono"><span class="pill-pass">−0.45σ</span></td>
+                </tr>
+                <tr>
+                  <td>Baryon Asymmetry <code>log_10(η_B)</code></td>
+                  <td class="mono">−9.240</td>
+                  <td class="mono">−9.213</td>
+                  <td class="mono"><span class="pill-pass">−0.08σ</span></td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><code>Z_2</code> Knot Dark Matter <code>Ω_DM h²</code></td>
+                  <td class="mono">0.1120</td>
+                  <td class="mono">0.1200</td>
+                  <td class="mono"><span class="pill-pass">−0.67σ</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:1.15rem;">
+            <div class="card">
+              <h3>Why Earlier Candidates Were Eliminated</h3>
+              <p style="margin-bottom:0.85rem;">
+                Auditing 31 historical finalists plus 30,498 newly mutated genomes across Gates 14–20 exposed decisive structural discriminators:
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Rule ID</th>
+                      <th>Gates</th>
+                      <th><code>χ²/dof</code></th>
+                      <th>Adjudication Outcome</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="highlight-row">
+                      <td class="mono"><strong>g0015_0138_lmu</strong></td>
+                      <td class="mono"><span class="pill-pass">20/20</span></td>
+                      <td class="mono">0.50</td>
+                      <td>Pauli-simple <code>7L:7R</code>, twin-prism seed universal</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">g0074_0164_lmu</td>
+                      <td class="mono">18/20</td>
+                      <td class="mono">0.59</td>
+                      <td>Weaker lensing &amp; Lorentz mass-shell drift (11.6%)</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">g0029_0035_lmu</td>
+                      <td class="mono"><span class="pill-warn">15/18</span></td>
+                      <td class="mono">2.03</td>
+                      <td>Eliminated: duplicate tuple <code>(7,10,9,6)</code> &amp; seed drift</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">seed_brick_vc22</td>
+                      <td class="mono"><span class="pill-warn">12/18</span></td>
+                      <td class="mono">&gt;3.0</td>
+                      <td>Eliminated: mirror-symmetric seed collapses <code>|V_us|</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Quantum Bell Violation &amp; <code>SU(3)_C</code> Confinement</h3>
+              <p>
+                Benincasa–Dowker path-integral phases violate the classical CHSH bound (<code>S_CHSH = 2.070 &gt; 2</code>, collapsing to <code>0.591</code> under decoherence), all 4 ABJ chiral triangle anomalies cancel at <code>N_c = 3</code>, and <code>H_3(Z_3)</code> color flux tubes confine quarks (0.69% escape) while generating <strong>90.2%</strong> of the baryon mass dynamically.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <picture>
+            <source srcset="/figures/fig2_experimental_pulls.webp" type="image/webp">
+            <img src="/figures/fig2_experimental_pulls.png" alt="Normalized experimental pulls across 13 PDG, NuFIT, and Planck benchmarks comparing g0015_0138_lmu against eliminated candidate g0029_0035_lmu" width="1797" height="979" loading="lazy">
+          </picture>
+          <div class="figure-caption">
+            <span><strong>Figure 2:</strong> Zero-free-parameter normalized pulls across 13 PDG 2024, NuFIT 5.3, and Planck 2018 benchmarks comparing <code>g0015_0138_lmu</code> (all 13 inside <code>±1.5σ</code>) against eliminated duplicate-tuple candidate <code>g0029_0035_lmu</code>.</span>
+            <a href="/figures/fig2_experimental_pulls.pdf" class="mono" target="_blank" rel="noopener">Vector PDF ↗</a>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <picture>
+            <source srcset="/figures/fig3_ckm_pmns_matrices.webp" type="image/webp">
+            <img src="/figures/fig3_ckm_pmns_matrices.png" alt="Emergent vs experimental 3x3 CKM quark and PMNS neutrino flavor mixing matrices" width="1875" height="538" loading="lazy">
+          </picture>
+          <div class="figure-caption">
+            <span><strong>Figure 3:</strong> Emergent vs experimental 3×3 Wolfenstein CKM quark mixing (inter-shell <code>W±</code> holonomy) and seesaw PMNS neutrino mixing (neutral <code>Y = 0</code> Laplacian delocalization).</span>
+            <a href="/figures/fig3_ckm_pmns_matrices.pdf" class="mono" target="_blank" rel="noopener">Vector PDF ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Seven Falsifiable Forward Predictions -->
+    <section id="predictions">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">2026–2035 Experimental Tests</span>
+          <h2>Seven Zero-Free-Parameter Falsifiable Predictions</h2>
+          <p>
+            From the fixed UV scale <code>μ_UV = 8.438 × 10¹⁴ GeV</code>, product gauge topology, and <code>7L:7R</code> cone parity, <code>toe forward-predictions</code> outputs concrete empirical targets and falsification criteria for upcoming detectors.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card pred-card">
+            <div>
+              <h3>1. Neutrino Ordering &amp; <code>0νββ</code></h3>
+              <div class="pred-val">Σm_ν = 0.0609 eV · m_ββ = 1.32 meV</div>
+              <p style="margin-top:0.7rem;">Normal ordering <code>(2.06, 8.76, 50.11) meV</code> from the Weinberg seesaw scale <code>v²/(2μ_UV) = 35.92 meV</code>.</p>
+            </div>
+            <div class="pred-meta"><strong>Experiments:</strong> DESI 5-yr, Euclid, LEGEND-1000, DUNE<br><strong>Falsified if:</strong> Inverted ordering or <code>m_ββ &gt; 12 meV</code>.</div>
+          </div>
+
+          <div class="card pred-card">
+            <div>
+              <h3>2. Braided Proton Lifetime</h3>
+              <div class="pred-val">τ(p → e⁺π⁰) = 1.44 × 10⁴⁰ yr</div>
+              <p style="margin-top:0.7rem;">Product gauge group lacks tree-level <code>SU(5)</code> <code>X,Y</code> leptoquarks (which would give excluded <code>1.7 × 10³³ yr</code>); decay requires Planck-motif braiding.</p>
+            </div>
+            <div class="pred-meta"><strong>Experiments:</strong> Hyper-Kamiokande, DUNE<br><strong>Falsified if:</strong> Rapid decay observed below <code>10³⁵ yr</code>.</div>
+          </div>
+
+          <div class="card pred-card">
+            <div>
+              <h3>3. Primordial Tensor Modes</h3>
+              <div class="pred-val">r = 0.00606 · n_t = −0.00076</div>
+              <p style="margin-top:0.7rem;">Horizon e-folding <code>N_eff = 44.48</code> yields a <code>&gt;5σ</code> B-mode target for LiteBIRD with single-field consistency <code>r = −8n_t</code>.</p>
+            </div>
+            <div class="pred-meta"><strong>Experiments:</strong> LiteBIRD, Simons Observatory, CMB-S4<br><strong>Falsified if:</strong> <code>r &lt; 0.0015</code> or <code>r &gt; 0.015</code>.</div>
+          </div>
+
+          <div class="card pred-card">
+            <div>
+              <h3>4. Dynamical Horizon Dark Energy</h3>
+              <div class="pred-val">w_0 = −0.903 · w_a = −0.180</div>
+              <p style="margin-top:0.7rem;">Fiedler causal-horizon Casimir residual (<code>γ_Λ = 0.968</code>) predicts mildly thawing dark energy rather than a static <code>w = −1</code> constant.</p>
+            </div>
+            <div class="pred-meta"><strong>Experiments:</strong> DESI 5-yr BAO, Euclid, Roman<br><strong>Falsified if:</strong> Phantom <code>w_0 &lt; −1.05</code> is established.</div>
+          </div>
+
+          <div class="card pred-card">
+            <div>
+              <h3>5. Axionless Strong-CP Parity</h3>
+              <div class="pred-val">d_n = 7.4 × 10⁻³² e·cm · No Axion</div>
+              <p style="margin-top:0.7rem;">Exact UV <code>7L:7R</code> cone parity enforces tree-level <code>θ_QCD = 0</code> without a Peccei–Quinn axion; CKM loops induce <code>θ̄ = 2.1 × 10⁻¹⁶</code>.</p>
+            </div>
+            <div class="pred-meta"><strong>Experiments:</strong> PSI n2EDM, ADMX, DMRadio, MADMAX<br><strong>Falsified if:</strong> A QCD axion is detected or <code>d_n &gt; 10⁻²⁸ e·cm</code>.</div>
+          </div>
+
+          <div class="card pred-card">
+            <div>
+              <h3>6. Asymmetric <code>Z_2</code> Knot Dark Matter</h3>
+              <div class="pred-val">m_χ = 5.30 GeV · σ_SI = 4.7 × 10⁻⁴⁵ cm²</div>
+              <p style="margin-top:0.7rem;">Right-handed <code>Z_2</code>-odd closed 6-face cube knots yield cogenesis ratio <code>Ω_DM/Ω_b = 5.33</code> (Planck <code>5.36</code>) with zero gamma-ray annihilation line.</p>
+            </div>
+            <div class="pred-meta"><strong>Experiments:</strong> SuperCDMS SNOLAB, DarkSide-LowMass, XLZD<br><strong>Falsified if:</strong> Heavy WIMP <code>&gt;100 GeV</code> or annihilation line found.</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+            <div>
+              <h3 style="margin-bottom:0.35rem;">7. Vacuum Birefringence Null &amp; Quadratic PeV Dispersion</h3>
+              <p>Exact CPT-odd cancellation <code>ξ_1 = 0</code> predicts <strong>0.0°</strong> gamma-ray burst polarization rotation (COSI / PolariS) alongside quadratic CPT-even dispersion <code>ξ_2 = 0.1154</code> (<code>Δc/c = 3.87 × 10⁻³⁰</code> at 100 TeV for CTA / LHAASO).</p>
+            </div>
+            <a href="/downloads/g0015_forward_predictions.json" class="btn btn-secondary btn-sm" download>Download JSON Predictions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Epistemological Scope & Limitations -->
+    <section class="section-surface" id="scope">
+      <div class="container">
+        <div class="scope-callout">
+          <span class="eyebrow" style="margin-bottom:0.4rem;">Methodology &amp; Scientific Scope</span>
+          <h2 style="font-size:1.55rem;margin-bottom:0.6rem;">Candidate Discrete Framework vs. Experimentally Proven Final Law</h2>
+          <p style="color:var(--color-text-light);">
+            Passing all 20 internal mathematical and phenomenological gates establishes <code>g0015_0138_lmu</code> as a self-consistent discrete <strong>candidate</strong> effective Theory-of-Everything model within an exploratory computational hypergraph physics sandbox — <strong>not</strong> an experimentally proven final law of nature:
+          </p>
+          <ul>
+            <li><strong>Continuum EFT Dictionary Bridges:</strong> Several quantitative readouts (canonical GUT coupling normalization, instanton Yukawa decay scales, and Weinberg–Fritzsch flavor shell operators) apply standard continuum effective-field-theory dictionary bridges over the discrete hypergraph rather than direct <code>N ≫ 10¹²</code> bound-state S-matrix scattering.</li>
+            <li><strong>Explicit Discrete Gauge Group Input:</strong> Although <code>G_disc = Z_12 × Q_8 × H_3(Z_3)</code> compiles bijectively into pure unlabeled topological micro-gadgets, its group product is specified in the coupling law rather than derived uniquely from unlabeled graph rewriting alone.</li>
+            <li><strong>Empirical Adjudication Required:</strong> Postdicting known PDG/Planck constants cannot substitute for blind experimental confirmation of the seven forward predictions above by 2026–2035 observatories.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Open-Source CLI Tools & Reproducibility -->
+    <section id="tools">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">Open-Source Reproducibility</span>
+          <h2>Rust + Apple Metal GPU CLI Engine</h2>
+          <p>
+            Every simulation, negative-control ablation, vector figure, and LaTeX manuscript build is reproducible locally from the self-contained Rust (<code>maturin</code> + <code>PyO3</code> + <code>rayon</code>) and Python / Apple Silicon Metal (<code>mlx</code>) CLI package.
+          </p>
+        </div>
+
+        <div class="grid-2" style="align-items:stretch;">
+          <div class="code-panel">
+<pre><span class="comment"># 1. Extract engine archive &amp; set up Python 3.11+ venv</span>
+tar -xzf bako-toe-engine-v1.0.0.tar.gz
+cd bako-toe-v1.0.0
+python3 -m venv .venv &amp;&amp; .venv/bin/pip install -e ".[dev]" maturin
+
+<span class="comment"># 2. Build Rust + PyO3 core (--release) &amp; run 23 tests</span>
+.venv/bin/maturin develop --release
+.venv/bin/pytest -v
+
+<span class="comment"># 3. Run tournament, predictions &amp; 3D viewer export</span>
+.venv/bin/toe identify-real-rule --export-viewer viewer/sim_data.js
+.venv/bin/toe forward-predictions
+
+<span class="comment"># 4. Or run end-to-end build, test, figures &amp; PDF script</span>
+./paper/reproduce_all.sh</pre>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:1.1rem;">
+            <div class="card">
+              <h3>Hybrid Architecture</h3>
+              <p>
+                <strong>Rust Core (<code>src/</code>):</strong> Arena-allocated <code>u32</code> hypergraph state, <code>O(deg^{m-1})</code> local pattern matcher, on-the-fly causal event DAG, Forman–Ricci curvature, and 128-bit <code>blake3</code> Weisfeiler–Lehman multiway state canonicalization.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Metal GPU Diagnostics &amp; 23 Calibration Tests</h3>
+              <p>
+                <strong>GPU &amp; Physics Suite (<code>python/toe/</code>, <code>tests/</code>):</strong> Batched Sinkhorn–Knopp Ollivier–Ricci optimal transport, spectral heat-kernel traces, non-abelian Wilson plaquettes, 2-loop Machacek–Vaughn RG, <code>Z_2</code> knot dark-matter cogenesis, and Bekenstein–Hawking symplectic area-law verification — guarded by 23 automated positive &amp; negative control tests.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Downloads Hub -->
+    <section class="section-surface" id="downloads">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">Artifacts, Code &amp; Datasets</span>
+          <h2>Download Article, CLI Tools &amp; Benchmark Data</h2>
+          <p>
+            Direct downloads for the compiled 5-page two-column manuscript, arXiv LaTeX source bundle, full Rust + Python + Metal CLI engine, and raw JSON/CSV adjudication outputs.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card download-card">
+            <div>
+              <div class="download-header">
+                <h3>Research Article (PDF)</h3>
+                <span class="file-badge">PDF · 241 KB</span>
+              </div>
+              <p>Compiled 5-page two-column technical manuscript covering the axiomatic rule definition, 275.8k continuum audit, 13-observable pulls, and 7 falsifiable predictions.</p>
+            </div>
+            <a href="/downloads/bako-toe-paper.pdf" class="btn btn-primary" download>Download Paper PDF</a>
+          </div>
+
+          <div class="card download-card">
+            <div>
+              <div class="download-header">
+                <h3>CLI Engine &amp; Test Suite</h3>
+                <span class="file-badge">TAR.GZ · 1.0 MB</span>
+              </div>
+              <p>Complete source archive (<code>v1.0.0</code>) containing the Rust <code>PyO3</code> hypergraph engine, Metal GPU <code>mlx</code> physics modules, <code>toe</code> CLI, and 23-test suite.</p>
+            </div>
+            <a href="/downloads/bako-toe-engine-v1.0.0.tar.gz" class="btn btn-primary" download>Download Engine v1.0.0</a>
+          </div>
+
+          <div class="card download-card">
+            <div>
+              <div class="download-header">
+                <h3>LaTeX / arXiv Bundle</h3>
+                <span class="file-badge">TAR.GZ · 89 KB</span>
+              </div>
+              <p>Publication-ready LaTeX source (<code>main.tex</code>, <code>main.bbl</code>, <code>references.bib</code>, and vector PDF figures) ready for TeXLive, Tectonic, or Overleaf.</p>
+            </div>
+            <a href="/downloads/bako-toe-arxiv-source.tar.gz" class="btn btn-secondary" download>Download LaTeX Source</a>
+          </div>
+
+          <div class="card download-card">
+            <div>
+              <div class="download-header">
+                <h3>Forward Predictions Data</h3>
+                <span class="file-badge">JSON · 7.4 KB</span>
+              </div>
+              <p>Machine-readable output of <code>toe forward-predictions</code> including neutrino masses, proton lifetime, CMB <code>r</code>, CPL dark energy, Gate 19 DM, and Gate 20 BH shells.</p>
+            </div>
+            <a href="/downloads/g0015_forward_predictions.json" class="btn btn-secondary" download>Download Predictions JSON</a>
+          </div>
+
+          <div class="card download-card">
+            <div>
+              <div class="download-header">
+                <h3>Adjudication Report</h3>
+                <span class="file-badge">JSON · 76 KB</span>
+              </div>
+              <p>Full tournament telemetry, genome rewrite tables, continuum scaling metrics, and per-observable sigma pulls for <code>g0015_0138_lmu</code> and runner-up rules.</p>
+            </div>
+            <a href="/downloads/real_rule_adjudication_report.json" class="btn btn-secondary" download>Download Adjudication JSON</a>
+          </div>
+
+          <div class="card download-card">
+            <div>
+              <div class="download-header">
+                <h3>Tournament Leaderboard</h3>
+                <span class="file-badge">CSV · 37 KB</span>
+              </div>
+              <p>Tabular benchmark metrics across all 64 deep-evaluated candidate genomes plus the standalone <code>reproduce_all.sh</code> build script.</p>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a href="/downloads/tournament_leaderboard.csv" class="btn btn-secondary btn-sm" download>Leaderboard CSV</a>
+              <a href="/downloads/reproduce_all.sh" class="btn btn-secondary btn-sm" download>reproduce_all.sh</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="https://bako.co" class="logo" style="color: white; margin-bottom: 1rem;">BAKO Systems</a>
+          <p style="color: #ccc;">BAKO Systems builds cloud, AI, web and mobile products that connect and scale.</p>
+        </div>
+        <div class="footer-col">
+          <h2>Platforms</h2>
+          <ul role="list">
+            <li><a href="https://bako.co" target="_blank">BAKO Systems</a></li>
+            <li><a href="https://www.pixefy.io" target="_blank">Pixefy</a></li>
+            <li><a href="https://architect.bako.co" target="_blank">BAKO Architect</a></li>
+            <li><a href="https://api.bako.co" target="_blank">BAKO API</a></li>
+            <li><a href="https://atmatyk.com" target="_blank">Atmatyk</a></li>
+            <li><a href="https://snake.bako.co" target="_blank">BAKO Snake</a></li>
+            <li><a href="https://vision.bako.co" target="_blank">BAKO Vision</a></li>
+            <li><a href="https://backlinks.bako.co" target="_blank" rel="nofollow">BAKO Backlinks</a></li>
+            <li><a href="https://play.google.com/store/apps/dev?id=6334072676242412888" target="_blank">Android Apps</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2>Social</h2>
+          <ul role="list">
+            <li><a href="https://x.com/bakaslaurynas" target="_blank" rel="noopener noreferrer">X</a></li>
+            <li><a href="https://www.linkedin.com/in/lbakas/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.youtube.com/@lbakas" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://discord.gg/VsjQYcat8n" target="_blank" rel="noopener noreferrer">Discord</a></li>
+            <li><a href="https://join.slack.com/t/bakosystems/shared_invite/zt-4i3rmrdua-u77QQEkjAC_7710F4KV6wg" target="_blank" rel="noopener noreferrer">Slack</a></li>
+            <li><a href="https://t.me/bako_co" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+            <li><a href="https://bsky.app/profile/bako.co" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+            <li><a href="https://mastodon.social/@lbakas" target="_blank" rel="noopener noreferrer">Mastodon</a></li>
+            <li><a href="https://www.threads.net/@laurynas.bakas" target="_blank" rel="noopener noreferrer">Threads</a></li>
+            <li><a href="https://www.instagram.com/laurynas_bakas/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.facebook.com/1264387660080868" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a href="https://www.pinterest.com/laurynasbakas/" target="_blank" rel="noopener noreferrer">Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 BAKO Systems. All rights reserved.</div>
+        <div class="footer-legal">
+          <a href="https://bako.co/privacy-policy">Privacy Policy</a>
+          <a href="https://bako.co/terms-of-use">Terms of Use</a>
+          <a href="https://bako.co/cookie-policy">Cookie Policy</a>
+          <a href="mailto:toe@bako.co">toe@bako.co</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/sim_data.js?v=1.0"></script>
+  <script type="module" src="/app.js?v=1.0"></script>
+</body>
+
+</html>

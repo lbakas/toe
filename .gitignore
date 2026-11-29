@@ -21,3 +21,6 @@ viewer/sim_data.js
 !/runs/real_rule_tournament_v5/real_rule_adjudication_report.json
 !/runs/real_rule_tournament_v5/g0015_forward_predictions.json
 !/runs/real_rule_tournament_v5/tournament_leaderboard.csv
+/.firebase/
+firebase-debug.log
+

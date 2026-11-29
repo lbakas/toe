@@ -1,0 +1,28 @@
+# BAKO ToE — Computational Hypergraph Physics & Discrete Geometry Explorer
+
+> Interactive 3D WebGL hypergraph physics showcase, 8.26M-genome evolutionary rule search results, 20-gate PDG/NuFIT/Planck benchmark audit, research article, and open-source Rust + Apple Metal (`mlx`) CLI engine by BAKO Systems.
+
+## Overview
+
+BAKO ToE (`https://toe.bako.co/`) documents an exploratory computational hypergraph physics research project investigating whether discrete 4-uniform chiral hypergraph rewriting with local Regge curvature bounds and Ricci-descent Pachner annealing can simultaneously reproduce emergent relativistic spacetime, quantum multiway Bell non-locality, two-loop Standard Model gauge/flavor constants, asymmetric topological dark matter, and Bekenstein–Hawking horizon area-law entropy.
+
+- **Candidate Rule**: `g0015_0138_lmu` (6-face closed cube seed, `2 -> 14` Pauli-simple `7L:7R` shared-septum expansion, Regge barrier `valence_cap = 28`, `2 -> 2` Ricci Pachner flip, finite gauge register `Z_12 x Q_8 x H_3(Z_3) x {+-1}`).
+- **Search & Scale**: Isolated from `8,261,885` unique screened genomes; verified across `20/20` falsification gates from `5,778` up to `275,778` hyperedges (`183,856` vertices, max degree bounded at `54` = `0.0294%` of `V`).
+- **Experimental Benchmark Audit**: Reduced `chi^2/dof = 0.50` across 13 PDG 2024, NuFIT 5.3, and Planck 2018 observables with zero free continuous tuning parameters (`sin^2 theta_W(M_Z) = 0.23443`, `alpha_EM^-1(0) = 138.426`, `m_b/m_tau = 1.6206`, `M_p/M_rho = 1.2065`, `|V_us| = 0.2321`, `n_s = 0.9595`, `log10(eta_B) = -9.240`, `Omega_DM h^2 = 0.1120`).
+- **Scientific Scope**: Presented as a self-consistent discrete candidate effective framework and open reproducibility sandbox; blind empirical testing of its 7 forward predictions (2026–2035) is required.
+
+## Downloads & Endpoints
+
+- Interactive 3D Explorer & Results: https://toe.bako.co/
+- Research Article (PDF): https://toe.bako.co/downloads/bako-toe-paper.pdf
+- arXiv LaTeX Source Bundle: https://toe.bako.co/downloads/bako-toe-arxiv-source.tar.gz
+- Rust + Python + Metal CLI Engine (`v1.0.0`): https://toe.bako.co/downloads/bako-toe-engine-v1.0.0.tar.gz
+- Reproducibility Script: https://toe.bako.co/downloads/reproduce_all.sh
+- Forward Predictions Dataset (JSON): https://toe.bako.co/downloads/g0015_forward_predictions.json
+- 20-Gate Adjudication Report (JSON): https://toe.bako.co/downloads/real_rule_adjudication_report.json
+- Tournament Leaderboard (CSV): https://toe.bako.co/downloads/tournament_leaderboard.csv
+
+## Organization & Contact
+
+- Publisher: BAKO Systems (https://bako.co)
+- Email: toe@bako.co

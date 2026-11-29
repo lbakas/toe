@@ -1,0 +1,60 @@
+{
+  "hosting": {
+    "target": "bako-toe",
+    "public": "public",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/_*"
+    ],
+    "headers": [
+      {
+        "source": "/sitemap.xml",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(png|webp|jpg|jpeg|svg|ico)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000"
+          }
+        ]
+      },
+      {
+        "source": "/downloads/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/privacy-policy",
+        "destination": "https://bako.co/privacy-policy",
+        "type": 301
+      },
+      {
+        "source": "/terms-of-use",
+        "destination": "https://bako.co/terms-of-use",
+        "type": 301
+      },
+      {
+        "source": "/cookie-policy",
+        "destination": "https://bako.co/cookie-policy",
+        "type": 301
+      }
+    ]
+  }
+}

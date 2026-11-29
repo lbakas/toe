@@ -1,0 +1,3 @@
+Sitemap: https://toe.bako.co/sitemap.xml
+User-agent: *
+Disallow: /__/auth/

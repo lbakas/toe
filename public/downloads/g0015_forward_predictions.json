@@ -1,0 +1,220 @@
+{
+  "rule_id": "g0015_0138_lmu",
+  "gates_passed": "18/18",
+  "chi2_reduced_12obs": 0.5341,
+  "emergent_uv_scale": {
+    "ln_mu_uv_over_mz": 29.856,
+    "mu_uv_gev": 843790000000000.0,
+    "lambda_braid_gev": 4.5331e+16,
+    "alpha_uv_inv": 42.193
+  },
+  "1_neutrino_sector": {
+    "mass_ordering": "Normal (m_1 < m_2 < m_3)",
+    "seesaw_base_scale_mev": 35.924,
+    "masses_mev": [
+      2.064,
+      8.757,
+      50.114
+    ],
+    "sum_mnu_ev": 0.06094,
+    "delta_m21_sq_ev2": 7.243e-05,
+    "delta_m31_sq_ev2": 0.002507,
+    "m_betabeta_0nu2b_mev": 1.319,
+    "dirac_delta_cp_deg": 2.4,
+    "leptonic_jarlskog": 0.00219,
+    "target_experiments": [
+      "DESI 5-yr + Euclid (Sigma m_nu)",
+      "LEGEND-1000 / nEXO (0nu2beta)",
+      "DUNE / Hyper-K (delta_CP & ordering)"
+    ],
+    "falsification_condition": "Falsified if Inverted Ordering is established, if Sigma m_nu > 0.085 eV, or if 0nu2beta detects m_betabeta > 12 meV."
+  },
+  "2_proton_stability": {
+    "gauge_topology": "Product Z_12 x Q_8 x H_3(Z_3) (zero tree-level X,Y leptoquark gauge bosons)",
+    "counterfactual_minimal_su5_tau_yr": 1.726e+33,
+    "predicted_braided_tau_p_to_epi0_yr": 1.437e+40,
+    "super_k_current_bound_yr": 2.4e+34,
+    "target_experiments": [
+      "Hyper-Kamiokande (sensitivity ~10^35 yr)",
+      "DUNE (p -> K+ nu_bar)"
+    ],
+    "falsification_condition": "Explains why Super-K ruled out minimal SU(5) (10^31 yr); falsified if Hyper-K observes rapid gauge-mediated p -> e+ pi0 below 10^35 yr."
+  },
+  "3_primordial_cmb_and_gw": {
+    "effective_inflation_efolds": 44.48,
+    "scalar_spectral_index_ns": 0.9595,
+    "scalar_running_dns_dlnk": -0.001011,
+    "tensor_to_scalar_ratio_r": 0.00606,
+    "tensor_spectral_tilt_nt": -0.000758,
+    "consistency_relation_r_over_minus8nt": 1.0,
+    "target_experiments": [
+      "LiteBIRD (sigma_r ~ 0.001 -> >5 sigma detection)",
+      "Simons Observatory",
+      "CMB-S4"
+    ],
+    "falsification_condition": "Falsified if LiteBIRD / CMB-S4 rules out r in [0.003, 0.010] (e.g., upper bound r < 0.0015 or detection r > 0.015)."
+  },
+  "4_dynamical_dark_energy": {
+    "mechanism": "Gibbons-Hawking / Fiedler causal-horizon Casimir residual after 99.997% McKean-Singer UV cancellation",
+    "fiedler_decay_exponent_gamma": 0.9676,
+    "cpl_w0": -0.9034,
+    "cpl_wa": -0.1798,
+    "depart_from_lcdm_w_minus1": 0.0966,
+    "target_experiments": [
+      "DESI 5-yr BAO",
+      "Euclid",
+      "Nancy Grace Roman Space Telescope"
+    ],
+    "falsification_condition": "Predicts thawing dynamical dark energy (w_0 ~ -0.86 to -0.90, w_a ~ -0.25 to -0.32); falsified if Euclid/DESI locks in phantom w_0 < -1.05 or exact static w_0 = -1.000 +/- 0.01."
+  },
+  "5_strong_cp_and_axion_null": {
+    "uv_left_right_cone_parity": "7L : 7R (exact parity)",
+    "tree_level_theta_qcd_uv": 0.0,
+    "radiative_theta_bar_qcd": 2.06e-16,
+    "predicted_neutron_edm_ecm": 7.417e-32,
+    "qcd_axion_predicted": false,
+    "target_experiments": [
+      "PSI n2EDM / SNS nEDM",
+      "ADMX / DMRadio / MADMAX"
+    ],
+    "falsification_condition": "Solves Strong-CP topologically via 7:7 L-R cone parity without a Peccei-Quinn axion; falsified if a QCD axion is detected or if d_n > 10^-28 e*cm."
+  },
+  "6_planck_vacuum_dispersion": {
+    "cpt_odd_linear_xi1": 0.0,
+    "cpt_even_quadratic_xi2": 0.1154,
+    "grb_polarization_birefringence_angle_deg": 0.0,
+    "delta_c_over_c_at_100tev": 3.871e-30,
+    "target_experiments": [
+      "COSI / PolariS MeV GRB polarimetry",
+      "CTA / LHAASO PeV gamma-rays"
+    ],
+    "falsification_condition": "Falsified immediately if linear Planck-suppressed vacuum birefringence (xi_1 != 0) is observed in GRB polarimetry."
+  },
+  "7_z2_topological_dark_matter": {
+    "rule_id": "g0015_0138_lmu",
+    "viable": true,
+    "decorated": true,
+    "z2_parity_gauge_survival": 1.0,
+    "em_gauss_charge_leakage": 0.0,
+    "gravitational_lensing_by_dm": 0.05933,
+    "gravitational_equivalence_verified": true,
+    "n_z2_dark_singlets": 2464,
+    "n_baryon_triplets_equiv": 2613.67,
+    "n_dm_over_n_baryon": 0.9427,
+    "m_knot_lattice": 8.6426,
+    "m_proton_lattice": 1.5291,
+    "dm_over_proton_mass_ratio": 5.6521,
+    "predicted_dm_mass_gev": 5.303,
+    "cold_group_velocity_over_c": 0.00062,
+    "dm_eos_w": 0.0,
+    "omega_b_h2_emergent": 0.02102,
+    "omega_dm_over_omega_b": 5.3284,
+    "omega_dm_h2": 0.11202,
+    "planck_2018_omega_c_h2": 0.12,
+    "omega_dm_pull_sigma": -0.665,
+    "higgs_portal_sigma_si_cm2": 4.709e-45,
+    "target_experiments": [
+      "SuperCDMS SNOLAB (low-mass 1-10 GeV Ge/Si cryogenic)",
+      "DarkSide-LowMass / NEWS-G",
+      "XLZD (LZ + XENON + DARWIN solar-neutrino-fog frontier)"
+    ],
+    "falsification_condition": "Predicts ~5.5 GeV asymmetric Z_2-odd topological dark matter with sigma_SI ~ 10^-45 cm^2, zero indirect gamma-ray annihilation line, and zero QCD axion; falsified if WIMP mass > 100 GeV or a QCD axion is discovered.",
+    "gate_19_dark_matter_passed": true
+  },
+  "8_bekenstein_hawking_horizon_entropy": {
+    "rule_id": "g0015_0138_lmu",
+    "viable": true,
+    "vertices_sampled": 1344,
+    "area_law_r2": 0.93443,
+    "volume_law_r2": 0.02538,
+    "page_unitarity_complementarity_err": 5.125e-13,
+    "page_curve_turnover_verified": true,
+    "s_per_link_sm_total": 1.446,
+    "induced_g_newton_planck_units": 0.1729,
+    "horizon_shells": [
+      {
+        "radius_hops": 1,
+        "interior_volume": 19,
+        "horizon_cut_area": 133,
+        "s_entanglement_1field": 0.8675,
+        "s_over_area_1field": 0.00652
+      },
+      {
+        "radius_hops": 2,
+        "interior_volume": 116,
+        "horizon_cut_area": 450,
+        "s_entanglement_1field": 3.9675,
+        "s_over_area_1field": 0.00882
+      },
+      {
+        "radius_hops": 3,
+        "interior_volume": 343,
+        "horizon_cut_area": 735,
+        "s_entanglement_1field": 7.817,
+        "s_over_area_1field": 0.01064
+      },
+      {
+        "radius_hops": 4,
+        "interior_volume": 670,
+        "horizon_cut_area": 761,
+        "s_entanglement_1field": 9.5736,
+        "s_over_area_1field": 0.01258
+      },
+      {
+        "radius_hops": 5,
+        "interior_volume": 994,
+        "horizon_cut_area": 578,
+        "s_entanglement_1field": 8.1052,
+        "s_over_area_1field": 0.01402
+      },
+      {
+        "radius_hops": 6,
+        "interior_volume": 1207,
+        "horizon_cut_area": 269,
+        "s_entanglement_1field": 4.0129,
+        "s_over_area_1field": 0.01492
+      },
+      {
+        "radius_hops": 7,
+        "interior_volume": 1300,
+        "horizon_cut_area": 94,
+        "s_entanglement_1field": 1.4308,
+        "s_over_area_1field": 0.01522
+      },
+      {
+        "radius_hops": 8,
+        "interior_volume": 1332,
+        "horizon_cut_area": 31,
+        "s_entanglement_1field": 0.4748,
+        "s_over_area_1field": 0.01532
+      }
+    ],
+    "black_hole_mass_ladder": [
+      {
+        "mass": 0.0,
+        "apparent_horizon_rs": 0.0,
+        "hawking_temp_th": 0.0
+      },
+      {
+        "mass": 1.5,
+        "apparent_horizon_rs": 0.75,
+        "surface_gravity_kappa": 0.25397,
+        "hawking_temp_th": 0.04042
+      },
+      {
+        "mass": 3.0,
+        "apparent_horizon_rs": 1.5,
+        "surface_gravity_kappa": 0.13333,
+        "hawking_temp_th": 0.02122
+      },
+      {
+        "mass": 5.0,
+        "apparent_horizon_rs": 2.5,
+        "surface_gravity_kappa": 0.06349,
+        "hawking_temp_th": 0.01011
+      }
+    ],
+    "negative_specific_heat_verified": true,
+    "gate_20_bh_entropy_passed": true
+  }
+}

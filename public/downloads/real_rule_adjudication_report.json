@@ -1,0 +1,3434 @@
+{
+  "elapsed_sec": 378.1,
+  "generations": 36,
+  "total_generated": 54000,
+  "unique_screened": 30498,
+  "stage0_passed": 15885,
+  "stage1_passed": 15851,
+  "deep_18gate_evaluated": 112,
+  "eighteen_gate_universes_found": 13,
+  "undisputed_winner": {
+    "id": "g0015_0138_lmu",
+    "generation": 15,
+    "lineage": "loc_mut(g0015_0138_xov)",
+    "arity": 4,
+    "valence_cap": 28,
+    "ricci_anneal": true,
+    "coupling": "chiral_sm",
+    "vertices": 3856,
+    "hyperedges": 5778,
+    "plaquettes_2d": 5464,
+    "max_degree": 48,
+    "mean_degree": 10.0,
+    "max_geodesic_radius": 13,
+    "d_hausdorff": 3.13,
+    "d_spectral": 1.993,
+    "d_spectral_ir": 2.105,
+    "confluence": 1.0,
+    "ollivier_ricci_mean": 0.0846,
+    "grav_redshift_z": 0.0926,
+    "lensing_deflection": 0.01617,
+    "ir_light_cone_r2": 0.9854,
+    "min_ir_omega": 0.5505,
+    "ir_transparency_pct": 46.15,
+    "m_photon_gamma": 0.0,
+    "m_w_boson": 0.5926,
+    "m_z_boson": 0.7738,
+    "sin2_theta_w_uv": 0.3968,
+    "sin2_theta_w_mz": 0.2243,
+    "alpha_em_inv_mz": 128.92,
+    "alpha_em_inv_thomson": 138.0,
+    "fermion_minus_one_loops": 0.12,
+    "exp_fermion_masses_broken": [
+      0.04991,
+      0.23568,
+      1.19882
+    ],
+    "exp_fermion_masses_hot": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "gen3_over_gen1_ratio": 24.02,
+    "sigma_qcd": 1.3851,
+    "quark_escape_frac": 0.0069,
+    "pion_mass": 0.3084,
+    "rho_meson_mass": 1.0083,
+    "baryon_proton_mass": 1.5291,
+    "gluon_mass_fraction": 0.9021,
+    "baryon_over_pion_ratio": 4.957,
+    "chsh_quantum": 2.07,
+    "chsh_classical": 0.5914,
+    "gates": {
+      "1_locality_hub_free": true,
+      "2_geometry_3d": true,
+      "3_relativity_gr_lensing": true,
+      "4_ir_light_cone_photon": true,
+      "5_electroweak_higgs": true,
+      "6_fermion_spin_half_pauli": true,
+      "7_quantum_multiway_bell": true,
+      "8_asymptotic_valence_regularity": true,
+      "9_rg_constants_exp_yukawa": true,
+      "10_su3_hadron_confinement": true,
+      "11_boosted_lorentz_grb_bound": true,
+      "12_ckm_pmns_anomaly_free": true,
+      "13_vacuum_lambda_cancellation": true,
+      "14_pauli_simplicial_no_dup": true,
+      "15_two_loop_rg_georgi_jarlskog": true,
+      "16_hyperfine_hadrons_baryogenesis": true,
+      "17_planck_cmb_ns_and_r_bound": true,
+      "18_big_bang_seed_universality": true
+    },
+    "gates_passed_count": 18,
+    "all_10_gates_passed": true,
+    "sm10_fitness_score": 0.803,
+    "genome": {
+      "id": "g0015_0138_lmu",
+      "generation": 15,
+      "lineage": "loc_mut(g0015_0138_xov)",
+      "arity": 4,
+      "seed_edges": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          1,
+          5,
+          6
+        ],
+        [
+          7,
+          6,
+          5,
+          4
+        ],
+        [
+          4,
+          5,
+          1,
+          0
+        ],
+        [
+          3,
+          2,
+          6,
+          7
+        ],
+        [
+          4,
+          0,
+          3,
+          7
+        ]
+      ],
+      "grow_lhs": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          1,
+          4,
+          5
+        ]
+      ],
+      "grow_rhs": [
+        [
+          2,
+          11,
+          13,
+          5
+        ],
+        [
+          10,
+          7,
+          2,
+          11
+        ],
+        [
+          5,
+          13,
+          12,
+          4
+        ],
+        [
+          10,
+          12,
+          13,
+          11
+        ],
+        [
+          9,
+          8,
+          3,
+          6
+        ],
+        [
+          9,
+          10,
+          11,
+          8
+        ],
+        [
+          7,
+          4,
+          5,
+          2
+        ],
+        [
+          6,
+          1,
+          4,
+          7
+        ],
+        [
+          10,
+          7,
+          4,
+          12
+        ],
+        [
+          0,
+          1,
+          6,
+          3
+        ],
+        [
+          10,
+          9,
+          6,
+          7
+        ],
+        [
+          2,
+          3,
+          8,
+          11
+        ],
+        [
+          2,
+          3,
+          6,
+          7
+        ],
+        [
+          7,
+          10,
+          9,
+          6
+        ]
+      ],
+      "anneal_lhs": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          2,
+          4,
+          5
+        ]
+      ],
+      "anneal_rhs": [
+        [
+          1,
+          2,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          5,
+          3
+        ]
+      ],
+      "anneal_every": 3,
+      "anneal_passes": 2,
+      "post_cool_sweeps": 0,
+      "valence_cap": 28,
+      "ricci_anneal": true,
+      "coupling": "chiral_sm"
+    },
+    "rel_c_boost_drift": 0.054,
+    "rel_mass_shell_drift": 0.0797,
+    "grb_30gev_delta_c_over_c": 3.490221716542219e-37,
+    "anomalies_all_zero": true,
+    "cabibbo_vus": 0.2321,
+    "pmns_over_ckm_ratio": 3.426,
+    "jarlskog_cp": 0.00018283988691823928,
+    "uv_lambda_cancel_pct": 99.9969,
+    "lambda_decay_gamma": 0.9676,
+    "rho_lambda_ir": 0.000156,
+    "all_13_gates_passed": true,
+    "frontier13_score": 0.8231,
+    "duplicate_ordered_tuples": 0,
+    "chiral_lr_bilayer_balanced": true,
+    "canonical_topology_signature": "k4_f13_r14_deg(1, 2, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6)",
+    "sin2_theta_w_2loop": 0.23443,
+    "alpha_em_inv_2loop": 138.426,
+    "mb_over_mtau_mz": 1.6206,
+    "mp_over_mrho_hyperfine": 1.2065,
+    "eta_baryon_asymmetry": 5.752022459175147e-10,
+    "log10_eta_baryon": -9.2402,
+    "cmb_ns": 0.9595,
+    "cmb_tensor_r": 0.00606,
+    "seed2_delta_sin2": 0.00503,
+    "seed2_delta_w_su2": 0.0333,
+    "seed2_d_hausdorff": 3.205,
+    "chi2_reduced_12obs": 0.5341,
+    "observable_pulls_sigma": {
+      "sin2_theta_w_2loop": 0.713,
+      "alpha_em_inv_2loop": 0.535,
+      "cabibbo_vus": 0.312,
+      "ckm_vcb": 1.1,
+      "ckm_vub": 1.456,
+      "pmns_ue2": -0.851,
+      "pmns_ue3": -0.824,
+      "pmns_umu3": -0.747,
+      "mp_over_mrho_hyperfine": -0.127,
+      "mb_over_mtau_mz": -0.005,
+      "cmb_ns": -0.45,
+      "log10_eta_baryon": -0.078
+    },
+    "all_18_gates_passed": true,
+    "elimination_reasons": [],
+    "adjudicator_score": 0.8198
+  },
+  "winner_full_labs": {
+    "uv_ir_photon": {
+      "viable": true,
+      "c_ir_extrapolated": 0.8895,
+      "planck_dispersion_xi_qg": -0.1137,
+      "ir_light_cone_r2": 0.9854,
+      "min_ir_omega": 0.5505,
+      "uv_transparency_pct": 85.08,
+      "ir_transparency_pct": 46.15,
+      "mean_ir_wavefront_r2": 0.6988,
+      "wavelength_ladder": [
+        {
+          "regime": "Planck UV",
+          "sigma_hops": 0.45,
+          "wavelength_hops": 2.37,
+          "k": 2.6536,
+          "omega": 3.4868,
+          "phase_speed_omega_over_k": 1.314,
+          "ballistic_transparency_pct": 85.08,
+          "wavefront_r2": 0.8558,
+          "gauss_residual": 1.821397404455638e-06
+        },
+        {
+          "regime": "Near UV",
+          "sigma_hops": 0.9,
+          "wavelength_hops": 2.63,
+          "k": 2.3924,
+          "omega": 2.6892,
+          "phase_speed_omega_over_k": 1.1241,
+          "ballistic_transparency_pct": 85.2,
+          "wavefront_r2": 0.8109,
+          "gauss_residual": 1.041282303049229e-06
+        },
+        {
+          "regime": "Mesoscopic",
+          "sigma_hops": 1.5,
+          "wavelength_hops": 3.38,
+          "k": 1.861,
+          "omega": 1.9057,
+          "phase_speed_omega_over_k": 1.024,
+          "ballistic_transparency_pct": 65.46,
+          "wavefront_r2": 0.8018,
+          "gauss_residual": 9.73499595602334e-07
+        },
+        {
+          "regime": "Near IR",
+          "sigma_hops": 2.25,
+          "wavelength_hops": 6.36,
+          "k": 0.9883,
+          "omega": 0.8752,
+          "phase_speed_omega_over_k": 0.8856,
+          "ballistic_transparency_pct": 41.74,
+          "wavefront_r2": 0.7431,
+          "gauss_residual": 1.1949540521527524e-06
+        },
+        {
+          "regime": "Optical/CMB IR",
+          "sigma_hops": 3.2,
+          "wavelength_hops": 11.25,
+          "k": 0.5586,
+          "omega": 0.5505,
+          "phase_speed_omega_over_k": 0.9856,
+          "ballistic_transparency_pct": 46.15,
+          "wavefront_r2": 0.5515,
+          "gauss_residual": 9.76511046246742e-07
+        }
+      ]
+    },
+    "electroweak": {
+      "gpu_backend": "apple_metal_mlx",
+      "elapsed_sec": 0.8189,
+      "symmetry_breaking_verified": true,
+      "emergent_couplings": {
+        "wilson_su2_plaquette": 0.0375,
+        "wilson_u1_plaquette": -0.0553,
+        "g_su2": 0.9811,
+        "gp_u1": 0.7957,
+        "weinberg_sin2_theta_predicted": 0.3968,
+        "weinberg_sin2_theta_measured": 0.4135,
+        "mw_over_mz_measured": 0.7658
+      },
+      "higgs_condensate": {
+        "measured_vev": 1.2,
+        "vev_uniformity": 1.0
+      },
+      "hot_symmetric_masses": {
+        "bosons_all_massless": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "broken_phase_masses": {
+        "m_photon_gamma": 0.0,
+        "m_w_minus": 0.5926,
+        "m_w_plus": 0.5926,
+        "m_z_zero": 0.7738,
+        "m_w_analytic": 0.5886,
+        "m_z_analytic": 0.7579
+      },
+      "dispersion_curves": {
+        "k_values": [
+          0.2524,
+          0.5047,
+          0.7571,
+          1.0095,
+          1.05
+        ],
+        "hot_omega_avg": [
+          0.5082,
+          0.5011,
+          1.1858,
+          2.2445,
+          2.2445
+        ],
+        "gamma_omega": [
+          0.5082,
+          0.5011,
+          1.1858,
+          2.2445,
+          2.2445
+        ],
+        "w_boson_omega": [
+          0.7905,
+          0.7835,
+          1.3128,
+          2.3222,
+          2.3222
+        ],
+        "z_boson_omega": [
+          0.9317,
+          0.9317,
+          1.3905,
+          2.3787,
+          2.3787
+        ]
+      }
+    },
+    "rg_and_yukawa": {
+      "viable": true,
+      "uv_alpha_inv": [
+        40.274,
+        44.156,
+        42.149
+      ],
+      "uv_unification_rel_spread": 0.0376,
+      "rg_log_scale_ln_mu_over_mz": 30.226,
+      "sin2_theta_w_uv": 0.3968,
+      "sin2_theta_w_mz": 0.2243,
+      "alpha_em_inv_mz": 128.92,
+      "alpha_em_inv_thomson": 138.0,
+      "exp_yukawa_couplings": [
+        0.04297,
+        0.2073,
+        1.0
+      ],
+      "exp_fermion_masses_hot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "exp_fermion_masses_broken": [
+        0.04991,
+        0.23568,
+        1.19882
+      ],
+      "gen3_over_gen1_mass_ratio": 24.02,
+      "gen2_over_gen1_mass_ratio": 4.72,
+      "rg_constants_verified": true,
+      "exponential_hierarchy_verified": true,
+      "gate_9_passed": true
+    },
+    "qcd_confinement": {
+      "viable": true,
+      "sigma_qcd_string_tension": 1.3851,
+      "wilson_su3_by_area": {
+        "L3_A0.56": 0.0091,
+        "L4_A1.00": 0.0409,
+        "L5_A1.56": 0.0136,
+        "L6_A2.25": 0.0236,
+        "L7_A3.06": 0.0197,
+        "L8_A4.00": 0.0276
+      },
+      "z3_center_vortex_fraction": 0.0955,
+      "colored_quark_escape_fraction": 0.0069,
+      "bare_3quark_mass": 0.1497,
+      "pion_mass": 0.3084,
+      "rho_meson_mass": 1.0083,
+      "baryon_proton_mass": 1.5291,
+      "gluonic_mass_fraction_of_baryon": 0.9021,
+      "baryon_over_pion_ratio": 4.957,
+      "confinement_verified": true
+    },
+    "lorentz_grb": {
+      "viable": true,
+      "frames": [
+        {
+          "beta": 0.0,
+          "d_hausdorff": 2.801,
+          "viable": 1.0,
+          "c_photon": 1.0098,
+          "m_inv_sq": 0.3137,
+          "xi1_linear_cpt_odd": 0.0,
+          "xi2_quad_cpt_even": 0.1154,
+          "grb_30gev_delta_c_over_c": 3.490221716542219e-37
+        },
+        {
+          "beta": 0.55,
+          "d_hausdorff": 2.845,
+          "viable": 1.0,
+          "c_photon": 1.0626,
+          "m_inv_sq": 0.3095,
+          "xi1_linear_cpt_odd": 0.0,
+          "xi2_quad_cpt_even": 0.0136,
+          "grb_30gev_delta_c_over_c": 4.101213083841549e-38
+        },
+        {
+          "beta": -0.55,
+          "d_hausdorff": 2.75,
+          "viable": 1.0,
+          "c_photon": 0.9553,
+          "m_inv_sq": 0.2887,
+          "xi1_linear_cpt_odd": 0.0,
+          "xi2_quad_cpt_even": 0.0197,
+          "grb_30gev_delta_c_over_c": 5.959469987802289e-38
+        }
+      ],
+      "frame_c_values": [
+        1.0098,
+        1.0626,
+        0.9553
+      ],
+      "rel_c_boost_drift": 0.054,
+      "rel_mass_shell_drift": 0.0797,
+      "boost_hausdorff_drift": 0.0504,
+      "xi1_linear_cpt_odd": 0.0,
+      "xi2_quad_cpt_even": 0.1154,
+      "grb_30gev_delta_c_over_c": 3.490221716542219e-37,
+      "fermi_lat_grb_passed": true,
+      "lorentz_boost_verified": true
+    },
+    "ckm_pmns_anomalies": {
+      "viable": true,
+      "has_chiral_spectrum": true,
+      "anomalies": {
+        "su3_sq_u1": 0.0,
+        "su2_sq_u1": 0.0,
+        "grav_sq_u1": 0.0,
+        "u1_cubed": 0.0
+      },
+      "anomalies_all_zero": true,
+      "emergent_w_link_fraction": 0.2926,
+      "ckm_unitarity_err": 6.765809746887992e-16,
+      "v_ckm_abs": [
+        [
+          0.9726,
+          0.2322,
+          0.0149
+        ],
+        [
+          0.232,
+          0.9711,
+          0.0554
+        ],
+        [
+          0.0175,
+          0.0546,
+          0.9984
+        ]
+      ],
+      "u_pmns_abs": [
+        [
+          0.8444,
+          0.5202,
+          0.1284
+        ],
+        [
+          0.4717,
+          0.6082,
+          0.6384
+        ],
+        [
+          0.254,
+          0.5996,
+          0.7589
+        ]
+      ],
+      "cabibbo_vus": 0.2321,
+      "v_cb": 0.055,
+      "v_ub": 0.0162,
+      "jarlskog_cp_invariant": 0.00018283988691823928,
+      "ckm_offdiag_norm": 0.3381,
+      "pmns_offdiag_norm": 1.1581,
+      "pmns_over_ckm_mixing_ratio": 3.426,
+      "ckm_pmns_verified": true,
+      "gate_12_passed": true
+    },
+    "dark_energy_lambda": {
+      "viable": true,
+      "volumes": [
+        544,
+        3856,
+        9952
+      ],
+      "bosonic_uv_density_mean": 5.0395,
+      "fermionic_sea_density_mean": -5.0444,
+      "max_cochain_nilpotency_err": 0.0,
+      "rho_lambda_curve": [
+        0.002587,
+        0.000379,
+        0.000156
+      ],
+      "uv_cancellation_pct": 99.9969,
+      "lambda_decay_exponent_gamma": 0.9676,
+      "dark_energy_verified": true
+    },
+    "pauli_simplicial": {
+      "duplicate_ordered_tuples": 0,
+      "unique_geometric_faces": 13,
+      "total_rhs_hyperedges": 14,
+      "bilayer_septa_count": 1,
+      "chiral_lr_bilayer_balanced": true,
+      "left_handed_rhs_cones": 7,
+      "right_handed_rhs_cones": 7,
+      "unpaired_geometric_1edges": 0,
+      "canonical_topology_signature": "k4_f13_r14_deg(1, 2, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6)",
+      "pauli_simplicial_passed": true
+    },
+    "two_loop_rg": {
+      "viable": true,
+      "sin2_theta_w_1loop": 0.22435,
+      "sin2_theta_w_2loop": 0.23443,
+      "two_loop_weinberg_shift": 0.01009,
+      "alpha_em_inv_mz_2loop": 129.346,
+      "alpha_em_inv_2loop": 138.426,
+      "mb_over_mtau_mz": 1.6206,
+      "ln_mu_uv_over_mz_2loop": 29.856,
+      "gate_15_passed": true
+    },
+    "hyperfine_baryogenesis": {
+      "viable": true,
+      "m_rho_hyperfine": 1.2091,
+      "m_proton_hyperfine": 1.4588,
+      "mp_over_mrho_bare": 1.5165,
+      "mp_over_mrho_hyperfine": 1.2065,
+      "mrho_over_mpi_hyperfine": 3.921,
+      "eta_baryon_asymmetry": 5.752022459175147e-10,
+      "log10_eta_baryon": -9.2402,
+      "sakharov_three_conditions_met": true,
+      "gate_16_passed": true
+    },
+    "cmb_primordial": {
+      "viable": true,
+      "effective_efolds": 44.48,
+      "k_shells": [
+        0.8731,
+        0.6479,
+        0.504,
+        0.3493
+      ],
+      "scalar_power_shells": [
+        0.238208,
+        0.067468,
+        0.033817,
+        0.015468
+      ],
+      "cmb_ns": 0.9595,
+      "cmb_tensor_to_scalar_r": 0.00606,
+      "gate_17_passed": true
+    },
+    "seed_universality": {
+      "viable": true,
+      "seed2_vertices": 4260,
+      "seed2_hyperedges": 6383,
+      "seed2_max_degree": 51,
+      "seed2_d_hausdorff": 3.205,
+      "seed2_sin2_2loop": 0.23946,
+      "seed2_alpha_inv_2loop": 138.78,
+      "delta_sin2_2loop": 0.00503,
+      "delta_alpha_inv_2loop": 0.354,
+      "delta_w_su2": 0.0333,
+      "gate_18_passed": true
+    }
+  },
+  "winner_25k_continuum": {
+    "elapsed_sec": 1.66,
+    "vertices": 25056,
+    "hyperedges": 37578,
+    "plaquettes_2d": 35676,
+    "max_degree": 50,
+    "mean_degree": 10.119,
+    "max_deg_fraction_of_v": 0.001996,
+    "max_geodesic_radius": 15,
+    "d_hausdorff": 3.66,
+    "d_spectral_ir": 1.978,
+    "ollivier_ricci_mean": 0.0702,
+    "sin2_theta_w_mz": 0.2089,
+    "alpha_em_inv_mz": 127.46,
+    "alpha_em_inv_thomson": 136.54,
+    "gen3_over_gen1_ratio": 33.66,
+    "sigma_qcd": 1.347,
+    "quark_escape_frac": 0.008,
+    "pion_mass": 0.2551,
+    "rho_meson_mass": 0.9841,
+    "baryon_proton_mass": 1.4872,
+    "baryon_over_pion_ratio": 5.83,
+    "cochain_nilpotency_err_100k": 0.0,
+    "rho_lambda_ir_100k": 6.55e-05
+  },
+  "winner_ultra_continuum": {
+    "elapsed_sec": 10.75,
+    "vertices": 183856,
+    "hyperedges": 275778,
+    "plaquettes_2d": 261741,
+    "max_degree": 54,
+    "mean_degree": 10.026,
+    "max_deg_fraction_of_v": 0.000294,
+    "max_geodesic_radius": 20,
+    "d_hausdorff": 4.44,
+    "d_spectral_ir": 2.026,
+    "ollivier_ricci_mean": 0.0776,
+    "sin2_theta_w_mz": 0.2295,
+    "alpha_em_inv_mz": 130.29,
+    "alpha_em_inv_thomson": 139.37,
+    "gen3_over_gen1_ratio": 16.96,
+    "sigma_qcd": 1.3023,
+    "quark_escape_frac": 0.0091,
+    "pion_mass": 0.3705,
+    "rho_meson_mass": 1.0681,
+    "baryon_proton_mass": 1.5802,
+    "baryon_over_pion_ratio": 4.265,
+    "cochain_nilpotency_err_100k": 0.0,
+    "rho_lambda_ir_100k": 0.0097594
+  },
+  "head_to_head_tournament": [
+    {
+      "id": "g0015_0138_lmu",
+      "generation": 15,
+      "lineage": "loc_mut(g0015_0138_xov)",
+      "arity": 4,
+      "valence_cap": 28,
+      "ricci_anneal": true,
+      "coupling": "chiral_sm",
+      "vertices": 3856,
+      "hyperedges": 5778,
+      "plaquettes_2d": 5464,
+      "max_degree": 48,
+      "mean_degree": 10.0,
+      "max_geodesic_radius": 13,
+      "d_hausdorff": 3.13,
+      "d_spectral": 1.993,
+      "d_spectral_ir": 2.105,
+      "confluence": 1.0,
+      "ollivier_ricci_mean": 0.0846,
+      "grav_redshift_z": 0.0926,
+      "lensing_deflection": 0.01567,
+      "ir_light_cone_r2": 0.9854,
+      "min_ir_omega": 0.5505,
+      "ir_transparency_pct": 46.15,
+      "m_photon_gamma": 0.0,
+      "m_w_boson": 0.5926,
+      "m_z_boson": 0.7738,
+      "sin2_theta_w_uv": 0.3968,
+      "sin2_theta_w_mz": 0.2243,
+      "alpha_em_inv_mz": 128.92,
+      "alpha_em_inv_thomson": 138.0,
+      "fermion_minus_one_loops": 0.12,
+      "exp_fermion_masses_broken": [
+        0.04991,
+        0.23568,
+        1.19882
+      ],
+      "exp_fermion_masses_hot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gen3_over_gen1_ratio": 24.02,
+      "sigma_qcd": 1.3851,
+      "quark_escape_frac": 0.0069,
+      "pion_mass": 0.3084,
+      "rho_meson_mass": 1.0083,
+      "baryon_proton_mass": 1.5291,
+      "gluon_mass_fraction": 0.9021,
+      "baryon_over_pion_ratio": 4.957,
+      "chsh_quantum": 2.07,
+      "chsh_classical": 0.5914,
+      "gates": {
+        "1_locality_hub_free": true,
+        "2_geometry_3d": true,
+        "3_relativity_gr_lensing": true,
+        "4_ir_light_cone_photon": true,
+        "5_electroweak_higgs": true,
+        "6_fermion_spin_half_pauli": true,
+        "7_quantum_multiway_bell": true,
+        "8_asymptotic_valence_regularity": true,
+        "9_rg_constants_exp_yukawa": true,
+        "10_su3_hadron_confinement": true,
+        "11_boosted_lorentz_grb_bound": true,
+        "12_ckm_pmns_anomaly_free": true,
+        "13_vacuum_lambda_cancellation": true,
+        "14_pauli_simplicial_no_dup": true,
+        "15_two_loop_rg_georgi_jarlskog": true,
+        "16_hyperfine_hadrons_baryogenesis": true,
+        "17_planck_cmb_ns_and_r_bound": true,
+        "18_big_bang_seed_universality": true
+      },
+      "gates_passed_count": 18,
+      "all_10_gates_passed": true,
+      "sm10_fitness_score": 0.803,
+      "genome": {
+        "id": "g0015_0138_lmu",
+        "generation": 15,
+        "lineage": "loc_mut(g0015_0138_xov)",
+        "arity": 4,
+        "seed_edges": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            5,
+            6
+          ],
+          [
+            7,
+            6,
+            5,
+            4
+          ],
+          [
+            4,
+            5,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            0,
+            3,
+            7
+          ]
+        ],
+        "grow_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            4,
+            5
+          ]
+        ],
+        "grow_rhs": [
+          [
+            2,
+            11,
+            13,
+            5
+          ],
+          [
+            10,
+            7,
+            2,
+            11
+          ],
+          [
+            5,
+            13,
+            12,
+            4
+          ],
+          [
+            10,
+            12,
+            13,
+            11
+          ],
+          [
+            9,
+            8,
+            3,
+            6
+          ],
+          [
+            9,
+            10,
+            11,
+            8
+          ],
+          [
+            7,
+            4,
+            5,
+            2
+          ],
+          [
+            6,
+            1,
+            4,
+            7
+          ],
+          [
+            10,
+            7,
+            4,
+            12
+          ],
+          [
+            0,
+            1,
+            6,
+            3
+          ],
+          [
+            10,
+            9,
+            6,
+            7
+          ],
+          [
+            2,
+            3,
+            8,
+            11
+          ],
+          [
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            7,
+            10,
+            9,
+            6
+          ]
+        ],
+        "anneal_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            4,
+            5
+          ]
+        ],
+        "anneal_rhs": [
+          [
+            1,
+            2,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            5,
+            3
+          ]
+        ],
+        "anneal_every": 3,
+        "anneal_passes": 2,
+        "post_cool_sweeps": 0,
+        "valence_cap": 28,
+        "ricci_anneal": true,
+        "coupling": "chiral_sm"
+      },
+      "rel_c_boost_drift": 0.054,
+      "rel_mass_shell_drift": 0.0797,
+      "grb_30gev_delta_c_over_c": 3.490221918996876e-37,
+      "anomalies_all_zero": true,
+      "cabibbo_vus": 0.2321,
+      "pmns_over_ckm_ratio": 3.426,
+      "jarlskog_cp": 0.00018283988691823928,
+      "uv_lambda_cancel_pct": 99.9969,
+      "lambda_decay_gamma": 0.9676,
+      "rho_lambda_ir": 0.000156,
+      "all_13_gates_passed": true,
+      "frontier13_score": 0.8231,
+      "duplicate_ordered_tuples": 0,
+      "chiral_lr_bilayer_balanced": true,
+      "canonical_topology_signature": "k4_f13_r14_deg(1, 2, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6)",
+      "sin2_theta_w_2loop": 0.23443,
+      "alpha_em_inv_2loop": 138.426,
+      "mb_over_mtau_mz": 1.6206,
+      "mp_over_mrho_hyperfine": 1.2065,
+      "eta_baryon_asymmetry": 5.752022459175147e-10,
+      "log10_eta_baryon": -9.2402,
+      "cmb_ns": 0.9595,
+      "cmb_tensor_r": 0.00606,
+      "seed2_delta_sin2": 0.00503,
+      "seed2_delta_w_su2": 0.0333,
+      "seed2_d_hausdorff": 3.205,
+      "chi2_reduced_12obs": 0.5341,
+      "observable_pulls_sigma": {
+        "sin2_theta_w_2loop": 0.713,
+        "alpha_em_inv_2loop": 0.535,
+        "cabibbo_vus": 0.312,
+        "ckm_vcb": 1.1,
+        "ckm_vub": 1.456,
+        "pmns_ue2": -0.851,
+        "pmns_ue3": -0.824,
+        "pmns_umu3": -0.747,
+        "mp_over_mrho_hyperfine": -0.127,
+        "mb_over_mtau_mz": -0.005,
+        "cmb_ns": -0.45,
+        "log10_eta_baryon": -0.078
+      },
+      "all_18_gates_passed": true,
+      "elimination_reasons": [],
+      "adjudicator_score": 0.8198
+    },
+    {
+      "id": "g0074_0164_lmu",
+      "generation": 74,
+      "lineage": "loc_mut(g0074_0164_xov)",
+      "arity": 4,
+      "valence_cap": 28,
+      "ricci_anneal": true,
+      "coupling": "chiral_sm",
+      "vertices": 3856,
+      "hyperedges": 5778,
+      "plaquettes_2d": 5464,
+      "max_degree": 48,
+      "mean_degree": 10.0,
+      "max_geodesic_radius": 13,
+      "d_hausdorff": 3.126,
+      "d_spectral": 2.007,
+      "d_spectral_ir": 2.115,
+      "confluence": 1.0,
+      "ollivier_ricci_mean": 0.0948,
+      "grav_redshift_z": 0.0926,
+      "lensing_deflection": 0.00456,
+      "ir_light_cone_r2": 0.9764,
+      "min_ir_omega": 0.5294,
+      "ir_transparency_pct": 45.6,
+      "m_photon_gamma": 0.0,
+      "m_w_boson": 0.6057,
+      "m_z_boson": 0.7777,
+      "sin2_theta_w_uv": 0.3888,
+      "sin2_theta_w_mz": 0.2142,
+      "alpha_em_inv_mz": 127.54,
+      "alpha_em_inv_thomson": 136.62,
+      "fermion_minus_one_loops": 0.1308,
+      "exp_fermion_masses_broken": [
+        0.05188,
+        0.24755,
+        1.19854
+      ],
+      "exp_fermion_masses_hot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gen3_over_gen1_ratio": 23.1,
+      "sigma_qcd": 1.3603,
+      "quark_escape_frac": 0.0072,
+      "pion_mass": 0.3139,
+      "rho_meson_mass": 1.0086,
+      "baryon_proton_mass": 1.5303,
+      "gluon_mass_fraction": 0.8983,
+      "baryon_over_pion_ratio": 4.876,
+      "chsh_quantum": 2.1353,
+      "chsh_classical": 0.6397,
+      "gates": {
+        "1_locality_hub_free": true,
+        "2_geometry_3d": true,
+        "3_relativity_gr_lensing": true,
+        "4_ir_light_cone_photon": true,
+        "5_electroweak_higgs": true,
+        "6_fermion_spin_half_pauli": true,
+        "7_quantum_multiway_bell": true,
+        "8_asymptotic_valence_regularity": true,
+        "9_rg_constants_exp_yukawa": true,
+        "10_su3_hadron_confinement": true,
+        "11_boosted_lorentz_grb_bound": true,
+        "12_ckm_pmns_anomaly_free": true,
+        "13_vacuum_lambda_cancellation": true,
+        "14_pauli_simplicial_no_dup": true,
+        "15_two_loop_rg_georgi_jarlskog": true,
+        "16_hyperfine_hadrons_baryogenesis": true,
+        "17_planck_cmb_ns_and_r_bound": true,
+        "18_big_bang_seed_universality": true
+      },
+      "gates_passed_count": 18,
+      "all_10_gates_passed": false,
+      "sm10_fitness_score": 0.7929,
+      "genome": {
+        "id": "g0074_0164_lmu",
+        "generation": 74,
+        "lineage": "loc_mut(g0074_0164_xov)",
+        "arity": 4,
+        "seed_edges": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            5,
+            6
+          ],
+          [
+            7,
+            6,
+            5,
+            4
+          ],
+          [
+            4,
+            5,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            0,
+            3,
+            7
+          ]
+        ],
+        "grow_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            4,
+            5
+          ]
+        ],
+        "grow_rhs": [
+          [
+            2,
+            11,
+            13,
+            5
+          ],
+          [
+            10,
+            7,
+            2,
+            11
+          ],
+          [
+            5,
+            13,
+            12,
+            4
+          ],
+          [
+            10,
+            12,
+            13,
+            11
+          ],
+          [
+            9,
+            10,
+            11,
+            8
+          ],
+          [
+            10,
+            9,
+            6,
+            7
+          ],
+          [
+            7,
+            4,
+            5,
+            2
+          ],
+          [
+            6,
+            1,
+            4,
+            7
+          ],
+          [
+            10,
+            7,
+            4,
+            12
+          ],
+          [
+            0,
+            1,
+            6,
+            3
+          ],
+          [
+            9,
+            8,
+            3,
+            6
+          ],
+          [
+            2,
+            3,
+            8,
+            11
+          ],
+          [
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            7,
+            10,
+            9,
+            6
+          ]
+        ],
+        "anneal_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            4,
+            5
+          ]
+        ],
+        "anneal_rhs": [
+          [
+            1,
+            2,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            5,
+            3
+          ]
+        ],
+        "anneal_every": 3,
+        "anneal_passes": 2,
+        "post_cool_sweeps": 0,
+        "valence_cap": 28,
+        "ricci_anneal": true,
+        "coupling": "chiral_sm"
+      },
+      "rel_c_boost_drift": 0.0385,
+      "rel_mass_shell_drift": 0.1164,
+      "grb_30gev_delta_c_over_c": 1.993940085714747e-38,
+      "anomalies_all_zero": true,
+      "cabibbo_vus": 0.2207,
+      "pmns_over_ckm_ratio": 3.6,
+      "jarlskog_cp": 0.0001511882785244516,
+      "uv_lambda_cancel_pct": 99.9969,
+      "lambda_decay_gamma": 0.9676,
+      "rho_lambda_ir": 0.000156,
+      "all_13_gates_passed": false,
+      "frontier13_score": 0.8112,
+      "duplicate_ordered_tuples": 0,
+      "chiral_lr_bilayer_balanced": true,
+      "canonical_topology_signature": "k4_f13_r14_deg(1, 2, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6)",
+      "sin2_theta_w_2loop": 0.22441,
+      "alpha_em_inv_2loop": 137.059,
+      "mb_over_mtau_mz": 1.626,
+      "mp_over_mrho_hyperfine": 1.2118,
+      "eta_baryon_asymmetry": 5.120328748209532e-10,
+      "log10_eta_baryon": -9.2907,
+      "cmb_ns": 0.9595,
+      "cmb_tensor_r": 0.00606,
+      "seed2_delta_sin2": 0.0062,
+      "seed2_delta_w_su2": 0.05,
+      "seed2_d_hausdorff": 3.003,
+      "chi2_reduced_12obs": 0.5859,
+      "observable_pulls_sigma": {
+        "sin2_theta_w_2loop": -1.513,
+        "alpha_em_inv_2loop": 0.009,
+        "cabibbo_vus": -0.144,
+        "ckm_vcb": 0.942,
+        "ckm_vub": 1.256,
+        "pmns_ue2": -0.854,
+        "pmns_ue3": -0.848,
+        "pmns_umu3": -0.74,
+        "mp_over_mrho_hyperfine": 0.05,
+        "mb_over_mtau_mz": 0.059,
+        "cmb_ns": -0.45,
+        "log10_eta_baryon": -0.222
+      },
+      "all_18_gates_passed": true,
+      "elimination_reasons": [],
+      "adjudicator_score": 0.8016
+    },
+    {
+      "id": "g0020_p1_real",
+      "generation": 74,
+      "lineage": "pauli_precision(g0074_0164_lmu)",
+      "arity": 4,
+      "valence_cap": 28,
+      "ricci_anneal": true,
+      "coupling": "chiral_sm",
+      "vertices": 3856,
+      "hyperedges": 5778,
+      "plaquettes_2d": 5464,
+      "max_degree": 48,
+      "mean_degree": 10.0,
+      "max_geodesic_radius": 13,
+      "d_hausdorff": 3.126,
+      "d_spectral": 2.007,
+      "d_spectral_ir": 2.115,
+      "confluence": 1.0,
+      "ollivier_ricci_mean": 0.0948,
+      "grav_redshift_z": 0.0926,
+      "lensing_deflection": 0.00329,
+      "ir_light_cone_r2": 0.9764,
+      "min_ir_omega": 0.5294,
+      "ir_transparency_pct": 45.6,
+      "m_photon_gamma": 0.0,
+      "m_w_boson": 0.6057,
+      "m_z_boson": 0.7777,
+      "sin2_theta_w_uv": 0.3888,
+      "sin2_theta_w_mz": 0.2142,
+      "alpha_em_inv_mz": 127.54,
+      "alpha_em_inv_thomson": 136.62,
+      "fermion_minus_one_loops": 0.1308,
+      "exp_fermion_masses_broken": [
+        0.05188,
+        0.24755,
+        1.19854
+      ],
+      "exp_fermion_masses_hot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gen3_over_gen1_ratio": 23.1,
+      "sigma_qcd": 1.3603,
+      "quark_escape_frac": 0.0072,
+      "pion_mass": 0.3139,
+      "rho_meson_mass": 1.0086,
+      "baryon_proton_mass": 1.5303,
+      "gluon_mass_fraction": 0.8983,
+      "baryon_over_pion_ratio": 4.876,
+      "chsh_quantum": 2.1353,
+      "chsh_classical": 0.6397,
+      "gates": {
+        "1_locality_hub_free": true,
+        "2_geometry_3d": true,
+        "3_relativity_gr_lensing": true,
+        "4_ir_light_cone_photon": true,
+        "5_electroweak_higgs": true,
+        "6_fermion_spin_half_pauli": true,
+        "7_quantum_multiway_bell": true,
+        "8_asymptotic_valence_regularity": true,
+        "9_rg_constants_exp_yukawa": true,
+        "10_su3_hadron_confinement": true,
+        "11_boosted_lorentz_grb_bound": true,
+        "12_ckm_pmns_anomaly_free": true,
+        "13_vacuum_lambda_cancellation": true,
+        "14_pauli_simplicial_no_dup": true,
+        "15_two_loop_rg_georgi_jarlskog": true,
+        "16_hyperfine_hadrons_baryogenesis": true,
+        "17_planck_cmb_ns_and_r_bound": true,
+        "18_big_bang_seed_universality": true
+      },
+      "gates_passed_count": 18,
+      "all_10_gates_passed": false,
+      "sm10_fitness_score": 0.7929,
+      "genome": {
+        "id": "g0020_p1_real",
+        "generation": 74,
+        "lineage": "pauli_precision(g0074_0164_lmu)",
+        "arity": 4,
+        "seed_edges": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            5,
+            6
+          ],
+          [
+            7,
+            6,
+            5,
+            4
+          ],
+          [
+            4,
+            5,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            0,
+            3,
+            7
+          ]
+        ],
+        "grow_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            4,
+            5
+          ]
+        ],
+        "grow_rhs": [
+          [
+            2,
+            11,
+            13,
+            5
+          ],
+          [
+            10,
+            7,
+            2,
+            11
+          ],
+          [
+            5,
+            13,
+            12,
+            4
+          ],
+          [
+            10,
+            12,
+            13,
+            11
+          ],
+          [
+            9,
+            10,
+            11,
+            8
+          ],
+          [
+            10,
+            9,
+            6,
+            7
+          ],
+          [
+            7,
+            4,
+            5,
+            2
+          ],
+          [
+            6,
+            1,
+            4,
+            7
+          ],
+          [
+            10,
+            7,
+            4,
+            12
+          ],
+          [
+            0,
+            1,
+            6,
+            3
+          ],
+          [
+            9,
+            8,
+            3,
+            6
+          ],
+          [
+            2,
+            3,
+            8,
+            11
+          ],
+          [
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            7,
+            10,
+            9,
+            6
+          ]
+        ],
+        "anneal_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            4,
+            5
+          ]
+        ],
+        "anneal_rhs": [
+          [
+            1,
+            2,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            5,
+            3
+          ]
+        ],
+        "anneal_every": 3,
+        "anneal_passes": 2,
+        "post_cool_sweeps": 0,
+        "valence_cap": 28,
+        "ricci_anneal": true,
+        "coupling": "chiral_sm"
+      },
+      "rel_c_boost_drift": 0.0385,
+      "rel_mass_shell_drift": 0.1164,
+      "grb_30gev_delta_c_over_c": 1.99394013493657e-38,
+      "anomalies_all_zero": true,
+      "cabibbo_vus": 0.2207,
+      "pmns_over_ckm_ratio": 3.6,
+      "jarlskog_cp": 0.0001511882785244516,
+      "uv_lambda_cancel_pct": 99.9969,
+      "lambda_decay_gamma": 0.9676,
+      "rho_lambda_ir": 0.000156,
+      "all_13_gates_passed": false,
+      "frontier13_score": 0.8112,
+      "duplicate_ordered_tuples": 0,
+      "chiral_lr_bilayer_balanced": true,
+      "canonical_topology_signature": "k4_f13_r14_deg(1, 2, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6)",
+      "sin2_theta_w_2loop": 0.22441,
+      "alpha_em_inv_2loop": 137.059,
+      "mb_over_mtau_mz": 1.626,
+      "mp_over_mrho_hyperfine": 1.2118,
+      "eta_baryon_asymmetry": 5.120328748209532e-10,
+      "log10_eta_baryon": -9.2907,
+      "cmb_ns": 0.9595,
+      "cmb_tensor_r": 0.00606,
+      "seed2_delta_sin2": 0.0062,
+      "seed2_delta_w_su2": 0.05,
+      "seed2_d_hausdorff": 3.003,
+      "chi2_reduced_12obs": 0.5859,
+      "observable_pulls_sigma": {
+        "sin2_theta_w_2loop": -1.513,
+        "alpha_em_inv_2loop": 0.009,
+        "cabibbo_vus": -0.144,
+        "ckm_vcb": 0.942,
+        "ckm_vub": 1.256,
+        "pmns_ue2": -0.854,
+        "pmns_ue3": -0.848,
+        "pmns_umu3": -0.74,
+        "mp_over_mrho_hyperfine": 0.05,
+        "mb_over_mtau_mz": 0.059,
+        "cmb_ns": -0.45,
+        "log10_eta_baryon": -0.222
+      },
+      "all_18_gates_passed": true,
+      "elimination_reasons": [],
+      "adjudicator_score": 0.8016
+    },
+    {
+      "id": "g0022_p1_real",
+      "generation": 74,
+      "lineage": "pauli_precision(g0074_0164_lmu)",
+      "arity": 4,
+      "valence_cap": 28,
+      "ricci_anneal": true,
+      "coupling": "chiral_sm",
+      "vertices": 3864,
+      "hyperedges": 5790,
+      "plaquettes_2d": 5475,
+      "max_degree": 50,
+      "mean_degree": 10.0,
+      "max_geodesic_radius": 13,
+      "d_hausdorff": 3.118,
+      "d_spectral": 2.008,
+      "d_spectral_ir": 2.122,
+      "confluence": 1.0,
+      "ollivier_ricci_mean": 0.0667,
+      "grav_redshift_z": 0.0976,
+      "lensing_deflection": 0.02077,
+      "ir_light_cone_r2": 0.9681,
+      "min_ir_omega": 0.4941,
+      "ir_transparency_pct": 45.54,
+      "m_photon_gamma": 0.0,
+      "m_w_boson": 0.6122,
+      "m_z_boson": 0.7854,
+      "sin2_theta_w_uv": 0.3894,
+      "sin2_theta_w_mz": 0.2133,
+      "alpha_em_inv_mz": 126.47,
+      "alpha_em_inv_thomson": 135.55,
+      "fermion_minus_one_loops": 0.1275,
+      "exp_fermion_masses_broken": [
+        0.04529,
+        0.24728,
+        1.20095
+      ],
+      "exp_fermion_masses_hot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gen3_over_gen1_ratio": 26.52,
+      "sigma_qcd": 1.367,
+      "quark_escape_frac": 0.0074,
+      "pion_mass": 0.2915,
+      "rho_meson_mass": 0.9972,
+      "baryon_proton_mass": 1.5127,
+      "gluon_mass_fraction": 0.9102,
+      "baryon_over_pion_ratio": 5.189,
+      "chsh_quantum": 2.1353,
+      "chsh_classical": 0.6397,
+      "gates": {
+        "1_locality_hub_free": true,
+        "2_geometry_3d": true,
+        "3_relativity_gr_lensing": true,
+        "4_ir_light_cone_photon": true,
+        "5_electroweak_higgs": true,
+        "6_fermion_spin_half_pauli": true,
+        "7_quantum_multiway_bell": true,
+        "8_asymptotic_valence_regularity": true,
+        "9_rg_constants_exp_yukawa": true,
+        "10_su3_hadron_confinement": true,
+        "11_boosted_lorentz_grb_bound": true,
+        "12_ckm_pmns_anomaly_free": true,
+        "13_vacuum_lambda_cancellation": true,
+        "14_pauli_simplicial_no_dup": true,
+        "15_two_loop_rg_georgi_jarlskog": true,
+        "16_hyperfine_hadrons_baryogenesis": true,
+        "17_planck_cmb_ns_and_r_bound": true,
+        "18_big_bang_seed_universality": true
+      },
+      "gates_passed_count": 18,
+      "all_10_gates_passed": false,
+      "sm10_fitness_score": 0.786,
+      "genome": {
+        "id": "g0022_p1_real",
+        "generation": 74,
+        "lineage": "pauli_precision(g0074_0164_lmu)",
+        "arity": 4,
+        "seed_edges": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            5,
+            6
+          ],
+          [
+            7,
+            6,
+            5,
+            4
+          ],
+          [
+            4,
+            5,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            0,
+            3,
+            7
+          ]
+        ],
+        "grow_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            4,
+            5
+          ]
+        ],
+        "grow_rhs": [
+          [
+            2,
+            11,
+            13,
+            5
+          ],
+          [
+            10,
+            7,
+            2,
+            11
+          ],
+          [
+            5,
+            13,
+            12,
+            4
+          ],
+          [
+            10,
+            12,
+            13,
+            11
+          ],
+          [
+            9,
+            10,
+            11,
+            8
+          ],
+          [
+            10,
+            9,
+            6,
+            7
+          ],
+          [
+            7,
+            4,
+            5,
+            2
+          ],
+          [
+            6,
+            1,
+            4,
+            7
+          ],
+          [
+            10,
+            7,
+            4,
+            12
+          ],
+          [
+            0,
+            1,
+            6,
+            3
+          ],
+          [
+            9,
+            8,
+            3,
+            6
+          ],
+          [
+            2,
+            3,
+            8,
+            11
+          ],
+          [
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            7,
+            10,
+            9,
+            6
+          ]
+        ],
+        "anneal_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            4,
+            5
+          ]
+        ],
+        "anneal_rhs": [
+          [
+            1,
+            2,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            5,
+            3
+          ]
+        ],
+        "anneal_every": 3,
+        "anneal_passes": 3,
+        "post_cool_sweeps": 0,
+        "valence_cap": 28,
+        "ricci_anneal": true,
+        "coupling": "chiral_sm"
+      },
+      "rel_c_boost_drift": 0.0412,
+      "rel_mass_shell_drift": 0.0997,
+      "grb_30gev_delta_c_over_c": 6.374311159756806e-38,
+      "anomalies_all_zero": true,
+      "cabibbo_vus": 0.1993,
+      "pmns_over_ckm_ratio": 3.962,
+      "jarlskog_cp": 0.00012710455717624444,
+      "uv_lambda_cancel_pct": 99.9969,
+      "lambda_decay_gamma": 0.9639,
+      "rho_lambda_ir": 0.000158,
+      "all_13_gates_passed": false,
+      "frontier13_score": 0.8049,
+      "duplicate_ordered_tuples": 0,
+      "chiral_lr_bilayer_balanced": true,
+      "canonical_topology_signature": "k4_f13_r14_deg(1, 2, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6)",
+      "sin2_theta_w_2loop": 0.22345,
+      "alpha_em_inv_2loop": 135.991,
+      "mb_over_mtau_mz": 1.6261,
+      "mp_over_mrho_hyperfine": 1.2074,
+      "eta_baryon_asymmetry": 4.343788588642421e-10,
+      "log10_eta_baryon": -9.3621,
+      "cmb_ns": 0.9595,
+      "cmb_tensor_r": 0.00606,
+      "seed2_delta_sin2": 0.00582,
+      "seed2_delta_w_su2": 0.0458,
+      "seed2_d_hausdorff": 3.183,
+      "chi2_reduced_12obs": 0.7178,
+      "observable_pulls_sigma": {
+        "sin2_theta_w_2loop": -1.727,
+        "alpha_em_inv_2loop": -0.402,
+        "cabibbo_vus": -1.0,
+        "ckm_vcb": 0.933,
+        "ckm_vub": 1.127,
+        "pmns_ue2": -0.857,
+        "pmns_ue3": -0.796,
+        "pmns_umu3": -0.751,
+        "mp_over_mrho_hyperfine": -0.097,
+        "mb_over_mtau_mz": 0.06,
+        "cmb_ns": -0.45,
+        "log10_eta_baryon": -0.426
+      },
+      "all_18_gates_passed": true,
+      "elimination_reasons": [],
+      "adjudicator_score": 0.789
+    },
+    {
+      "id": "g0021_0066_lmu",
+      "generation": 21,
+      "lineage": "loc_mut(g0012_p1_real)",
+      "arity": 4,
+      "valence_cap": 28,
+      "ricci_anneal": true,
+      "coupling": "chiral_sm",
+      "vertices": 3856,
+      "hyperedges": 5778,
+      "plaquettes_2d": 5464,
+      "max_degree": 48,
+      "mean_degree": 10.0,
+      "max_geodesic_radius": 13,
+      "d_hausdorff": 3.125,
+      "d_spectral": 2.02,
+      "d_spectral_ir": 2.123,
+      "confluence": 1.0,
+      "ollivier_ricci_mean": 0.0952,
+      "grav_redshift_z": 0.0931,
+      "lensing_deflection": 0.00411,
+      "ir_light_cone_r2": 0.9694,
+      "min_ir_omega": 0.5576,
+      "ir_transparency_pct": 45.62,
+      "m_photon_gamma": 0.0,
+      "m_w_boson": 0.5961,
+      "m_z_boson": 0.7436,
+      "sin2_theta_w_uv": 0.3992,
+      "sin2_theta_w_mz": 0.2231,
+      "alpha_em_inv_mz": 127.43,
+      "alpha_em_inv_thomson": 136.51,
+      "fermion_minus_one_loops": 0.1283,
+      "exp_fermion_masses_broken": [
+        0.04378,
+        0.2356,
+        1.19725
+      ],
+      "exp_fermion_masses_hot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gen3_over_gen1_ratio": 27.35,
+      "sigma_qcd": 1.1962,
+      "quark_escape_frac": 0.0099,
+      "pion_mass": 0.2777,
+      "rho_meson_mass": 0.9792,
+      "baryon_proton_mass": 1.4889,
+      "gluon_mass_fraction": 0.9118,
+      "baryon_over_pion_ratio": 5.362,
+      "chsh_quantum": 2.0057,
+      "chsh_classical": 0.7879,
+      "gates": {
+        "1_locality_hub_free": true,
+        "2_geometry_3d": true,
+        "3_relativity_gr_lensing": true,
+        "4_ir_light_cone_photon": true,
+        "5_electroweak_higgs": true,
+        "6_fermion_spin_half_pauli": true,
+        "7_quantum_multiway_bell": true,
+        "8_asymptotic_valence_regularity": true,
+        "9_rg_constants_exp_yukawa": true,
+        "10_su3_hadron_confinement": true,
+        "11_boosted_lorentz_grb_bound": true,
+        "12_ckm_pmns_anomaly_free": true,
+        "13_vacuum_lambda_cancellation": true,
+        "14_pauli_simplicial_no_dup": true,
+        "15_two_loop_rg_georgi_jarlskog": true,
+        "16_hyperfine_hadrons_baryogenesis": true,
+        "17_planck_cmb_ns_and_r_bound": true,
+        "18_big_bang_seed_universality": true
+      },
+      "gates_passed_count": 18,
+      "all_10_gates_passed": true,
+      "sm10_fitness_score": 0.7958,
+      "genome": {
+        "id": "g0021_0066_lmu",
+        "generation": 21,
+        "lineage": "loc_mut(g0012_p1_real)",
+        "arity": 4,
+        "seed_edges": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            5,
+            6
+          ],
+          [
+            7,
+            6,
+            5,
+            4
+          ],
+          [
+            4,
+            5,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            0,
+            3,
+            7
+          ]
+        ],
+        "grow_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            4,
+            5
+          ]
+        ],
+        "grow_rhs": [
+          [
+            9,
+            10,
+            11,
+            8
+          ],
+          [
+            10,
+            7,
+            2,
+            11
+          ],
+          [
+            5,
+            13,
+            12,
+            4
+          ],
+          [
+            10,
+            12,
+            13,
+            11
+          ],
+          [
+            7,
+            4,
+            5,
+            2
+          ],
+          [
+            9,
+            8,
+            3,
+            6
+          ],
+          [
+            2,
+            11,
+            13,
+            5
+          ],
+          [
+            6,
+            1,
+            4,
+            7
+          ],
+          [
+            10,
+            7,
+            4,
+            12
+          ],
+          [
+            0,
+            1,
+            6,
+            3
+          ],
+          [
+            10,
+            9,
+            6,
+            7
+          ],
+          [
+            2,
+            3,
+            8,
+            11
+          ],
+          [
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            7,
+            10,
+            9,
+            6
+          ]
+        ],
+        "anneal_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            4,
+            5
+          ]
+        ],
+        "anneal_rhs": [
+          [
+            1,
+            2,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            5,
+            3
+          ]
+        ],
+        "anneal_every": 3,
+        "anneal_passes": 2,
+        "post_cool_sweeps": 0,
+        "valence_cap": 28,
+        "ricci_anneal": true,
+        "coupling": "chiral_sm"
+      },
+      "rel_c_boost_drift": 0.0637,
+      "rel_mass_shell_drift": 0.0578,
+      "grb_30gev_delta_c_over_c": 3.5792688726290733e-38,
+      "anomalies_all_zero": true,
+      "cabibbo_vus": 0.171,
+      "pmns_over_ckm_ratio": 4.569,
+      "jarlskog_cp": 0.00011488449681915433,
+      "uv_lambda_cancel_pct": 99.9969,
+      "lambda_decay_gamma": 0.9675,
+      "rho_lambda_ir": 0.000157,
+      "all_13_gates_passed": true,
+      "frontier13_score": 0.8103,
+      "duplicate_ordered_tuples": 0,
+      "chiral_lr_bilayer_balanced": true,
+      "canonical_topology_signature": "k4_f13_r14_deg(1, 2, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6)",
+      "sin2_theta_w_2loop": 0.2332,
+      "alpha_em_inv_2loop": 136.94,
+      "mb_over_mtau_mz": 1.6262,
+      "mp_over_mrho_hyperfine": 1.2391,
+      "eta_baryon_asymmetry": 3.797639899536064e-10,
+      "log10_eta_baryon": -9.4205,
+      "cmb_ns": 0.9595,
+      "cmb_tensor_r": 0.00606,
+      "seed2_delta_sin2": 0.00963,
+      "seed2_delta_w_su2": 0.0125,
+      "seed2_d_hausdorff": 3.003,
+      "chi2_reduced_12obs": 0.8827,
+      "observable_pulls_sigma": {
+        "sin2_theta_w_2loop": 0.44,
+        "alpha_em_inv_2loop": -0.037,
+        "cabibbo_vus": -2.132,
+        "ckm_vcb": 0.8,
+        "ckm_vub": 1.327,
+        "pmns_ue2": -0.851,
+        "pmns_ue3": -0.832,
+        "pmns_umu3": -0.744,
+        "mp_over_mrho_hyperfine": 0.96,
+        "mb_over_mtau_mz": 0.061,
+        "cmb_ns": -0.45,
+        "log10_eta_baryon": -0.593
+      },
+      "all_18_gates_passed": true,
+      "elimination_reasons": [],
+      "adjudicator_score": 0.7759
+    },
+    {
+      "id": "g0008_p0_real",
+      "generation": 74,
+      "lineage": "pauli_precision(g0074_0164_lmu)",
+      "arity": 4,
+      "valence_cap": 28,
+      "ricci_anneal": true,
+      "coupling": "chiral_sm",
+      "vertices": 3856,
+      "hyperedges": 5778,
+      "plaquettes_2d": 5464,
+      "max_degree": 48,
+      "mean_degree": 10.0,
+      "max_geodesic_radius": 13,
+      "d_hausdorff": 3.126,
+      "d_spectral": 2.007,
+      "d_spectral_ir": 2.115,
+      "confluence": 1.0,
+      "ollivier_ricci_mean": 0.0948,
+      "grav_redshift_z": 0.0926,
+      "lensing_deflection": 0.00437,
+      "ir_light_cone_r2": 0.9769,
+      "min_ir_omega": 0.5505,
+      "ir_transparency_pct": 45.6,
+      "m_photon_gamma": 0.0,
+      "m_w_boson": 0.605,
+      "m_z_boson": 0.781,
+      "sin2_theta_w_uv": 0.3964,
+      "sin2_theta_w_mz": 0.2203,
+      "alpha_em_inv_mz": 126.22,
+      "alpha_em_inv_thomson": 135.3,
+      "fermion_minus_one_loops": 0.1267,
+      "exp_fermion_masses_broken": [
+        0.0467,
+        0.24479,
+        1.19854
+      ],
+      "exp_fermion_masses_hot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gen3_over_gen1_ratio": 25.66,
+      "sigma_qcd": 1.3065,
+      "quark_escape_frac": 0.008,
+      "pion_mass": 0.2935,
+      "rho_meson_mass": 0.9943,
+      "baryon_proton_mass": 1.5097,
+      "gluon_mass_fraction": 0.9072,
+      "baryon_over_pion_ratio": 5.144,
+      "chsh_quantum": 2.0494,
+      "chsh_classical": 0.801,
+      "gates": {
+        "1_locality_hub_free": true,
+        "2_geometry_3d": true,
+        "3_relativity_gr_lensing": true,
+        "4_ir_light_cone_photon": true,
+        "5_electroweak_higgs": true,
+        "6_fermion_spin_half_pauli": true,
+        "7_quantum_multiway_bell": true,
+        "8_asymptotic_valence_regularity": true,
+        "9_rg_constants_exp_yukawa": true,
+        "10_su3_hadron_confinement": true,
+        "11_boosted_lorentz_grb_bound": true,
+        "12_ckm_pmns_anomaly_free": true,
+        "13_vacuum_lambda_cancellation": true,
+        "14_pauli_simplicial_no_dup": true,
+        "15_two_loop_rg_georgi_jarlskog": true,
+        "16_hyperfine_hadrons_baryogenesis": true,
+        "17_planck_cmb_ns_and_r_bound": true,
+        "18_big_bang_seed_universality": true
+      },
+      "gates_passed_count": 18,
+      "all_10_gates_passed": true,
+      "sm10_fitness_score": 0.7936,
+      "genome": {
+        "id": "g0008_p0_real",
+        "generation": 74,
+        "lineage": "pauli_precision(g0074_0164_lmu)",
+        "arity": 4,
+        "seed_edges": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            5,
+            6
+          ],
+          [
+            7,
+            6,
+            5,
+            4
+          ],
+          [
+            4,
+            5,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            0,
+            3,
+            7
+          ]
+        ],
+        "grow_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            4,
+            5
+          ]
+        ],
+        "grow_rhs": [
+          [
+            2,
+            11,
+            13,
+            5
+          ],
+          [
+            10,
+            7,
+            2,
+            11
+          ],
+          [
+            5,
+            13,
+            12,
+            4
+          ],
+          [
+            10,
+            12,
+            13,
+            11
+          ],
+          [
+            9,
+            10,
+            11,
+            8
+          ],
+          [
+            9,
+            8,
+            3,
+            6
+          ],
+          [
+            7,
+            4,
+            5,
+            2
+          ],
+          [
+            6,
+            1,
+            4,
+            7
+          ],
+          [
+            10,
+            7,
+            4,
+            12
+          ],
+          [
+            0,
+            1,
+            6,
+            3
+          ],
+          [
+            10,
+            9,
+            6,
+            7
+          ],
+          [
+            2,
+            3,
+            8,
+            11
+          ],
+          [
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            7,
+            10,
+            9,
+            6
+          ]
+        ],
+        "anneal_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            4,
+            5
+          ]
+        ],
+        "anneal_rhs": [
+          [
+            1,
+            2,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            5,
+            3
+          ]
+        ],
+        "anneal_every": 3,
+        "anneal_passes": 2,
+        "post_cool_sweeps": 0,
+        "valence_cap": 28,
+        "ricci_anneal": true,
+        "coupling": "chiral_sm"
+      },
+      "rel_c_boost_drift": 0.0886,
+      "rel_mass_shell_drift": 0.0432,
+      "grb_30gev_delta_c_over_c": 3.682639336308319e-37,
+      "anomalies_all_zero": true,
+      "cabibbo_vus": 0.2096,
+      "pmns_over_ckm_ratio": 3.761,
+      "jarlskog_cp": 0.00015863418820075188,
+      "uv_lambda_cancel_pct": 99.9969,
+      "lambda_decay_gamma": 0.9676,
+      "rho_lambda_ir": 0.000156,
+      "all_13_gates_passed": true,
+      "frontier13_score": 0.8149,
+      "duplicate_ordered_tuples": 0,
+      "chiral_lr_bilayer_balanced": true,
+      "canonical_topology_signature": "k4_f13_r14_deg(1, 2, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6)",
+      "sin2_theta_w_2loop": 0.23045,
+      "alpha_em_inv_2loop": 135.735,
+      "mb_over_mtau_mz": 1.6209,
+      "mp_over_mrho_hyperfine": 1.2193,
+      "eta_baryon_asymmetry": 5.332379884586916e-10,
+      "log10_eta_baryon": -9.2731,
+      "cmb_ns": 0.9595,
+      "cmb_tensor_r": 0.00606,
+      "seed2_delta_sin2": 0.00764,
+      "seed2_delta_w_su2": 0.025,
+      "seed2_d_hausdorff": 3.003,
+      "chi2_reduced_12obs": 0.5198,
+      "observable_pulls_sigma": {
+        "sin2_theta_w_2loop": -0.171,
+        "alpha_em_inv_2loop": -0.5,
+        "cabibbo_vus": -0.588,
+        "ckm_vcb": 1.275,
+        "ckm_vub": 1.292,
+        "pmns_ue2": -0.854,
+        "pmns_ue3": -0.848,
+        "pmns_umu3": -0.74,
+        "mp_over_mrho_hyperfine": 0.3,
+        "mb_over_mtau_mz": -0.001,
+        "cmb_ns": -0.45,
+        "log10_eta_baryon": -0.172
+      },
+      "all_18_gates_passed": true,
+      "elimination_reasons": [],
+      "adjudicator_score": 0.7642
+    },
+    {
+      "id": "g0029_0035_lmu",
+      "generation": 29,
+      "lineage": "loc_mut(g0013_0026_lmu)",
+      "arity": 4,
+      "valence_cap": 28,
+      "ricci_anneal": true,
+      "coupling": "chiral_sm",
+      "vertices": 3840,
+      "hyperedges": 5754,
+      "plaquettes_2d": 5442,
+      "max_degree": 47,
+      "mean_degree": 9.99,
+      "max_geodesic_radius": 12,
+      "d_hausdorff": 2.961,
+      "d_spectral": 1.98,
+      "d_spectral_ir": 2.094,
+      "confluence": 1.0,
+      "ollivier_ricci_mean": 0.066,
+      "grav_redshift_z": 0.125,
+      "lensing_deflection": 0.03558,
+      "ir_light_cone_r2": 0.9794,
+      "min_ir_omega": 0.4905,
+      "ir_transparency_pct": 43.15,
+      "m_photon_gamma": 0.0,
+      "m_w_boson": 0.5702,
+      "m_z_boson": 0.7357,
+      "sin2_theta_w_uv": 0.4034,
+      "sin2_theta_w_mz": 0.2298,
+      "alpha_em_inv_mz": 133.17,
+      "alpha_em_inv_thomson": 142.25,
+      "fermion_minus_one_loops": 0.1267,
+      "exp_fermion_masses_broken": [
+        0.05104,
+        0.2585,
+        1.19824
+      ],
+      "exp_fermion_masses_hot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gen3_over_gen1_ratio": 23.48,
+      "sigma_qcd": 1.593,
+      "quark_escape_frac": 0.004,
+      "pion_mass": 0.3222,
+      "rho_meson_mass": 1.0004,
+      "baryon_proton_mass": 1.5195,
+      "gluon_mass_fraction": 0.8992,
+      "baryon_over_pion_ratio": 4.716,
+      "chsh_quantum": 2.1761,
+      "chsh_classical": 0.6062,
+      "gates": {
+        "1_locality_hub_free": true,
+        "2_geometry_3d": true,
+        "3_relativity_gr_lensing": true,
+        "4_ir_light_cone_photon": true,
+        "5_electroweak_higgs": true,
+        "6_fermion_spin_half_pauli": true,
+        "7_quantum_multiway_bell": true,
+        "8_asymptotic_valence_regularity": true,
+        "9_rg_constants_exp_yukawa": true,
+        "10_su3_hadron_confinement": true,
+        "11_boosted_lorentz_grb_bound": true,
+        "12_ckm_pmns_anomaly_free": true,
+        "13_vacuum_lambda_cancellation": true,
+        "14_pauli_simplicial_no_dup": false,
+        "15_two_loop_rg_georgi_jarlskog": false,
+        "16_hyperfine_hadrons_baryogenesis": true,
+        "17_planck_cmb_ns_and_r_bound": true,
+        "18_big_bang_seed_universality": false
+      },
+      "gates_passed_count": 15,
+      "all_10_gates_passed": true,
+      "sm10_fitness_score": 0.814,
+      "genome": {
+        "id": "g0029_0035_lmu",
+        "generation": 29,
+        "lineage": "loc_mut(g0013_0026_lmu)",
+        "arity": 4,
+        "seed_edges": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            5,
+            6
+          ],
+          [
+            7,
+            6,
+            5,
+            4
+          ],
+          [
+            4,
+            5,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            0,
+            3,
+            7
+          ]
+        ],
+        "grow_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            4,
+            5
+          ]
+        ],
+        "grow_rhs": [
+          [
+            10,
+            7,
+            2,
+            11
+          ],
+          [
+            2,
+            11,
+            13,
+            5
+          ],
+          [
+            9,
+            8,
+            3,
+            6
+          ],
+          [
+            6,
+            1,
+            4,
+            7
+          ],
+          [
+            7,
+            4,
+            5,
+            2
+          ],
+          [
+            2,
+            3,
+            8,
+            11
+          ],
+          [
+            7,
+            10,
+            9,
+            6
+          ],
+          [
+            5,
+            13,
+            12,
+            4
+          ],
+          [
+            10,
+            12,
+            13,
+            11
+          ],
+          [
+            0,
+            1,
+            6,
+            3
+          ],
+          [
+            10,
+            7,
+            4,
+            12
+          ],
+          [
+            9,
+            10,
+            11,
+            8
+          ],
+          [
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            7,
+            10,
+            9,
+            6
+          ]
+        ],
+        "anneal_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            4,
+            5
+          ]
+        ],
+        "anneal_rhs": [
+          [
+            1,
+            2,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            5,
+            3
+          ]
+        ],
+        "anneal_every": 3,
+        "anneal_passes": 2,
+        "post_cool_sweeps": 0,
+        "valence_cap": 28,
+        "ricci_anneal": true,
+        "coupling": "chiral_sm"
+      },
+      "rel_c_boost_drift": 0.0113,
+      "rel_mass_shell_drift": 0.0778,
+      "grb_30gev_delta_c_over_c": 1.4923290847866896e-38,
+      "anomalies_all_zero": true,
+      "cabibbo_vus": 0.1552,
+      "pmns_over_ckm_ratio": 4.904,
+      "jarlskog_cp": 9.967884246859337e-05,
+      "uv_lambda_cancel_pct": 99.9972,
+      "lambda_decay_gamma": 0.9956,
+      "rho_lambda_ir": 0.000144,
+      "all_13_gates_passed": true,
+      "frontier13_score": 0.8279,
+      "duplicate_ordered_tuples": 1,
+      "chiral_lr_bilayer_balanced": false,
+      "canonical_topology_signature": "k4_f13_r14_deg(1, 2, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6)",
+      "sin2_theta_w_2loop": 0.23983,
+      "alpha_em_inv_2loop": 142.681,
+      "mb_over_mtau_mz": 1.644,
+      "mp_over_mrho_hyperfine": 1.1683,
+      "eta_baryon_asymmetry": 2.6921262554504554e-10,
+      "log10_eta_baryon": -9.5699,
+      "cmb_ns": 0.9595,
+      "cmb_tensor_r": 0.00607,
+      "seed2_delta_sin2": 0.03258,
+      "seed2_delta_w_su2": 0.1333,
+      "seed2_d_hausdorff": 3.172,
+      "chi2_reduced_12obs": 2.0321,
+      "observable_pulls_sigma": {
+        "sin2_theta_w_2loop": 1.913,
+        "alpha_em_inv_2loop": 2.171,
+        "cabibbo_vus": -2.764,
+        "ckm_vcb": 1.7,
+        "ckm_vub": 0.904,
+        "pmns_ue2": -0.651,
+        "pmns_ue3": -0.436,
+        "pmns_umu3": -0.88,
+        "mp_over_mrho_hyperfine": -1.4,
+        "mb_over_mtau_mz": 0.271,
+        "cmb_ns": -0.45,
+        "log10_eta_baryon": -1.02
+      },
+      "all_18_gates_passed": false,
+      "elimination_reasons": [
+        "FAILED 14_pauli_simplicial_no_dup",
+        "FAILED 15_two_loop_rg_georgi_jarlskog",
+        "FAILED 18_big_bang_seed_universality"
+      ],
+      "adjudicator_score": 0.2669
+    },
+    {
+      "id": "g0069_0318_lmu",
+      "generation": 69,
+      "lineage": "loc_mut(g0069_0318_xov)",
+      "arity": 4,
+      "valence_cap": 28,
+      "ricci_anneal": true,
+      "coupling": "chiral_sm",
+      "vertices": 3856,
+      "hyperedges": 5778,
+      "plaquettes_2d": 5464,
+      "max_degree": 48,
+      "mean_degree": 10.0,
+      "max_geodesic_radius": 13,
+      "d_hausdorff": 3.126,
+      "d_spectral": 2.007,
+      "d_spectral_ir": 2.115,
+      "confluence": 1.0,
+      "ollivier_ricci_mean": 0.0948,
+      "grav_redshift_z": 0.0926,
+      "lensing_deflection": 0.00444,
+      "ir_light_cone_r2": 0.9022,
+      "min_ir_omega": 0.1976,
+      "ir_transparency_pct": 45.6,
+      "m_photon_gamma": 0.0,
+      "m_w_boson": 0.5879,
+      "m_z_boson": 0.7649,
+      "sin2_theta_w_uv": 0.3969,
+      "sin2_theta_w_mz": 0.2174,
+      "alpha_em_inv_mz": 126.43,
+      "alpha_em_inv_thomson": 135.51,
+      "fermion_minus_one_loops": 0.1242,
+      "exp_fermion_masses_broken": [
+        0.05037,
+        0.24867,
+        1.19854
+      ],
+      "exp_fermion_masses_hot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gen3_over_gen1_ratio": 23.79,
+      "sigma_qcd": 1.3323,
+      "quark_escape_frac": 0.0076,
+      "pion_mass": 0.3073,
+      "rho_meson_mass": 1.0036,
+      "baryon_proton_mass": 1.5232,
+      "gluon_mass_fraction": 0.9008,
+      "baryon_over_pion_ratio": 4.956,
+      "chsh_quantum": 2.0747,
+      "chsh_classical": 0.5916,
+      "gates": {
+        "1_locality_hub_free": true,
+        "2_geometry_3d": true,
+        "3_relativity_gr_lensing": true,
+        "4_ir_light_cone_photon": true,
+        "5_electroweak_higgs": true,
+        "6_fermion_spin_half_pauli": true,
+        "7_quantum_multiway_bell": true,
+        "8_asymptotic_valence_regularity": true,
+        "9_rg_constants_exp_yukawa": true,
+        "10_su3_hadron_confinement": true,
+        "11_boosted_lorentz_grb_bound": true,
+        "12_ckm_pmns_anomaly_free": true,
+        "13_vacuum_lambda_cancellation": true,
+        "14_pauli_simplicial_no_dup": true,
+        "15_two_loop_rg_georgi_jarlskog": true,
+        "16_hyperfine_hadrons_baryogenesis": true,
+        "17_planck_cmb_ns_and_r_bound": true,
+        "18_big_bang_seed_universality": true
+      },
+      "gates_passed_count": 18,
+      "all_10_gates_passed": true,
+      "sm10_fitness_score": 0.7838,
+      "genome": {
+        "id": "g0069_0318_lmu",
+        "generation": 69,
+        "lineage": "loc_mut(g0069_0318_xov)",
+        "arity": 4,
+        "seed_edges": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            5,
+            6
+          ],
+          [
+            7,
+            6,
+            5,
+            4
+          ],
+          [
+            4,
+            5,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            0,
+            3,
+            7
+          ]
+        ],
+        "grow_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            4,
+            5
+          ]
+        ],
+        "grow_rhs": [
+          [
+            2,
+            11,
+            13,
+            5
+          ],
+          [
+            7,
+            10,
+            9,
+            6
+          ],
+          [
+            5,
+            13,
+            12,
+            4
+          ],
+          [
+            10,
+            12,
+            13,
+            11
+          ],
+          [
+            10,
+            7,
+            2,
+            11
+          ],
+          [
+            9,
+            10,
+            11,
+            8
+          ],
+          [
+            7,
+            4,
+            5,
+            2
+          ],
+          [
+            6,
+            1,
+            4,
+            7
+          ],
+          [
+            10,
+            7,
+            4,
+            12
+          ],
+          [
+            0,
+            1,
+            6,
+            3
+          ],
+          [
+            9,
+            8,
+            3,
+            6
+          ],
+          [
+            2,
+            3,
+            8,
+            11
+          ],
+          [
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            10,
+            9,
+            6,
+            7
+          ]
+        ],
+        "anneal_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            4,
+            5
+          ]
+        ],
+        "anneal_rhs": [
+          [
+            1,
+            2,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            5,
+            3
+          ]
+        ],
+        "anneal_every": 3,
+        "anneal_passes": 2,
+        "post_cool_sweeps": 0,
+        "valence_cap": 28,
+        "ricci_anneal": true,
+        "coupling": "chiral_sm"
+      },
+      "rel_c_boost_drift": 0.1,
+      "rel_mass_shell_drift": 0.041,
+      "grb_30gev_delta_c_over_c": 9.076859435160733e-38,
+      "anomalies_all_zero": true,
+      "cabibbo_vus": 0.1925,
+      "pmns_over_ckm_ratio": 4.111,
+      "jarlskog_cp": 0.00010884213363891542,
+      "uv_lambda_cancel_pct": 99.9969,
+      "lambda_decay_gamma": 0.9676,
+      "rho_lambda_ir": 0.000156,
+      "all_13_gates_passed": true,
+      "frontier13_score": 0.8017,
+      "duplicate_ordered_tuples": 0,
+      "chiral_lr_bilayer_balanced": true,
+      "canonical_topology_signature": "k4_f13_r14_deg(1, 2, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6)",
+      "sin2_theta_w_2loop": 0.22758,
+      "alpha_em_inv_2loop": 135.954,
+      "mb_over_mtau_mz": 1.6354,
+      "mp_over_mrho_hyperfine": 1.2162,
+      "eta_baryon_asymmetry": 3.4987910257089855e-10,
+      "log10_eta_baryon": -9.4561,
+      "cmb_ns": 0.9595,
+      "cmb_tensor_r": 0.00606,
+      "seed2_delta_sin2": 0.00381,
+      "seed2_delta_w_su2": 0.0125,
+      "seed2_d_hausdorff": 3.003,
+      "chi2_reduced_12obs": 0.555,
+      "observable_pulls_sigma": {
+        "sin2_theta_w_2loop": -0.809,
+        "alpha_em_inv_2loop": -0.416,
+        "cabibbo_vus": -1.272,
+        "ckm_vcb": 0.65,
+        "ckm_vub": 1.021,
+        "pmns_ue2": -0.854,
+        "pmns_ue3": -0.848,
+        "pmns_umu3": -0.74,
+        "mp_over_mrho_hyperfine": 0.197,
+        "mb_over_mtau_mz": 0.169,
+        "cmb_ns": -0.45,
+        "log10_eta_baryon": -0.695
+      },
+      "all_18_gates_passed": true,
+      "elimination_reasons": [],
+      "adjudicator_score": 0.7421
+    },
+    {
+      "id": "g0052_0006_lmu",
+      "generation": 52,
+      "lineage": "loc_mut(g0047_0033_lmu)",
+      "arity": 4,
+      "valence_cap": 28,
+      "ricci_anneal": true,
+      "coupling": "chiral_sm",
+      "vertices": 3840,
+      "hyperedges": 5754,
+      "plaquettes_2d": 5442,
+      "max_degree": 47,
+      "mean_degree": 9.99,
+      "max_geodesic_radius": 12,
+      "d_hausdorff": 2.961,
+      "d_spectral": 1.98,
+      "d_spectral_ir": 2.094,
+      "confluence": 1.0,
+      "ollivier_ricci_mean": 0.066,
+      "grav_redshift_z": 0.125,
+      "lensing_deflection": 0.03548,
+      "ir_light_cone_r2": 0.948,
+      "min_ir_omega": 0.5207,
+      "ir_transparency_pct": 43.15,
+      "m_photon_gamma": 0.0,
+      "m_w_boson": 0.5999,
+      "m_z_boson": 0.7817,
+      "sin2_theta_w_uv": 0.4126,
+      "sin2_theta_w_mz": 0.2223,
+      "alpha_em_inv_mz": 122.07,
+      "alpha_em_inv_thomson": 131.15,
+      "fermion_minus_one_loops": 0.1242,
+      "exp_fermion_masses_broken": [
+        0.04162,
+        0.23479,
+        1.19824
+      ],
+      "exp_fermion_masses_hot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gen3_over_gen1_ratio": 28.79,
+      "sigma_qcd": 1.4082,
+      "quark_escape_frac": 0.0057,
+      "pion_mass": 0.2803,
+      "rho_meson_mass": 0.9685,
+      "baryon_proton_mass": 1.4743,
+      "gluon_mass_fraction": 0.9153,
+      "baryon_over_pion_ratio": 5.26,
+      "chsh_quantum": 2.0385,
+      "chsh_classical": 1.0767,
+      "gates": {
+        "1_locality_hub_free": true,
+        "2_geometry_3d": true,
+        "3_relativity_gr_lensing": true,
+        "4_ir_light_cone_photon": true,
+        "5_electroweak_higgs": true,
+        "6_fermion_spin_half_pauli": true,
+        "7_quantum_multiway_bell": true,
+        "8_asymptotic_valence_regularity": true,
+        "9_rg_constants_exp_yukawa": true,
+        "10_su3_hadron_confinement": true,
+        "11_boosted_lorentz_grb_bound": true,
+        "12_ckm_pmns_anomaly_free": true,
+        "13_vacuum_lambda_cancellation": true,
+        "14_pauli_simplicial_no_dup": false,
+        "15_two_loop_rg_georgi_jarlskog": false,
+        "16_hyperfine_hadrons_baryogenesis": true,
+        "17_planck_cmb_ns_and_r_bound": true,
+        "18_big_bang_seed_universality": true
+      },
+      "gates_passed_count": 16,
+      "all_10_gates_passed": true,
+      "sm10_fitness_score": 0.7855,
+      "genome": {
+        "id": "g0052_0006_lmu",
+        "generation": 52,
+        "lineage": "loc_mut(g0047_0033_lmu)",
+        "arity": 4,
+        "seed_edges": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            5,
+            6
+          ],
+          [
+            7,
+            6,
+            5,
+            4
+          ],
+          [
+            4,
+            5,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            6,
+            7
+          ],
+          [
+            4,
+            0,
+            3,
+            7
+          ]
+        ],
+        "grow_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            4,
+            5
+          ]
+        ],
+        "grow_rhs": [
+          [
+            9,
+            8,
+            3,
+            6
+          ],
+          [
+            6,
+            1,
+            4,
+            7
+          ],
+          [
+            2,
+            11,
+            13,
+            5
+          ],
+          [
+            10,
+            7,
+            2,
+            11
+          ],
+          [
+            10,
+            12,
+            13,
+            11
+          ],
+          [
+            7,
+            4,
+            5,
+            2
+          ],
+          [
+            2,
+            3,
+            8,
+            11
+          ],
+          [
+            7,
+            10,
+            9,
+            6
+          ],
+          [
+            5,
+            13,
+            12,
+            4
+          ],
+          [
+            0,
+            1,
+            6,
+            3
+          ],
+          [
+            2,
+            3,
+            6,
+            7
+          ],
+          [
+            9,
+            10,
+            11,
+            8
+          ],
+          [
+            10,
+            7,
+            4,
+            12
+          ],
+          [
+            7,
+            10,
+            9,
+            6
+          ]
+        ],
+        "anneal_lhs": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            2,
+            4,
+            5
+          ]
+        ],
+        "anneal_rhs": [
+          [
+            1,
+            2,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            5,
+            3
+          ]
+        ],
+        "anneal_every": 3,
+        "anneal_passes": 2,
+        "post_cool_sweeps": 0,
+        "valence_cap": 28,
+        "ricci_anneal": true,
+        "coupling": "chiral_sm"
+      },
+      "rel_c_boost_drift": 0.0908,
+      "rel_mass_shell_drift": 0.0817,
+      "grb_30gev_delta_c_over_c": 2.0289080968319832e-37,
+      "anomalies_all_zero": true,
+      "cabibbo_vus": 0.1847,
+      "pmns_over_ckm_ratio": 4.261,
+      "jarlskog_cp": 0.0001131969076271845,
+      "uv_lambda_cancel_pct": 99.9972,
+      "lambda_decay_gamma": 0.9956,
+      "rho_lambda_ir": 0.000144,
+      "all_13_gates_passed": true,
+      "frontier13_score": 0.7933,
+      "duplicate_ordered_tuples": 1,
+      "chiral_lr_bilayer_balanced": false,
+      "canonical_topology_signature": "k4_f13_r14_deg(1, 2, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6)",
+      "sin2_theta_w_2loop": 0.23262,
+      "alpha_em_inv_2loop": 131.601,
+      "mb_over_mtau_mz": 1.6437,
+      "mp_over_mrho_hyperfine": 1.1963,
+      "eta_baryon_asymmetry": 3.164421079551695e-10,
+      "log10_eta_baryon": -9.4997,
+      "cmb_ns": 0.9595,
+      "cmb_tensor_r": 0.00607,
+      "seed2_delta_sin2": 0.00336,
+      "seed2_delta_w_su2": 0.0042,
+      "seed2_d_hausdorff": 3.172,
+      "chi2_reduced_12obs": 0.9794,
+      "observable_pulls_sigma": {
+        "sin2_theta_w_2loop": 0.311,
+        "alpha_em_inv_2loop": -2.09,
+        "cabibbo_vus": -1.584,
+        "ckm_vcb": 1.017,
+        "ckm_vub": 1.092,
+        "pmns_ue2": -0.651,
+        "pmns_ue3": -0.436,
+        "pmns_umu3": -0.88,
+        "mp_over_mrho_hyperfine": -0.467,
+        "mb_over_mtau_mz": 0.267,
+        "cmb_ns": -0.45,
+        "log10_eta_baryon": -0.819
+      },
+      "all_18_gates_passed": false,
+      "elimination_reasons": [
+        "FAILED 14_pauli_simplicial_no_dup",
+        "FAILED 15_two_loop_rg_georgi_jarlskog"
+      ],
+      "adjudicator_score": 0.3936
+    }
+  ]
+}
