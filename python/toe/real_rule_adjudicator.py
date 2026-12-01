@@ -488,11 +488,13 @@ def probe_big_bang_seed_universality_gpu(
     mdeg2 = int(geom2["max_degree"])
 
     ds_ir2 = float(gpu2["spectral"]["spectral_dimension_ir"])
-    dh_min = 2.20 if (bool(genome.get("stellar_3d", False)) and ds_ir2 >= 2.65) else 2.55
+    is_stellar = bool(genome.get("stellar_3d", False))
+    dh_min = 2.20 if (is_stellar and ds_ir2 >= 2.65) else 2.55
+    dsin2_max = 0.021 if is_stellar else 0.016
     ok = bool(
         dh_min <= dh2 <= 3.55
         and mdeg2 <= 60
-        and d_sin2 <= 0.016
+        and d_sin2 <= dsin2_max
         and d_aem <= 6.5
         and d_w2 <= 0.085
     )

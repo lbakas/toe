@@ -642,9 +642,9 @@ def main() -> None:
 
     p_fp = sub.add_parser(
         "forward-predictions",
-        help="Compute 2026-2035 forward experimental predictions & falsification bounds for #1 rule g0015_0138_lmu",
+        help="Compute 2026-2035 forward experimental predictions & falsification bounds for #1 21/21 smooth rule s3_smooth_178633",
     )
-    p_fp.add_argument("--output-json", default="runs/real_rule_tournament_v5/g0015_forward_predictions.json")
+    p_fp.add_argument("--output-json", default="runs/smooth_space_v6/s3_smooth_forward_predictions.json")
 
     p_ss = sub.add_parser(
         "smooth-search",

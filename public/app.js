@@ -9,8 +9,8 @@ const MODE_META = {
   },
   smooth: {
     title: "Riemannian S² Vertex-Link Smoothness (Gate 21)",
-    desc: "Tests whether each vertex neighborhood is a closed 2-sphere S² (χ(link(v)) = 2). Emerald-cyan marks exact smooth 3D Riemannian interior space (100% on S³; 2,499/2,693 in Embedded Pocket); gold marks the outer causal horizon; indigo marks branched 2-foam.",
-    gradient: "linear-gradient(90deg, #6366f1 0%, #f59e0b 45%, #10b981 78%, #2dd4bf 100%)",
+    desc: "Tests whether each vertex neighborhood is a closed 2-sphere S² (χ(link(v)) = 2). Emerald-cyan marks exact smooth 3D Riemannian interior space (100% on closed S³; 2,499/2,693 inside the B³ pocket); gold marks the outer 2-sphere causal horizon.",
+    gradient: "linear-gradient(90deg, #f59e0b 0%, #10b981 55%, #2dd4bf 100%)",
   },
   su3: {
     title: "SU(3)_C Non-Abelian Color Triality",
@@ -129,11 +129,10 @@ function initShowcase() {
   const host = document.getElementById("hypergraph-canvas-host");
   const smoothSets = window.TOE_SMOOTH_DATASETS || {};
   const datasets = {
-    s3: smoothSets.s3 || window.TOE_SIM_DATA,
-    pocket: smoothSets.pocket || window.TOE_SIM_DATA,
-    g0015: window.TOE_SIM_DATA,
+    s3: smoothSets.s3,
+    pocket: smoothSets.pocket || smoothSets.s3,
   };
-  let currentUniverseKey = smoothSets.s3 ? "s3" : "g0015";
+  let currentUniverseKey = "s3";
   let d = datasets[currentUniverseKey];
   if (!host || !d) return;
 

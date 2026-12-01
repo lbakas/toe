@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "toe"
-version = "1.1.0"
+version = "1.2.0"
 description = "Hybrid Rust + Apple Metal (mlx) hypergraph rewriting engine for emergent smooth 3D spacetime, quantum non-locality, and Standard Model gauge physics"
 readme = "README.md"
 license = { text = "MIT" }

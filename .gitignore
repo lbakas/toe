@@ -28,5 +28,6 @@ viewer/sim_data.js
 /runs/smooth_space_v6/*
 !/runs/smooth_space_v6/smooth_space_21gate_report.json
 !/runs/smooth_space_v6/smooth_space_leaderboard.csv
+!/runs/smooth_space_v6/s3_smooth_forward_predictions.json
 /.firebase/
 firebase-debug.log

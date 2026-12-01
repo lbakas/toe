@@ -65,6 +65,7 @@ from toe.black_hole_thermodynamics import probe_bekenstein_hawking_horizon_entro
 from toe.smooth_manifold_search import (
     build_seed_16cell_s3,
     build_seed_embedded_horizon_pocket,
+    evaluate_genome_21gate_smooth,
     probe_smooth_riemannian_3manifold,
 )
 
@@ -818,6 +819,21 @@ def test_smooth_riemannian_3manifold_gate21_and_embedded_interior():
     assert g21_emb["smooth_pocket_vertices"] >= 1000
     assert g21_emb["smoothness_mode"] == "embedded_smooth_3d_interior"
     assert g21_emb["gate_21_smooth_space_passed"] is True
+
+
+def test_crowned_s3_smooth_178633_passes_all_21_gates_with_sub_unit_chi2():
+    """Verify the sole crowned smooth 3-manifold rule `s3_smooth_178633` passes all 21/21 gates with chi^2/dof < 1.0."""
+    from toe.forward_predictions import get_crowned_smooth_universe_genome
+
+    g_win = get_crowned_smooth_universe_genome()
+    res = evaluate_genome_21gate_smooth(g_win, max_steps=10, max_edges=17000)
+    assert res["id"] == "s3_smooth_178633"
+    assert res["gates_21_passed_count"] == 21
+    assert res["all_21_gates_passed"] is True
+    assert res["global_s2_link_fraction"] == 1.0
+    assert res["chi2_reduced_13obs"] < 1.0
+    assert max(abs(v) for v in res["observable_pulls_13_sigma"].values()) < 2.0
+
 
 
 

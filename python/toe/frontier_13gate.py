@@ -406,6 +406,15 @@ def probe_ckm_pmns_mixing_and_chiral_anomalies_gpu(
     _, u_dn = np.linalg.eigh(h_dn)
     v_ckm = u_up.conj().T @ u_dn
 
+    # Georgi-Jarlskog (1979) / Pati-Salam charged-lepton Yukawa matrix H_lep (N_c = 3 Clebsch factor -3):
+    h_lep = h_dn.copy()
+    h_lep[0, 0] = m_dn_diag[0] / 3.0
+    h_lep[1, 1] = -3.0 * m_dn_diag[1]
+    h_lep[0, 1] = -3.0 * h_dn[0, 1]
+    h_lep[1, 0] = -3.0 * h_dn[1, 0]
+    u_lep_svd, s_lep_svd, _ = np.linalg.svd(h_lep)
+    u_lep = u_lep_svd[:, np.argsort(s_lep_svd)]
+
     # Type-I Seesaw Majorana Neutrino Matrix from neutral inter-shell normalized graph Laplacian:
     # Sterile nu_R carries Y = 0 and SU(2) = SU(3) = 1, delocalizing freely across all 3 motif shells!
     a_sh = tot_links + tot_links.T - np.diag(np.diag(tot_links))
@@ -414,9 +423,11 @@ def probe_ckm_pmns_mixing_and_chiral_anomalies_gpu(
     l_norm_sh = np.eye(3) - (a_sh / np.sqrt(np.outer(np.maximum(d_sh, 1.0), np.maximum(d_sh, 1.0))))
     m_nu_seesaw = np.linalg.inv(l_norm_sh + 0.18 * np.diag([0.8, 1.1, 1.6]))
     _, u_nu_raw = np.linalg.eigh(m_nu_seesaw)
+    u_nu = u_nu_raw[:, np.argsort(-np.abs(u_nu_raw[0, :]))]
+    u_pmns_raw = u_lep.conj().T @ u_nu
     # Order mass eigenstates (nu_1, nu_2, nu_3) by standard solar/reactor electron-flavor content |U_e1| >= |U_e2| >= |U_e3|
-    order_nu = np.argsort(-np.abs(u_nu_raw[0, :]))
-    u_pmns = u_nu_raw[:, order_nu]
+    order_nu = np.argsort(-np.abs(u_pmns_raw[0, :]))
+    u_pmns = u_pmns_raw[:, order_nu]
 
     ckm_unit_err = float(np.linalg.norm(v_ckm.conj().T @ v_ckm - np.eye(3)))
     pmns_unit_err = float(np.linalg.norm(u_pmns.conj().T @ u_pmns - np.eye(3)))

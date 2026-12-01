@@ -76,7 +76,7 @@
       },
       {
         "source": "/downloads/bako-toe-engine-v1.0.0.tar.gz",
-        "destination": "https://github.com/lbakas/toe/archive/refs/tags/v1.1.0.tar.gz",
+        "destination": "https://github.com/lbakas/toe/archive/refs/tags/v1.2.0.tar.gz",
         "type": 302
       },
       {
@@ -106,7 +106,12 @@
       },
       {
         "source": "/downloads/g0015_forward_predictions.json",
-        "destination": "/downloads/datasets/g0015_forward_predictions.json",
+        "destination": "/downloads/datasets/s3_smooth_forward_predictions.json",
+        "type": 301
+      },
+      {
+        "source": "/downloads/datasets/g0015_forward_predictions.json",
+        "destination": "/downloads/datasets/s3_smooth_forward_predictions.json",
         "type": 301
       }
     ]

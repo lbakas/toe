@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # End-to-end reproducibility pipeline for the BAKO ToE Hypergraph Physics Engine
-# (`s3_smooth_178718` 21/21 Smooth S^3 3-Manifold & `g0015_0138_lmu` 20/21 Chiral Foam)
+# (`s3_smooth_178633` — 21/21 Smooth S^3 3-Manifold Champion, chi^2/dof = 0.88)
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export PATH="$HOME/.cargo/bin:$HOME/.local/bin:/Library/TeX/texbin:/opt/homebrew/bin:$PATH"
 
@@ -22,7 +22,7 @@ echo "=== [2/5] Running 24-Test Physics, Negative-Control & Smooth 3-Manifold Su
 .venv/bin/pytest -v
 
 echo "=== [3/5] Computing 2026-2035 Forward Experimental Predictions ==="
-.venv/bin/toe forward-predictions --output-json runs/real_rule_tournament_v5/g0015_forward_predictions.json
+.venv/bin/toe forward-predictions --output-json runs/smooth_space_v6/s3_smooth_forward_predictions.json
 
 echo "=== [4/5] Generating Publication Vector Figures (paper/figures/*.pdf) ==="
 .venv/bin/python paper/generate_figures.py

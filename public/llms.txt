@@ -1,32 +1,26 @@
-# BAKO ToE — Computational Hypergraph Physics & Discrete Geometry Explorer
+# BAKO ToE — Hypergraph Gravity, Smooth 3D Spacetime & Standard Model Sandbox
 
-> Interactive 3D WebGL hypergraph physics showcase, 8.26M-genome evolutionary rule search results, 21-gate Smooth Riemannian 3-Manifold (`S³` + embedded horizon pocket) and Standard Model benchmark audit, research article, and open-source MIT Rust + Apple Metal (`mlx`) CLI engine by BAKO Systems.
+> Public research showcase, interactive 3D WebGL hypergraph explorer, technical paper, and open-source Rust + Apple Metal (`mlx`) CLI engine by BAKO Systems.
 
-## Overview
+- Canonical Site: https://toe.bako.co/
+- GitHub Repository (MIT): https://github.com/lbakas/toe
+- Latest Release: https://github.com/lbakas/toe/releases/tag/v1.2.0
+- Contact: mailto:toe@bako.co
 
-BAKO ToE (`https://toe.bako.co/`) documents an open-source computational hypergraph physics research project (`https://github.com/lbakas/toe`) investigating whether purely local hypergraph rewriting can simultaneously reproduce emergent smooth 3D relativistic spacetime, quantum multiway Bell non-locality, two-loop Standard Model gauge/flavor constants, asymmetric topological dark matter, and Bekenstein–Hawking horizon area-law entropy.
+## Sole 21/21-Gate Crowned Rule (`s3_smooth_178633`)
 
-- **Smooth 3-Manifold Rule (`21/21` Gates)**: `s3_smooth_178718` (5-ary tagged 3-simplices `(v0,v1,v2,v3,v_gamma)` implementing local Arnold–Mukherjee–Pouliot 3D stellar edge-star bisection; `100.0%` closed `S^2` spherical vertex links up to `65,536` 3-simplices and `11,008` vertices, `max_degree = 26`, `d_S_IR = 3.198 -> 3.362`, `chi^2/dof = 1.696`), plus embedded smooth 3D interior pocket `pocket_smooth_036286` (`2,499/2,693` smooth `S^2`-link interior vertices inside a `194`-vertex 2-sphere causal horizon).
-- **Branched Chiral Foam Rule (`20/21` Gates)**: `g0015_0138_lmu` (6-face closed cube seed, `2 -> 14` Pauli-simple `7L:7R` shared-septum expansion, Regge barrier `valence_cap = 28`, `2 -> 2` Ricci Pachner flip, finite gauge register `Z_12 x Q_8 x H_3(Z_3) x {+-1}`).
-- **Search & Scale**: Isolated from `8,261,885` unique screened genomes; verified up to `275,778` hyperedges (`183,856` vertices, max degree bounded at `54` = `0.0294%` of `V`).
-- **Experimental Benchmark Audit**: Reduced `chi^2/dof = 0.50` (`g0015_0138_lmu`) and `1.696` (`s3_smooth_178718`) across 13 PDG 2024, NuFIT 5.3, and Planck 2018 observables with zero free continuous tuning parameters.
-- **Scientific Scope**: Presented as a self-consistent discrete candidate effective framework and open MIT reproducibility sandbox; blind empirical testing of its 7 forward predictions (2026–2035) is required.
+Across an evolutionary search and multi-stage falsification audit of 8,261,885+ discrete hypergraph rewrite rules, `s3_smooth_178633` (clock-free 5-ary Arnold–Mukherjee–Pouliot / Maubach stellar 3-simplex bisection with staggered Kahler–Dirac 1L:1R star parity and `Z_12 x Q_8 x H_3(Z_3)` chiral holonomy `braid_variant = 178633`) is the sole candidate passing all **21 / 21** structural, smooth-manifold, relativistic, quantum, Standard Model, dark-matter, and horizon-entropy gates:
 
-## Open-Source Code, Manuscript & Datasets
+- **Smooth 3-Manifold Topology (Gate 21):** `100.0%` PL 3-manifold face closure and `100.0%` closed `S^2` spherical vertex links (`V_L - E_L + F_L = 2`) from `E = 16` up to `65,536` 3-simplices (`11,008` vertices, `max_deg = 26`, `d_S = 3.20 -> 3.36`). Initialized on a 15-simplex horizon-excised seed `B^3`, the exact same rule grows a `2,499 / 2,693`-vertex (`92.8%`) smooth 3D interior bounded by a `194`-vertex 2-sphere causal horizon.
+- **Zero-Free-Parameter Benchmark Fit:** Reduced `chi^2/dof = 0.8805` across 13 PDG 2024, NuFIT 5.3, and Planck 2018 observables (all 13 pulls within `+-1.97 sigma`), including `sin^2 theta_W(M_Z) = 0.2355`, `alpha_EM^-1(0) = 139.32`, `m_b/m_tau = 1.641`, `M_p/M_rho = 1.226`, `|V_us| = 0.2247`, `n_s = 0.9570`, `log10(eta_B) = -9.325`, and `Omega_DM h^2 = 0.1039`.
+- **Relativity, Quantum & Horizon Thermodynamics:** Lorentz boost drift `0.91%`, CHSH Bell violation `S_CHSH = 2.0704 > 2`, `99.98%` McKean–Singer UV vacuum cancellation, Bekenstein–Hawking area law `R^2 = 0.9904`, and Page-curve complementarity residual `3.84e-13`.
+- **Eliminated Competing Lineages:** Historical 4-ary foam rule `g0015_0138_lmu` (`20/21` gates) is eliminated by Gate 21 (`0%` closed `S^2` vertex links, `d_S = 2.11`); `g0029_0035_lmu` (`15/21`) is eliminated by Pauli-simplicial duplicate tuples and seed drift.
 
-- Interactive 3D Explorer: https://toe.bako.co/
-- Public GitHub Repository (MIT): https://github.com/lbakas/toe
-- Tagged Releases (`v1.1.0`): https://github.com/lbakas/toe/releases/tag/v1.1.0
-- Reproducibility Pipeline: https://github.com/lbakas/toe/blob/main/paper/reproduce_all.sh
-- Research Article (PDF): https://toe.bako.co/downloads/paper/bako-toe-paper.pdf
-- arXiv LaTeX Source Bundle: https://toe.bako.co/downloads/paper/bako-toe-arxiv-source.tar.gz
-- Smooth 3D Space 21-Gate Report (JSON): https://toe.bako.co/downloads/datasets/smooth_space_21gate_report.json
-- Smooth 3D Space Leaderboard (CSV): https://toe.bako.co/downloads/datasets/smooth_space_leaderboard.csv
-- 20-Gate Adjudication Report (JSON): https://toe.bako.co/downloads/datasets/real_rule_adjudication_report.json
-- Tournament Leaderboard (CSV): https://toe.bako.co/downloads/datasets/tournament_leaderboard.csv
-- Forward Predictions Dataset (JSON): https://toe.bako.co/downloads/datasets/g0015_forward_predictions.json
+## Direct Downloads
 
-## Organization & Contact
-
-- Publisher: BAKO Systems (https://bako.co)
-- Email: toe@bako.co
+- Research Paper (PDF): https://toe.bako.co/downloads/paper/bako-toe-paper.pdf
+- arXiv LaTeX Source (.tar.gz): https://toe.bako.co/downloads/paper/bako-toe-arxiv-source.tar.gz
+- 21-Gate Smooth 3-Manifold Report (JSON): https://toe.bako.co/downloads/datasets/smooth_space_21gate_report.json
+- 21-Gate Leaderboard (CSV): https://toe.bako.co/downloads/datasets/smooth_space_leaderboard.csv
+- 2026–2035 Forward Predictions (JSON): https://toe.bako.co/downloads/datasets/s3_smooth_forward_predictions.json
+- Eliminated 4-Ary Foam Archive (JSON): https://toe.bako.co/downloads/datasets/real_rule_adjudication_report.json
